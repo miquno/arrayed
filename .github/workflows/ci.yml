@@ -74,7 +74,9 @@ jobs:
         run: scripts/ci/install-tools.sh
 
       - name: Generate project
-        run: xcodegen generate
+        run: |
+          xcodegen generate
+          git diff --exit-code -- Arrayed.xcodeproj Arrayed/Info.plist
 
       - name: Pick simulator
         id: simulator
@@ -109,7 +111,9 @@ jobs:
         run: scripts/ci/install-tools.sh
 
       - name: Generate project
-        run: xcodegen generate
+        run: |
+          xcodegen generate
+          git diff --exit-code -- Arrayed.xcodeproj Arrayed/Info.plist
 
       - name: Pick simulator
         id: simulator
