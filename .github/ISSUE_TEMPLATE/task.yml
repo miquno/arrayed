@@ -1,0 +1,41 @@
+name: Task
+description: Refactoring, tests, documentation, CI, build, dependencies, localization, or performance work.
+title: "[Task]: "
+labels: ["type: task"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Refactor
+        - Tests
+        - Documentation
+        - CI
+        - Build
+        - Dependencies
+        - Localization
+        - Performance
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+    validations:
+      required: true
+  - type: dropdown
+    id: visible
+    attributes:
+      label: User-visible change expected
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
