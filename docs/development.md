@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- macOS with Xcode 27.3 (Swift 6.4). Formatting uses the `swift-format` that ships with Xcode.
+- macOS with Xcode 27.2 or later (CI uses 27.2). Formatting uses the `swift-format` that ships with Xcode.
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.46.0 or later (CI pins 2.46.0).
 - An iPhone simulator; an iPad simulator for iPad renders.
 - Optional: [actionlint](https://github.com/rhysd/actionlint) to check workflows locally.
@@ -88,4 +88,4 @@ Renders the app's views and any mocks in `scratch/mocks/` to PNG files under `sc
 | `unit-tests` | `xcodegen generate`, unit and package tests on an iPhone simulator, warnings as errors |
 | `ui-tests` | `xcodegen generate`, demo-mode UI tests on an iPhone simulator |
 
-CI uses the GitHub-hosted `xcode-27` image with Xcode 27.3 selected explicitly. XcodeGen and actionlint are downloaded from their releases and verified by SHA-256; actions are pinned to full commit SHAs.
+CI uses the GitHub-hosted `xcode-27` image with Xcode 27.2 selected explicitly (the newest Xcode on that image). XcodeGen and actionlint are downloaded from their releases and verified by SHA-256; actions are pinned to full commit SHAs.

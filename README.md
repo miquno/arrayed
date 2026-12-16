@@ -22,7 +22,7 @@ Details: [docs/security-model.md](docs/security-model.md).
 
 - Unraid 7.2 or later (the API is built into the operating system; no plugin needed). See [docs/unraid-api.md](docs/unraid-api.md).
 - iOS or iPadOS 18.0 or later.
-- To build: Xcode 27.3 and [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.46.0 or later.
+- To build: Xcode 27.2 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) 2.46.0 or later.
 
 ## Build and test
 
