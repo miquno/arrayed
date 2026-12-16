@@ -1,0 +1,25 @@
+# Security Model
+
+Arrayed holds credentials that can control someone's server and shows data that reveals a lot about its owner's infrastructure. These are the design principles, how they are enforced, and how they are tested. "Enforced" names a mechanism in the code or CI; "rule" means it is enforced by review.
+
+Sensitive data includes credentials (API keys, custom header values, passwords, tokens), server addresses (URLs, host names, IP addresses, ports, VPN addresses, domains), names (servers, users, shares, disks, containers, images, stacks, VMs), serial numbers, notification contents, logs, diagnostics, hardware and network details, certificate fingerprints, and anything derived from them.
+
+| Principle | How | Tested by |
+| --- | --- | --- |
+| **No unconfirmed server changes.** Every mutation needs an explicit user action and, if disruptive, a confirmation. No mutations in the background, on launch, from previews, from notifications, or as retries. | Enforced: separate query and mutation types; mutations only via non-copyable, single-use `ConfirmedMutation`; document kind check; `confirm()` allowed in one file only (`check-sources.sh`). | `MutationConfirmationTests` |
+| **Least privilege on the server.** Only the official Unraid API; minimum key permissions per feature; read-only setup possible; missing permissions degrade gracefully. | Rule; permissions documented in [unraid-api.md](unraid-api.md). `FORBIDDEN` maps to `permissionDenied`. | `UnraidClientTests` |
+| **Credentials stay in the Keychain.** Never in `UserDefaults`, files, databases, URLs, logs, the clipboard, or shared containers. Sent only to the configured server. | Enforced in part: `APICredential` is redacted; redirects are refused; `check-sources.sh` flags credentials in `UserDefaults`. Keychain storage arrives with server profiles. | `RedactionTests`, `URLSessionTransportTests` |
+| **Transport security.** HTTPS by default; plain HTTP only with explicit per-server opt-in; no global ATS exceptions; certificate pinning for self-signed certificates. | Enforced: `ServerEndpoint` rejects `http` without `.plainHTTPAcknowledged`, user info, queries, and fragments; `check-sources.sh` rejects `NSAllowsArbitraryLoads`. Pinning arrives with the TLS policy. | `RedactionTests.endpointValidation` |
+| **Server data is untrusted.** Typed decoding, size, string, and list limits, unknown enum values tolerated, text shown verbatim, no web views, URLs opened only on tap. | Enforced: `ResponseLimits`, `ServerText`, `BoundedList`, `UnknownCaseDecodable`, `ServerTextLabel`; `check-sources.sh` rejects `WKWebView`. | `UnraidClientTests`, `URLSessionTransportTests` |
+| **Only the user's server.** No telemetry, analytics, crash-reporting SDKs, remote configuration, ads, tracking, fonts, CDNs, or update checks. Container icons only after an explicit opt-in. | Enforced in part: `URLSession` exists only in `URLSessionTransport`, which talks only to the configured endpoint. No dependencies. | `URLSessionTransportTests` |
+| **No leaks.** No sensitive data in logs, errors, descriptions, crash reports, Spotlight, Handoff, App Intents donations, snapshots, or screenshots. | Enforced: redacted descriptions, data-free errors, `ArrayedLog` accepts static strings only; `check-sources.sh` rejects `print`, `NSLog`, `os_log`, and `Logger` elsewhere. | `RedactionTests` |
+| **Data at rest.** Caches use `NSFileProtectionComplete`, are excluded from backups, and are removed with the server. | Rule; arrives with caching. | — |
+| **App lock.** LocalAuthentication backed by Keychain access control, not only UI state; no bypass on failure or cancellation. | Rule; arrives with the app lock. | — |
+| **Demo mode.** Fully offline, synthetic, clearly labeled, never mixed with real servers. | Enforced: `DemoTransport` has no networking (`check-sources.sh`) and refuses mutations. | `DemoTransportTests`, `DemoModeUITests` |
+| **Honest claims and naming.** No overstated security claims; no implied affiliation with Lime Technology; no Unraid logos. | Rule; non-affiliation notice in the README and app. | — |
+| **Dependencies.** Apple frameworks only, unless approved; pinned exactly; no binaries or build plugins. | Rule; CI tools are pinned and checksum-verified. | — |
+| **Tests never touch real servers.** Mocks and synthetic fixtures only. | Enforced: `MockURLProtocol` fails requests without a stub. | `URLSessionTransportTests.noNetworkWithoutStub` |
+
+## Reporting
+
+Vulnerabilities are reported privately as described in [SECURITY.md](../SECURITY.md), never in issues, pull requests, commits, or code comments.

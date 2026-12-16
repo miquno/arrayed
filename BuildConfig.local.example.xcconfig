@@ -1,0 +1,5 @@
+// Copy this file to BuildConfig.local.xcconfig (ignored by git) for local signing settings.
+// Nothing here is needed to build and test on a simulator.
+
+// Your Apple Developer team, needed only to run on a device or to archive.
+// DEVELOPMENT_TEAM = YOURTEAMID
