@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+
+# XcodeGen builds the Xcode project from project.yml; collapse it in diffs.
+*.pbxproj linguist-generated=true
