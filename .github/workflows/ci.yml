@@ -1,0 +1,129 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly run on main to catch runner image and toolchain drift.
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  XCODE_VERSION: "27.3"
+  XCODEGEN_VERSION: "2.46.0"
+  XCODEGEN_SHA256: "4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806"
+  ACTIONLINT_VERSION: "1.7.12"
+  ACTIONLINT_SHA256: "aba9ced2dee8d27fecca3dc7feb1a7f9a52caefa1eb46f3271ea66b6e0e6953f"
+
+jobs:
+  lint:
+    name: lint
+    # The only GitHub-hosted image with Xcode 27.
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: scripts/ci/select-xcode.sh "$XCODE_VERSION"
+
+      - name: Install pinned tools
+        env:
+          INSTALL_ACTIONLINT: "1"
+        run: scripts/ci/install-tools.sh
+
+      - name: Check that project.yml reproduces the committed project
+        run: |
+          xcodegen generate
+          git diff --exit-code -- Arrayed.xcodeproj Arrayed/Info.plist
+          untracked="$(git status --porcelain --untracked-files=all -- Arrayed.xcodeproj Arrayed/Info.plist)"
+          if [ -n "$untracked" ]; then
+            echo "$untracked"
+            exit 1
+          fi
+
+      - name: Lint Swift sources and project rules
+        run: scripts/lint.sh
+
+      - name: Lint workflows
+        run: actionlint
+
+  unit-tests:
+    name: unit-tests
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: scripts/ci/select-xcode.sh "$XCODE_VERSION"
+
+      - name: Install pinned tools
+        run: scripts/ci/install-tools.sh
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Pick simulator
+        id: simulator
+        run: echo "udid=$(scripts/find-simulator.sh iPhone)" >> "$GITHUB_OUTPUT"
+
+      - name: Build and run unit and package tests
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcodebuild test \
+            -project Arrayed.xcodeproj \
+            -scheme Arrayed \
+            -destination "id=$SIMULATOR_UDID" \
+            -derivedDataPath build/DerivedData \
+            -skip-testing:ArrayedUITests \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES
+
+  ui-tests:
+    name: ui-tests
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: scripts/ci/select-xcode.sh "$XCODE_VERSION"
+
+      - name: Install pinned tools
+        run: scripts/ci/install-tools.sh
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Pick simulator
+        id: simulator
+        run: echo "udid=$(scripts/find-simulator.sh iPhone)" >> "$GITHUB_OUTPUT"
+
+      - name: Run demo-mode UI tests
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcodebuild test \
+            -project Arrayed.xcodeproj \
+            -scheme Arrayed \
+            -destination "id=$SIMULATOR_UDID" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:ArrayedUITests \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES
