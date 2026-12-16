@@ -1,0 +1,4 @@
+// Shared build settings for every target. Project-wide settings live in project.yml.
+// Local signing settings (for example DEVELOPMENT_TEAM) go into BuildConfig.local.xcconfig in the
+// repository root, which is ignored by git. Copy BuildConfig.local.example.xcconfig to start.
+#include? "../BuildConfig.local.xcconfig"
