@@ -26,7 +26,9 @@ public protocol UnraidTransport: Sendable {
 
 - ephemeral `URLSessionConfiguration`: no cookies, no URL cache, no credential storage, TLS 1.2 or later, request and resource timeouts;
 - one `POST` to `<base>/graphql` with the key in the `x-api-key` header;
-- every redirect refused (`RedirectRejectingDelegate`) and every `3xx` response treated as an error, so the key never travels to another origin;
+- certificates checked by `ServerSessionDelegate` during the TLS handshake, before the key is sent: the system decides, or, if the user pinned a certificate for this server, exactly that certificate is accepted;
+- a refused certificate available as `rejectedCertificate`, so the app can show its fingerprint and ask the user; errors never carry it;
+- every redirect refused (`ServerSessionDelegate`) and every `3xx` response treated as an error, so the key never travels to another origin;
 - the response body streamed and cut off as soon as it exceeds the request's size limit;
 - no retries.
 
@@ -70,7 +72,7 @@ Every response is attacker-controlled. `UnraidClient` applies `ResponseLimits` (
 
 ## No leaks by design
 
-- `APICredential`, `ServerEndpoint`, `ServerText`, `BoundedList`, `TransportResponse`, and response models have redacted `description`, `debugDescription`, and reflection.
+- `APICredential`, `ServerEndpoint`, `CertificateFingerprint`, `ServerText`, `BoundedList`, `TransportResponse`, and response models have redacted `description`, `debugDescription`, and reflection.
 - `UnraidAPIError` cases carry no URLs, hosts, keys, server text, or bodies. `URLError` values are mapped to data-free cases, dropping their failing URL.
 - `ArrayedLog` is the only logging entry point. It accepts static messages and `UnraidAPIError.logCode` values only.
 
@@ -88,7 +90,6 @@ Features use `@Observable` models on the main actor that own an `UnraidClient` a
 
 These arrive through their own issues; none exists yet.
 
-- **Keychain and server profiles:** a separate package (`ArrayedSecurity`) that alone may import `Security` and `LocalAuthentication`. It stores keys and header values with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, without iCloud sync, and removes keys, pins, and caches when a server is removed.
-- **TLS policy:** per-server certificate pinning with a confirmed fingerprint, and explicit per-server opt-in for plain HTTP, both inside `URLSessionTransport`.
+- **Keychain and server profiles:** a separate package (`ArrayedSecurity`) that alone may access the Keychain and import `LocalAuthentication`. (`UnraidAPI` imports `Security` only to read TLS certificates.) It stores keys and header values with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, without iCloud sync, and removes keys, pins, and caches when a server is removed.
 - **Widgets:** read-only, through a shared container that holds only what the widget displays, never credentials.
 - **Mac app:** decided in its own issue.

@@ -12,3 +12,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `UnraidAPI` package: transport, typed queries, confirmed mutations, and response limits.
 - Offline demo server with synthetic data, and a placeholder screen that shows a demo value.
 - Connection test in the API client: checks reachability, the API key, the Unraid and API versions, and which features the key can read. Requires Unraid 7.2.0 with API 4.25.3 or later.
+- TLS policy in the API client: self-signed certificates can be pinned per server by their SHA-256 fingerprint, and a changed certificate blocks the connection. Self-signed certificates and plain HTTP work only on the local network.

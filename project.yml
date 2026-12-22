@@ -44,6 +44,11 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
+        # The only ATS exception: self-signed certificates and plain HTTP on the local network, each only after
+        # a per-server opt-in in the app (see docs/security-model.md).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Arrayed connects to the Unraid servers you add on your local network.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: true
