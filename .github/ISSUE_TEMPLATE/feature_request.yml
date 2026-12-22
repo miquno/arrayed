@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a new capability for Arrayed.
+title: "[Feature]: "
+labels: ["type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: Please describe the need first; the solution can be discussed in the issue.
+  - type: textarea
+    id: need
+    attributes:
+      label: User need
+      description: What do you want to achieve, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: permissions
+    attributes:
+      label: API permissions likely needed
+      description: Which Unraid API resources and actions would this need (for example `DOCKER:READ_ANY`)? Does it change server state?
+  - type: textarea
+    id: safety
+    attributes:
+      label: Privacy and safety considerations
+      description: Could this change server state, expose data, or contact anything other than the user's server?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

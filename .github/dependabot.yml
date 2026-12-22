@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # GitHub Actions only. Actions stay pinned to full commit SHAs; Dependabot updates SHA and version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci
+    labels:
+      - "area: ci"
+      - "type: task"
