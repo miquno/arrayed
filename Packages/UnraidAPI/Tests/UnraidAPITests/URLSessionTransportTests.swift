@@ -92,6 +92,14 @@ struct URLSessionTransportTests {
         }
     }
 
+    @Test("The connection test reports a rejected key after a single request")
+    func connectionTestWithRejectedKey() async {
+        MockURLProtocol.reset { _ in .init(statusCode: 401) }
+        let result = await ConnectionTest(client: makeClient()).run()
+        #expect(result == .failed(.unauthenticated))
+        #expect(MockURLProtocol.recordedRequests.count == 1)
+    }
+
     @Test("Without a stub, the mock refuses the request instead of reaching the network")
     func noNetworkWithoutStub() async {
         MockURLProtocol.reset(handler: nil)

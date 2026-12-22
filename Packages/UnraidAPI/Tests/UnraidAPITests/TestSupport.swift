@@ -14,21 +14,27 @@ enum Fixture {
     static let versionsResponse = json(#"{"data":{"info":{"versions":{"core":{"unraid":"7.2.0","api":"4.37.14"}}}}}"#)
 }
 
-/// A transport that answers with a fixed response and records what it was asked to send.
+/// A transport that answers with fixed responses and records what it was asked to send.
 final class StubTransport: UnraidTransport, @unchecked Sendable {
+    typealias Answer = Result<TransportResponse, UnraidAPIError>
+
     private let lock = NSLock()
     private var _requests: [GraphQLRequest] = []
-    let response: TransportResponse
+    private let answer: @Sendable (_ operationName: String) -> Answer
 
-    init(statusCode: Int = 200, body: Data) {
-        response = TransportResponse(statusCode: statusCode, body: body)
+    init(answer: @escaping @Sendable (_ operationName: String) -> Answer) {
+        self.answer = answer
+    }
+
+    convenience init(statusCode: Int = 200, body: Data) {
+        self.init { _ in .success(TransportResponse(statusCode: statusCode, body: body)) }
     }
 
     var requests: [GraphQLRequest] { lock.withLock { _requests } }
 
     func send(_ request: GraphQLRequest) async throws(UnraidAPIError) -> TransportResponse {
         lock.withLock { _requests.append(request) }
-        return response
+        return try answer(request.operationName).get()
     }
 }
 
