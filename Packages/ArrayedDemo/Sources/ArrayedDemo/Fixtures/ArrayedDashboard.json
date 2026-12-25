@@ -1,0 +1,75 @@
+{
+  "data": {
+    "info": {
+      "os": {
+        "hostname": "demo-tower",
+        "uptime": "2026-11-28T06:15:00.000Z"
+      },
+      "cpu": {
+        "brand": "Example CPU 8-Core",
+        "cores": 8,
+        "threads": 16
+      }
+    },
+    "metrics": {
+      "cpu": {
+        "percentTotal": 13.44,
+        "cpus": [
+          {
+            "percentTotal": 22.5
+          },
+          {
+            "percentTotal": 8.1
+          },
+          {
+            "percentTotal": 14.0
+          },
+          {
+            "percentTotal": 5.2
+          },
+          {
+            "percentTotal": 41.7
+          },
+          {
+            "percentTotal": 12.3
+          },
+          {
+            "percentTotal": 9.8
+          },
+          {
+            "percentTotal": 3.4
+          },
+          {
+            "percentTotal": 18.6
+          },
+          {
+            "percentTotal": 7.7
+          },
+          {
+            "percentTotal": 11.9
+          },
+          {
+            "percentTotal": 2.5
+          },
+          {
+            "percentTotal": 36.2
+          },
+          {
+            "percentTotal": 10.4
+          },
+          {
+            "percentTotal": 6.6
+          },
+          {
+            "percentTotal": 4.1
+          }
+        ]
+      },
+      "memory": {
+        "total": 34359738368,
+        "available": 20401094656,
+        "percentTotal": 40.62
+      }
+    }
+  }
+}

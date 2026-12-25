@@ -1,0 +1,150 @@
+{
+  "data": {
+    "docker": {
+      "containers": [
+        {
+          "id": "demo:container-0001",
+          "names": [
+            "/media-server"
+          ],
+          "image": "registry.example/media-server:latest",
+          "state": "RUNNING",
+          "status": "Up 3 weeks (healthy)",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 8096,
+              "publicPort": 8096,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 7359,
+              "publicPort": 7359,
+              "type": "UDP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0002",
+          "names": [
+            "/photos"
+          ],
+          "image": "registry.example/photos:2.4",
+          "state": "RUNNING",
+          "status": "Up 6 days (healthy)",
+          "created": 1788086400,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 3001,
+              "publicPort": 2283,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0003",
+          "names": [
+            "/photos-database"
+          ],
+          "image": "registry.example/database:17",
+          "state": "RUNNING",
+          "status": "Up 6 days",
+          "created": 1788086400,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 5432,
+              "publicPort": null,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0004",
+          "names": [
+            "/notes"
+          ],
+          "image": "registry.example/notes:stable",
+          "state": "RUNNING",
+          "status": "Up 2 hours",
+          "created": 1788200000,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 80,
+              "publicPort": 8080,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0005",
+          "names": [
+            "/reverse-proxy"
+          ],
+          "image": "registry.example/reverse-proxy:3",
+          "state": "RUNNING",
+          "status": "Up 3 weeks",
+          "created": 1788300000,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 80,
+              "publicPort": 80,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 443,
+              "publicPort": 443,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0006",
+          "names": [
+            "/recipes"
+          ],
+          "image": "registry.example/recipes:1.12",
+          "state": "PAUSED",
+          "status": "Up 4 days (Paused)",
+          "created": 1788400000,
+          "autoStart": false,
+          "ports": [
+            {
+              "privatePort": 9000,
+              "publicPort": 9925,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0007",
+          "names": [
+            "/backup"
+          ],
+          "image": "registry.example/backup:latest",
+          "state": "EXITED",
+          "status": "Exited (0) 9 hours ago",
+          "created": 1788500000,
+          "autoStart": false,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0008",
+          "names": [
+            "/game-server"
+          ],
+          "image": "registry.example/game-server:latest",
+          "state": "EXITED",
+          "status": "Exited (137) 5 weeks ago",
+          "created": 1788600000,
+          "autoStart": false,
+          "ports": []
+        }
+      ]
+    }
+  }
+}

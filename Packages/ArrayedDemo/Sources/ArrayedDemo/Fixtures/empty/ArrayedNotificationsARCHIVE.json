@@ -1,0 +1,21 @@
+{
+  "data": {
+    "notifications": {
+      "overview": {
+        "unread": {
+          "info": 0,
+          "warning": 0,
+          "alert": 0,
+          "total": 0
+        },
+        "archive": {
+          "info": 0,
+          "warning": 0,
+          "alert": 0,
+          "total": 0
+        }
+      },
+      "list": []
+    }
+  }
+}

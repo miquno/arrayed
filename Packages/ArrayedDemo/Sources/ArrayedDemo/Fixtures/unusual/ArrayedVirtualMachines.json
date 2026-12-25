@@ -1,0 +1,28 @@
+{
+  "data": {
+    "vms": {
+      "domains": [
+        {
+          "id": "demo:vm-0001",
+          "name": "A virtual machine whose owner described its whole purpose in the name instead of the notes",
+          "state": "RUNNING"
+        },
+        {
+          "id": "demo:vm-0002",
+          "name": null,
+          "state": "CRASHED"
+        },
+        {
+          "id": "demo:vm-0003",
+          "name": "migrating",
+          "state": "MIGRATING"
+        },
+        {
+          "id": "demo:vm-0004",
+          "name": "asleep",
+          "state": "PMSUSPENDED"
+        }
+      ]
+    }
+  }
+}

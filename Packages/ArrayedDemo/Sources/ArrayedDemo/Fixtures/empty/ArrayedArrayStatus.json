@@ -1,0 +1,40 @@
+{
+  "data": {
+    "array": {
+      "state": "STOPPED",
+      "capacity": {
+        "kilobytes": {
+          "used": "0",
+          "total": "0"
+        }
+      },
+      "parityCheckStatus": {
+        "status": "NEVER_RUN",
+        "progress": 0,
+        "speed": "0",
+        "date": null,
+        "duration": null,
+        "errors": null
+      },
+      "boot": {
+        "id": "demo:EXAMPLE_FLASH_SERIAL-0001",
+        "name": "flash",
+        "device": "sda",
+        "size": 31250000,
+        "status": "DISK_OK",
+        "temp": null,
+        "warning": null,
+        "critical": null,
+        "numErrors": 0,
+        "fsType": "vfat",
+        "fsSize": 31680000,
+        "fsUsed": 1584000,
+        "rotational": false,
+        "isSpinning": true
+      },
+      "parities": [],
+      "disks": [],
+      "caches": []
+    }
+  }
+}
