@@ -78,7 +78,7 @@ public enum ServerComponent: Sendable, Equatable {
 public enum ConnectionFailure: Error, Sendable, Equatable {
     /// The server could not be reached.
     case unreachable(UnraidAPIError.NetworkFailure)
-    /// The secure connection failed or the certificate is not trusted.
+    /// The secure connection failed, the certificate is not trusted or has changed, or plain HTTP was blocked.
     case tlsProblem(UnraidAPIError.NetworkFailure)
     /// The API key is wrong or revoked.
     case unauthenticated
@@ -93,7 +93,7 @@ public enum ConnectionFailure: Error, Sendable, Equatable {
         switch error {
         case .network(let failure):
             switch failure {
-            case .secureConnectionFailed, .serverCertificateUntrusted:
+            case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateChanged, .plainHTTPBlocked:
                 self = .tlsProblem(failure)
             case .timedOut, .cannotConnect, .notConnectedToInternet, .other:
                 self = .unreachable(failure)

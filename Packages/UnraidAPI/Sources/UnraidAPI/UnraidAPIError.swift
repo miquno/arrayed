@@ -51,7 +51,12 @@ public enum UnraidAPIError: Error, Sendable, Equatable {
         case cannotConnect
         case notConnectedToInternet
         case secureConnectionFailed
+        /// The system does not trust the certificate, and none is pinned.
         case serverCertificateUntrusted
+        /// The certificate is not the one the user pinned.
+        case serverCertificateChanged
+        /// The system blocked plain HTTP, which works only on the local network.
+        case plainHTTPBlocked
         case other
     }
 
@@ -110,6 +115,8 @@ extension UnraidAPIError {
         case .serverCertificateUntrusted, .serverCertificateHasBadDate, .serverCertificateHasUnknownRoot,
             .serverCertificateNotYetValid:
             return .network(.serverCertificateUntrusted)
+        case .appTransportSecurityRequiresSecureConnection:
+            return .network(.plainHTTPBlocked)
         case .httpTooManyRedirects, .redirectToNonExistentLocation:
             return .redirectRejected
         case .dataLengthExceedsMaximum:

@@ -59,7 +59,7 @@ These rules are part of the security model ([docs/security-model.md](docs/securi
 
 ## Tests
 
-- Tests never contact a real server and never use real API keys. Use the demo server, `StubTransport`, or `MockURLProtocol`, which fails any request it was not told to expect.
+- Tests never contact a real server and never use real API keys. Use the demo server, `StubTransport`, `MockURLProtocol`, which fails any request it was not told to expect, or `LoopbackTLSServer` on `127.0.0.1` for certificate checks.
 - Fixtures use obviously fake data: hosts like `tower.example` or addresses from `192.0.2.0/24`, keys like `test-key-0000-not-real`, container names like `media-server` or `notes`.
 - A fixture derived from a real API response must be fully anonymized (names, hosts, addresses, serial numbers, keys, paths) before it is committed, and the pull request must say so.
 - UI tests and screenshots use demo mode only.

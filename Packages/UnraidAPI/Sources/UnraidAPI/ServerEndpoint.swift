@@ -29,14 +29,17 @@ extension APICredential: CustomStringConvertible, CustomDebugStringConvertible, 
 public struct ServerEndpoint: Sendable, Equatable {
     /// How the connection is protected.
     public enum TransportSecurity: Sendable, Equatable {
-        /// HTTPS. The default.
+        /// HTTPS with a certificate the system trusts. The default.
         case https
+        /// HTTPS with exactly this certificate, after the user confirmed its fingerprint for this server.
+        case pinnedCertificate(CertificateFingerprint)
         /// Plain HTTP, allowed only after the user explicitly acknowledged the warning for this server.
         case plainHTTPAcknowledged
     }
 
     package let graphQLURL: URL
     package let credential: APICredential
+    let pin: CertificateFingerprint?
 
     /// Creates an endpoint from the server's base address.
     ///
@@ -44,7 +47,7 @@ public struct ServerEndpoint: Sendable, Equatable {
     ///   - baseURL: The server's address, such as `https://tower.example`. A path prefix is kept for
     ///     servers behind a reverse proxy. User info, queries, and fragments are rejected.
     ///   - credential: The API key.
-    ///   - security: `.https` unless the user opted in to plain HTTP for this server.
+    ///   - security: `.https` unless the user pinned a certificate or opted in to plain HTTP for this server.
     public init(baseURL: URL, credential: APICredential, security: TransportSecurity = .https)
         throws(UnraidAPIError)
     {
@@ -80,6 +83,11 @@ public struct ServerEndpoint: Sendable, Equatable {
         }
         self.graphQLURL = url
         self.credential = credential
+        if case .pinnedCertificate(let fingerprint) = security {
+            pin = fingerprint
+        } else {
+            pin = nil
+        }
     }
 }
 
