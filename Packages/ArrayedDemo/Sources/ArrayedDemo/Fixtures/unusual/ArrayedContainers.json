@@ -1,0 +1,229 @@
+{
+  "data": {
+    "docker": {
+      "containers": [
+        {
+          "id": "demo:container-0001",
+          "names": [
+            "/a-container-with-a-name-that-never-seems-to-end-a-container-with-a-name-that-never-seems-to-end-a-container-with-a-name-that-never-seems-to-end-a-container-with-a-name-that-never-seems-to-end"
+          ],
+          "image": "registry.example/nested/nested/nested/nested/nested/nested/nested/nested/nested/nested/nested/nested/image:latest",
+          "state": "RUNNING",
+          "status": "Up 1 second (unhealthy)",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 9000,
+              "publicPort": 9000,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9001,
+              "publicPort": 9001,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9002,
+              "publicPort": 9002,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9003,
+              "publicPort": 9003,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9004,
+              "publicPort": 9004,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9005,
+              "publicPort": 9005,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9006,
+              "publicPort": 9006,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9007,
+              "publicPort": 9007,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9008,
+              "publicPort": 9008,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9009,
+              "publicPort": 9009,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9010,
+              "publicPort": 9010,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9011,
+              "publicPort": 9011,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9012,
+              "publicPort": 9012,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9013,
+              "publicPort": 9013,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9014,
+              "publicPort": 9014,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9015,
+              "publicPort": 9015,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9016,
+              "publicPort": 9016,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9017,
+              "publicPort": 9017,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9018,
+              "publicPort": 9018,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9019,
+              "publicPort": 9019,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9020,
+              "publicPort": 9020,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9021,
+              "publicPort": 9021,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9022,
+              "publicPort": 9022,
+              "type": "TCP"
+            },
+            {
+              "privatePort": 9023,
+              "publicPort": 9023,
+              "type": "TCP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0002",
+          "names": [
+            "/**bold** [link](https://elsewhere.example)"
+          ],
+          "image": "registry.example/markdown",
+          "state": "RUNNING",
+          "status": "Up 5 minutes",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0003",
+          "names": [
+            "/<b>html</b>"
+          ],
+          "image": "registry.example/html",
+          "state": "EXITED",
+          "status": "Exited (1) 1 minute ago",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0004",
+          "names": [
+            "/evil‮txt.exe"
+          ],
+          "image": "registry.example/right-to-left",
+          "state": "RUNNING",
+          "status": "Up 5 minutes",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0005",
+          "names": [
+            "/ملاحظات"
+          ],
+          "image": "registry.example/arabic",
+          "state": "RUNNING",
+          "status": "Up 5 minutes",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0006",
+          "names": [
+            "/日本語のコンテナ"
+          ],
+          "image": "registry.example/japanese",
+          "state": "RUNNING",
+          "status": "Up 5 minutes",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": []
+        },
+        {
+          "id": "demo:container-0007",
+          "names": [
+            "/restarting"
+          ],
+          "image": "registry.example/restarting",
+          "state": "RESTARTING",
+          "status": "Restarting (1) 3 seconds ago",
+          "created": 1788000000,
+          "autoStart": true,
+          "ports": [
+            {
+              "privatePort": 5000,
+              "publicPort": 5000,
+              "type": "SCTP"
+            }
+          ]
+        },
+        {
+          "id": "demo:container-0008",
+          "names": [],
+          "image": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "state": "EXITED",
+          "status": "",
+          "created": 0,
+          "autoStart": true,
+          "ports": []
+        }
+      ]
+    }
+  }
+}

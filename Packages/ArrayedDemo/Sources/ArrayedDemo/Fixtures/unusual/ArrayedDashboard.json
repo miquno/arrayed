@@ -1,0 +1,407 @@
+{
+  "data": {
+    "info": {
+      "os": {
+        "hostname": "a-server-with-a-name-that-is-much-longer-than-any-screen-is-wide",
+        "uptime": "not a date"
+      },
+      "cpu": {
+        "brand": "Example CPU With An Extraordinarily Long Marketing Name And 64 Cores",
+        "cores": 64,
+        "threads": 128
+      }
+    },
+    "metrics": {
+      "cpu": {
+        "percentTotal": 98.75,
+        "cpus": [
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 100.0
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          },
+          {
+            "percentTotal": 97.5
+          }
+        ]
+      },
+      "memory": null
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "data": {
+    "notifications": {
+      "overview": {
+        "unread": {
+          "info": 2,
+          "warning": 1,
+          "alert": 0,
+          "total": 3
+        },
+        "archive": {
+          "info": 2,
+          "warning": 1,
+          "alert": 1,
+          "total": 4
+        }
+      },
+      "list": [
+        {
+          "id": "demo:notification-0004",
+          "title": "Array",
+          "subject": "Array health report: passed",
+          "description": "The array has 5 disks, including parity.",
+          "importance": "INFO",
+          "timestamp": "2026-12-20T00:20:00.000Z"
+        },
+        {
+          "id": "demo:notification-0005",
+          "title": "UPS",
+          "subject": "Alert: power lost",
+          "description": "The server is running on battery.",
+          "importance": "ALERT",
+          "timestamp": "2026-12-11T21:47:00.000Z"
+        },
+        {
+          "id": "demo:notification-0006",
+          "title": "Disk usage",
+          "subject": "Warning: disk2 is almost full",
+          "description": "disk2 is 93 % full.",
+          "importance": "WARNING",
+          "timestamp": "2026-12-08T11:05:00.000Z"
+        },
+        {
+          "id": "demo:notification-0007",
+          "title": "Parity check",
+          "subject": "Parity check finished",
+          "description": "No errors found.",
+          "importance": "INFO",
+          "timestamp": "2026-11-24T05:31:00.000Z"
+        }
+      ]
+    }
+  }
+}

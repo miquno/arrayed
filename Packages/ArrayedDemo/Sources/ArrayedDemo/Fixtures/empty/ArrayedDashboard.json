@@ -1,0 +1,39 @@
+{
+  "data": {
+    "info": {
+      "os": {
+        "hostname": "new-server",
+        "uptime": "2026-12-20T09:00:00.000Z"
+      },
+      "cpu": {
+        "brand": "Example CPU 4-Core",
+        "cores": 4,
+        "threads": 4
+      }
+    },
+    "metrics": {
+      "cpu": {
+        "percentTotal": 0.6,
+        "cpus": [
+          {
+            "percentTotal": 1.2
+          },
+          {
+            "percentTotal": 0.4
+          },
+          {
+            "percentTotal": 0.8
+          },
+          {
+            "percentTotal": 0.0
+          }
+        ]
+      },
+      "memory": {
+        "total": 8589934592,
+        "available": 7516192768,
+        "percentTotal": 12.5
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+import Foundation
+import Testing
+import UnraidAPI
+
+@testable import ArrayedDemo
+
+@Suite("Demo scenarios")
+struct DemoScenarioTests {
+    private func client(_ scenario: DemoScenario) -> UnraidClient {
+        UnraidClient(transport: DemoTransport(scenario: scenario))
+    }
+
+    @Test("Every scenario answers every query", arguments: DemoScenario.allCases)
+    func everyQuery(scenario: DemoScenario) async throws {
+        let client = client(scenario)
+        _ = try await client.send(ServerVersionsQuery())
+        _ = try await client.send(DashboardQuery())
+        _ = try await client.send(ArrayStatusQuery())
+        _ = try await client.send(ContainersQuery())
+        _ = try await client.send(VirtualMachinesQuery())
+        for folder in NotificationsQuery.Folder.allCases {
+            _ = try await client.send(NotificationsQuery(folder: folder))
+        }
+    }
+
+    @Test("The standard server is healthy, with a parity check, a warm disk, and a sleeping disk")
+    func standard() async throws {
+        let client = client(.standard)
+        let dashboard = try await client.send(DashboardQuery())
+        #expect(dashboard.serverName?.value == "demo-tower")
+        #expect(dashboard.bootDate != nil)
+        #expect(dashboard.processorLoad?.threadPercents.count == dashboard.processor.threads)
+
+        let array = try await client.send(ArrayStatusQuery())
+        #expect(array.state == .started)
+        #expect(array.parityCheck.status == .running)
+        #expect((array.parities + array.disks + array.caches).allSatisfy { $0.status == .healthy })
+        #expect(array.totalBytes == array.disks.compactMap(\.fileSystemSizeBytes).reduce(0, +))
+        #expect(array.disks.contains { ($0.temperatureCelsius ?? 0) > ($0.warningCelsius ?? .max) })
+        #expect(array.disks.contains { $0.isSpinning == false && $0.temperatureCelsius == nil })
+
+        let containers = try await client.send(ContainersQuery()).containers
+        #expect(Set(containers.map(\.state)) == [.running, .paused, .exited])
+        #expect(containers.first?.name?.value == "media-server")
+        #expect(try await !client.send(VirtualMachinesQuery()).machines.isEmpty)
+    }
+
+    @Test("Unread and archived notifications differ and match their counts")
+    func notificationFolders() async throws {
+        let client = client(.standard)
+        let unread = try await client.send(NotificationsQuery(folder: .unread))
+        let archive = try await client.send(NotificationsQuery(folder: .archive))
+        #expect(unread.notifications.count == unread.unread.total)
+        #expect(archive.notifications.count == archive.archive.total)
+        #expect(Set(unread.notifications.map(\.id)).isDisjoint(with: archive.notifications.map(\.id)))
+        #expect(unread.unread == archive.unread)
+    }
+
+    @Test("The empty server has no content")
+    func empty() async throws {
+        let client = client(.empty)
+        let array = try await client.send(ArrayStatusQuery())
+        #expect(array.state == .stopped)
+        #expect(array.disks.isEmpty && array.parities.isEmpty && array.caches.isEmpty)
+        #expect(try await client.send(ContainersQuery()).containers.isEmpty)
+        #expect(try await client.send(VirtualMachinesQuery()).machines.isEmpty)
+        #expect(try await client.send(NotificationsQuery(folder: .unread)).notifications.isEmpty)
+    }
+
+    @Test("The unusual server covers unknown values, missing data, and hostile names")
+    func unusual() async throws {
+        let client = client(.unusual)
+        let dashboard = try await client.send(DashboardQuery())
+        #expect(dashboard.bootDate == nil)
+        #expect(dashboard.memory == nil)
+
+        let array = try await client.send(ArrayStatusQuery())
+        #expect(array.state == .unknown)
+        #expect(array.disks.contains { $0.status == .unknown })
+        #expect(array.disks.first?.errorCount == .max)
+
+        let containers = try await client.send(ContainersQuery()).containers
+        #expect(containers.contains { $0.state == .unknown })
+        #expect(containers.contains { $0.name == nil })
+        #expect(containers.contains { $0.name?.value == "eviltxt.exe" })
+        #expect(try await client.send(VirtualMachinesQuery()).machines.contains { $0.state == .unknown })
+        let notifications = try await client.send(NotificationsQuery(folder: .unread)).notifications
+        #expect(notifications.contains { $0.importance == .unknown })
+    }
+
+    @Test("Fixtures name no hosts outside the reserved example domain")
+    func syntheticHosts() throws {
+        let folder = try #require(Bundle.module.url(forResource: "Fixtures", withExtension: nil))
+        let files = try #require(FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil))
+        var count = 0
+        for case let file as URL in files where file.pathExtension == "json" {
+            count += 1
+            let text = try String(contentsOf: file, encoding: .utf8)
+            for match in text.matches(of: /https?:\/\/([^\/"\)\s]+)/) {
+                #expect(match.1.hasSuffix(".example"))
+            }
+        }
+        #expect(count > DemoScenario.allCases.count)
+    }
+}

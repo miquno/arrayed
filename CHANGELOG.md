@@ -11,3 +11,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Project structure, contribution and security guidelines, and continuous integration.
 - `UnraidAPI` package: transport, typed queries, confirmed mutations, and response limits.
 - Offline demo server with synthetic data, and a placeholder screen that shows a demo value.
+- Read-only queries for the dashboard, array and disks, Docker containers, virtual machines, and notifications, with synthetic demo data for each: a healthy server, an empty one, and one with problems and unusual data. No screens use them yet.

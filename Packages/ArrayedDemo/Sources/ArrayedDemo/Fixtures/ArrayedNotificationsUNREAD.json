@@ -1,0 +1,46 @@
+{
+  "data": {
+    "notifications": {
+      "overview": {
+        "unread": {
+          "info": 2,
+          "warning": 1,
+          "alert": 0,
+          "total": 3
+        },
+        "archive": {
+          "info": 2,
+          "warning": 1,
+          "alert": 1,
+          "total": 4
+        }
+      },
+      "list": [
+        {
+          "id": "demo:notification-0001",
+          "title": "Disk temperature",
+          "subject": "Warning: disk2 is hot",
+          "description": "disk2 has reached 47 °C.",
+          "importance": "WARNING",
+          "timestamp": "2026-12-24T09:12:00.000Z"
+        },
+        {
+          "id": "demo:notification-0002",
+          "title": "Parity check",
+          "subject": "Parity check started",
+          "description": "Size: 16 TB",
+          "importance": "INFO",
+          "timestamp": "2026-12-24T02:00:00.000Z"
+        },
+        {
+          "id": "demo:notification-0003",
+          "title": "Docker",
+          "subject": "Update available for notes",
+          "description": "A new version of notes is available.",
+          "importance": "INFO",
+          "timestamp": "2026-12-23T18:30:00.000Z"
+        }
+      ]
+    }
+  }
+}
