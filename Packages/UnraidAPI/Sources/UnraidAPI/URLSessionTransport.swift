@@ -1,15 +1,24 @@
 import Foundation
+import os
 
 /// The transport for real servers.
 ///
 /// - Uses an ephemeral session: no cookies, no URL cache, no credential storage.
 /// - Sends the API key only to the configured endpoint, in the `x-api-key` header.
+/// - Accepts only certificates the system trusts, or exactly the pinned one (see ``ServerSessionDelegate``).
 /// - Rejects every redirect, so the key can never be carried to another origin.
 /// - Stops reading as soon as the response grows beyond the request's size limit.
 /// - Never retries.
 public final class URLSessionTransport: UnraidTransport {
     private let endpoint: ServerEndpoint
     private let session: URLSession
+    private let delegate: ServerSessionDelegate
+
+    /// The certificate the server presented when the last connection was refused because of it.
+    ///
+    /// Shown to the user, who decides whether to pin it. `nil` if the certificate was not the problem.
+    public var rejectedCertificate: CertificateFingerprint? { rejected.withLock { $0 } }
+    private let rejected = OSAllocatedUnfairLock<CertificateFingerprint?>(initialState: nil)
 
     public convenience init(endpoint: ServerEndpoint) {
         self.init(endpoint: endpoint, configuration: Self.makeConfiguration())
@@ -17,11 +26,8 @@ public final class URLSessionTransport: UnraidTransport {
 
     package init(endpoint: ServerEndpoint, configuration: URLSessionConfiguration) {
         self.endpoint = endpoint
-        self.session = URLSession(
-            configuration: configuration,
-            delegate: RedirectRejectingDelegate(),
-            delegateQueue: nil
-        )
+        delegate = ServerSessionDelegate(pin: endpoint.pin)
+        session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
     }
 
     deinit {
@@ -78,22 +84,23 @@ public final class URLSessionTransport: UnraidTransport {
                 }
                 body.append(byte)
             }
+            rejected.withLock { $0 = nil }
             return TransportResponse(statusCode: http.statusCode, body: body)
         } catch {
-            throw UnraidAPIError.from(error)
+            throw resolve(error)
         }
     }
-}
 
-/// Refuses every HTTP redirect. A GraphQL POST has no reason to be redirected, and following one could
-/// carry the API key to a different origin.
-package final class RedirectRejectingDelegate: NSObject, URLSessionTaskDelegate, Sendable {
-    package func urlSession(
-        _ session: URLSession,
-        task: URLSessionTask,
-        willPerformHTTPRedirection response: HTTPURLResponse,
-        newRequest request: URLRequest
-    ) async -> URLRequest? {
-        nil
+    /// Records a refused certificate and tells a refused pin apart from a cancelled request.
+    private func resolve(_ error: any Error) -> UnraidAPIError {
+        var apiError = UnraidAPIError.from(error)
+        if apiError == .cancelled, delegate.hasPinMismatch, !Task.isCancelled {
+            apiError = .network(.serverCertificateChanged)
+        }
+        let isRefused =
+            apiError == .network(.serverCertificateChanged) || apiError == .network(.serverCertificateUntrusted)
+        let certificate = isRefused ? delegate.presentedCertificate : nil
+        rejected.withLock { $0 = certificate }
+        return apiError
     }
 }

@@ -55,7 +55,7 @@ struct URLSessionTransportTests {
 
     @Test("The session delegate refuses every redirect, including to another origin")
     func delegateRefusesRedirects() async throws {
-        let delegate = RedirectRejectingDelegate()
+        let delegate = ServerSessionDelegate(pin: nil)
         let session = URLSession(configuration: MockURLProtocol.configuration())
         let origin = try #require(URL(string: "https://tower.example/graphql"))
         let elsewhere = try #require(URL(string: "https://elsewhere.example/graphql"))

@@ -73,7 +73,7 @@ Renders the app's views and any mocks in `scratch/mocks/` to PNG files under `sc
 
 ## Test data and fixtures
 
-- Tests never contact a real server. Use `StubTransport` for client logic, `MockURLProtocol` for the transport (it fails every request without a stub), and `DemoTransport` for app and UI tests.
+- Tests never contact a real server. Use `StubTransport` for client logic, `MockURLProtocol` for the transport (it fails every request without a stub), `LoopbackTLSServer` for certificate checks (a real TLS handshake on `127.0.0.1` with throwaway certificates), and `DemoTransport` for app and UI tests.
 - Fixtures contain synthetic data only: hosts like `tower.example`, addresses from `192.0.2.0/24`, keys like `test-key-0000-not-real`, container names like `media-server` or `notes`.
 - Demo fixtures live in `Packages/ArrayedDemo/Sources/ArrayedDemo/Fixtures/<operationName>.json`.
 - A fixture derived from a real API response must be fully anonymized before it is committed, and the pull request must say so.
