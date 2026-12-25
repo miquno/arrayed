@@ -13,13 +13,16 @@
 		3EAEBE244EE1DC59B324586D /* DemoModeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4869C1FF40019D74DABDB2 /* DemoModeUITests.swift */; };
 		3FA118540F96C95E7B9CAC7C /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 40A1680E6171154FBAD6C8BB /* Localizable.xcstrings */; };
 		5F4D16A8D143DDA23AAC9F18 /* RenderCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12A45F526BBACF14740937EC /* RenderCatalog.swift */; };
+		6DD3103717BD7475864271BD /* KeychainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D24CDB4FD1FC55AC9761504F /* KeychainTests.swift */; };
 		6FD549B9A8E4B8EDE2CEB568 /* UnraidAPI in Frameworks */ = {isa = PBXBuildFile; productRef = DDF44883698860B754F0E07D /* UnraidAPI */; };
 		7330CB36A755A1E1E77113E5 /* DemoModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C989A49B7FECE213FF6C4A /* DemoModelTests.swift */; };
+		7598495E87F5EDD6DD118482 /* ArrayedSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = C43D2988D24CE0405671BDEE /* ArrayedSecurity */; };
 		7C77C86951B220062D614218 /* ArrayedDemo in Frameworks */ = {isa = PBXBuildFile; productRef = B295937884D59F807749F26F /* ArrayedDemo */; };
 		826B589C4268D1E60C78CE80 /* DemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2542BA2D987BAE335CC593C /* DemoView.swift */; };
 		AD2E05DED6084FBB4F721B8A /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAE06FC0763884B0FD0CCB62 /* HomeView.swift */; };
 		AE63C8051A747EB9316E2C85 /* DemoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45A5839164EEA0CAAC09DEA3 /* DemoModel.swift */; };
 		B6EC9D6D4FEF4E702A37A101 /* ViewRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B96F0945CC3FE42E67647DEC /* ViewRenderTests.swift */; };
+		CF76B1B58255104153604A40 /* ArrayedSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = 1A8B120B89A572F30C76A254 /* ArrayedSecurity */; };
 		F9758FDAB74FE31FBAA0571A /* UnraidAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 58D0D7677549EB19E6DE2DFD /* UnraidAPI */; };
 		FC2899D6701487F71BD1B0E4 /* ArrayedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC0937EE1513F7E222BB89F /* ArrayedApp.swift */; };
 /* End PBXBuildFile section */
@@ -45,6 +48,7 @@
 		060DD59FD8A721266303A23A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		12A45F526BBACF14740937EC /* RenderCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderCatalog.swift; sourceTree = "<group>"; };
 		1E4869C1FF40019D74DABDB2 /* DemoModeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoModeUITests.swift; sourceTree = "<group>"; };
+		213F1D0765F9673F8DD6DD54 /* ArrayedSecurity */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ArrayedSecurity; path = Packages/ArrayedSecurity; sourceTree = SOURCE_ROOT; };
 		271AC6445DD32D043FC60DD7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		363FAB19C09C4CCF062142C5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		40A1680E6171154FBAD6C8BB /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -59,6 +63,7 @@
 		B96F0945CC3FE42E67647DEC /* ViewRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewRenderTests.swift; sourceTree = "<group>"; };
 		BEC0937EE1513F7E222BB89F /* ArrayedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrayedApp.swift; sourceTree = "<group>"; };
 		D170BB20DC36C1D24183DC18 /* Arrayed.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Arrayed.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D24CDB4FD1FC55AC9761504F /* KeychainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTests.swift; sourceTree = "<group>"; };
 		E2EC9208C6D942AF6770EED4 /* ArrayedTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ArrayedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAE06FC0763884B0FD0CCB62 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -82,6 +87,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6FD549B9A8E4B8EDE2CEB568 /* UnraidAPI in Frameworks */,
+				7598495E87F5EDD6DD118482 /* ArrayedSecurity in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +97,7 @@
 			files = (
 				F9758FDAB74FE31FBAA0571A /* UnraidAPI in Frameworks */,
 				7C77C86951B220062D614218 /* ArrayedDemo in Frameworks */,
+				CF76B1B58255104153604A40 /* ArrayedSecurity in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -157,6 +164,7 @@
 			children = (
 				0B9F3941BD3D7CD722617E5B /* Rendering */,
 				75C989A49B7FECE213FF6C4A /* DemoModelTests.swift */,
+				D24CDB4FD1FC55AC9761504F /* KeychainTests.swift */,
 			);
 			path = ArrayedTests;
 			sourceTree = "<group>";
@@ -217,6 +225,7 @@
 			isa = PBXGroup;
 			children = (
 				6D558BB22A70DDED7DD6364F /* ArrayedDemo */,
+				213F1D0765F9673F8DD6DD54 /* ArrayedSecurity */,
 				8B408C0FB9963B3D61C649CF /* UnraidAPI */,
 			);
 			path = Packages;
@@ -272,6 +281,7 @@
 			packageProductDependencies = (
 				58D0D7677549EB19E6DE2DFD /* UnraidAPI */,
 				B295937884D59F807749F26F /* ArrayedDemo */,
+				1A8B120B89A572F30C76A254 /* ArrayedSecurity */,
 			);
 			productName = Arrayed;
 			productReference = D170BB20DC36C1D24183DC18 /* Arrayed.app */;
@@ -296,6 +306,7 @@
 			name = ArrayedTests;
 			packageProductDependencies = (
 				DDF44883698860B754F0E07D /* UnraidAPI */,
+				C43D2988D24CE0405671BDEE /* ArrayedSecurity */,
 			);
 			productName = ArrayedTests;
 			productReference = E2EC9208C6D942AF6770EED4 /* ArrayedTests.xctest */;
@@ -333,6 +344,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				2E847AE273E4002F583C0A5E /* XCLocalSwiftPackageReference "Packages/ArrayedDemo" */,
+				AD1253DB14CEB877172D625D /* XCLocalSwiftPackageReference "Packages/ArrayedSecurity" */,
 				6FB3CAF1B4BEF728C5B90BFE /* XCLocalSwiftPackageReference "Packages/UnraidAPI" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -393,6 +405,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				7330CB36A755A1E1E77113E5 /* DemoModelTests.swift in Sources */,
+				6DD3103717BD7475864271BD /* KeychainTests.swift in Sources */,
 				5F4D16A8D143DDA23AAC9F18 /* RenderCatalog.swift in Sources */,
 				B6EC9D6D4FEF4E702A37A101 /* ViewRenderTests.swift in Sources */,
 			);
@@ -713,9 +726,17 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/UnraidAPI;
 		};
+		AD1253DB14CEB877172D625D /* XCLocalSwiftPackageReference "Packages/ArrayedSecurity" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ArrayedSecurity;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		1A8B120B89A572F30C76A254 /* ArrayedSecurity */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ArrayedSecurity;
+		};
 		58D0D7677549EB19E6DE2DFD /* UnraidAPI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = UnraidAPI;
@@ -723,6 +744,10 @@
 		B295937884D59F807749F26F /* ArrayedDemo */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ArrayedDemo;
+		};
+		C43D2988D24CE0405671BDEE /* ArrayedSecurity */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ArrayedSecurity;
 		};
 		DDF44883698860B754F0E07D /* UnraidAPI */ = {
 			isa = XCSwiftPackageProductDependency;
