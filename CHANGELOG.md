@@ -10,8 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Project structure, contribution and security guidelines, and continuous integration.
 - `UnraidAPI` package: transport, typed queries, confirmed mutations, and response limits.
-- Offline demo server with synthetic data, and a placeholder screen that shows a demo value.
+- Offline demo server with synthetic data.
 - Connection test in the API client: checks reachability, the API key, the Unraid and API versions, and which features the key can read. Requires Unraid 7.2.0 with API 4.25.3 or later.
 - TLS policy in the API client: self-signed certificates can be pinned per server by their SHA-256 fingerprint, and a changed certificate blocks the connection. Self-signed certificates and plain HTTP work only on the local network.
 - Storage for server profiles, API keys, and custom reverse proxy headers, only in the Keychain of the device and never synced. Removing a server deletes all of its data, and servers left over from an earlier installation are deleted when the app is first opened. No screens use it yet.
 - Read-only queries for the dashboard, array and disks, Docker containers, virtual machines, and notifications, with synthetic demo data for each: a healthy server, an empty one, and one with problems and unusual data. No screens use them yet.
+- App shell: start screen, tabs for dashboard, array, Docker, and VMs with a sidebar on iPad, a server list, and an entry to demo mode. The dashboard shows only the versions so far; the other sections are placeholders.

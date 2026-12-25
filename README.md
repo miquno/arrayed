@@ -6,7 +6,7 @@ Unraid® is a registered trademark of Lime Technology, Inc. This application is 
 
 ## Status
 
-Arrayed is in early development and not available on the App Store yet. The repository currently contains the project structure, the API client foundation, an offline demo server, and a placeholder screen. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
+Arrayed is in early development and not available on the App Store yet. The repository currently contains the project structure, the API client foundation, an offline demo server, and the app shell with placeholder sections. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
 
 ## Principles
 

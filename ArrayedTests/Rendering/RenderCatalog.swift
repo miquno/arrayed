@@ -24,13 +24,21 @@ enum RenderCatalog {
     /// The app's views, always with demo data.
     @MainActor static var builtIn: [RenderEntry] {
         [
-            RenderEntry(name: "Home") { AnyView(HomeView()) },
-            RenderEntry(name: "Demo") {
-                let model = DemoModel()
-                await model.load()
-                return AnyView(NavigationStack { DemoView(model: model) })
+            RenderEntry(name: "Welcome") { AnyView(WelcomeView(openDemo: {})) },
+            RenderEntry(name: "Dashboard") { await shell(.dashboard) },
+            RenderEntry(name: "Docker") { await shell(.docker) },
+            RenderEntry(name: "Servers") {
+                let model = AppModel()
+                model.openDemo()
+                return AnyView(ServersView(model: model))
             },
         ]
+    }
+
+    @MainActor private static func shell(_ section: AppSection) async -> AnyView {
+        let model = AppModel()
+        model.openDemo()
+        return AnyView(RootView(model: model, section: section))
     }
 
     @MainActor static var mocks: [RenderEntry] {
