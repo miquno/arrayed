@@ -1,0 +1,23 @@
+{
+  "data": {
+    "vms": {
+      "domains": [
+        {
+          "id": "demo:vm-0001",
+          "name": "home-automation",
+          "state": "RUNNING"
+        },
+        {
+          "id": "demo:vm-0002",
+          "name": "linux-desktop",
+          "state": "SHUTOFF"
+        },
+        {
+          "id": "demo:vm-0003",
+          "name": "test-lab",
+          "state": "PAUSED"
+        }
+      ]
+    }
+  }
+}

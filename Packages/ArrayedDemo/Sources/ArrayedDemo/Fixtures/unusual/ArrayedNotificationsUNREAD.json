@@ -1,0 +1,62 @@
+{
+  "data": {
+    "notifications": {
+      "overview": {
+        "unread": {
+          "info": 1,
+          "warning": 2,
+          "alert": 1,
+          "total": 5
+        },
+        "archive": {
+          "info": 0,
+          "warning": 0,
+          "alert": 0,
+          "total": 0
+        }
+      },
+      "list": [
+        {
+          "id": "demo:notification-0001",
+          "title": "Parity check",
+          "subject": "Alert: parity check failed",
+          "description": "1289 errors found.",
+          "importance": "ALERT",
+          "timestamp": "2026-12-01T16:13:00.000Z"
+        },
+        {
+          "id": "demo:notification-0002",
+          "title": "",
+          "subject": "",
+          "description": "",
+          "importance": "INFO",
+          "timestamp": null
+        },
+        {
+          "id": "demo:notification-0003",
+          "title": "**Markdown** and <b>HTML</b>",
+          "subject": "[Tap here](https://elsewhere.example)",
+          "description": "Shown as plain text.",
+          "importance": "WARNING",
+          "timestamp": "yesterday"
+        },
+        {
+          "id": "demo:notification-0004",
+          "title": "Unknown importance",
+          "subject": "A level this version does not know",
+          "description": "Must still be shown.",
+          "importance": "CATASTROPHE",
+          "timestamp": "2026-11-30T10:00:00.000Z"
+        },
+        {
+          "id": "demo:notification-0005",
+          "title": "Long text",
+          "subject": "A subject that keeps going well past the end of the line because nobody limited it",
+          "description": "This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. This sentence is repeated. ",
+          "importance": "WARNING",
+          "timestamp": "2026-11-29T10:00:00.000Z"
+        }
+      ]
+    }
+  }
+}

@@ -34,7 +34,7 @@ Planned values; each feature issue confirms them against the schema and a test s
 | --- | --- | --- |
 | Connection test, version and capability detection | `INFO:READ_ANY` | No |
 | Dashboard (system metrics) | `INFO:READ_ANY` | No |
-| Array, disks, parity status | `ARRAY:READ_ANY`, `DISK:READ_ANY` | No |
+| Array, disks, parity status | `ARRAY:READ_ANY` | No |
 | Docker containers (list, detail) | `DOCKER:READ_ANY` | No |
 | Docker start, stop, restart | `DOCKER:UPDATE_ANY` | Yes, with confirmation |
 | Notifications (list) | `NOTIFICATIONS:READ_ANY` | No |
@@ -48,6 +48,20 @@ Planned values; each feature issue confirms them against the schema and a test s
 - The schema is published as `api/generated-schema.graphql` in the Unraid API repository. Arrayed does not commit a copy (the repository is licensed differently); queries are written by hand as `QueryOperation` and `MutationOperation` types, and this document records the schema version they were checked against.
 - The server limits query cost, depth (20), aliases (100), and tokens. Arrayed's queries are small and named.
 - The API applies rate limiting. `HTTP 429` maps to `UnraidAPIError.rateLimited`; Arrayed does not retry automatically.
+
+## Queries
+
+Checked against the published schemas at `v4.25.3` and `v4.37.14`.
+
+| Query | Reads | Notes |
+| --- | --- | --- |
+| `DashboardQuery` | `info { os cpu }`, `metrics { cpu memory }` | `info.os.uptime` is the boot time, not a duration. |
+| `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. The separate `disks` query is not used, because it inspects the disk hardware. |
+| `ContainersQuery` | `docker { containers }` | `isUpdateAvailable` is behind a server feature flag and therefore not requested. API 4.25.3 reports paused containers as `EXITED`. |
+| `VirtualMachinesQuery` | `vms { domains }` | The server answers with an error while its VM service is off. |
+| `NotificationsQuery` | `notifications { overview list }` | The latest 100 of one folder (unread or archive). |
+
+`BigInt` values arrive as JSON numbers, or as strings when they are too large for JavaScript. Both are accepted.
 
 ## Compatibility at runtime
 
