@@ -13,6 +13,18 @@ struct DemoTransportTests {
         #expect(versions.api?.value == "4.37.14")
     }
 
+    @Test("The demo server passes the connection test with every feature readable")
+    func connectionTest() async {
+        let result = await ConnectionTest(client: UnraidClient(transport: DemoTransport())).run()
+        guard case .connected(let capabilities) = result else {
+            Issue.record("the demo server did not pass the connection test")
+            return
+        }
+        for feature in ServerFeature.allCases {
+            #expect(capabilities.access(to: feature) == .allowed)
+        }
+    }
+
     @Test("The demo server refuses mutations")
     func refusesMutations() async {
         let client = UnraidClient(transport: DemoTransport())

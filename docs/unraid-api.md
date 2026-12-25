@@ -9,7 +9,7 @@ Unraid® is a trademark of Lime Technology, Inc. Not affiliated.
 | | Minimum | Notes |
 | --- | --- | --- |
 | Unraid OS | 7.2 | The API is built into the operating system from 7.2 on. Earlier versions need the Unraid Connect plugin, which Arrayed does not ask users to install. |
-| Unraid API | to be set | The minimum API version is defined together with the connection test and capability detection. The queries in this repository were checked against the schema at tag `v4.37.14` (last schema change in commit `3371fd43a354259aa2527f006d1f3d561fa3923a`). |
+| Unraid API | 4.25.3 | The version that ships with Unraid 7.2.0. The queries in this repository were checked against the schemas at tags `v4.25.3` and `v4.37.14`. |
 
 ## Endpoint and authentication
 
@@ -53,6 +53,9 @@ Planned values; each feature issue confirms them against the schema and a test s
 
 - `ServerVersionsQuery` reads `info { versions { core { unraid api } } }` to identify the Unraid OS and API versions.
 - Capabilities are detected, not assumed: a missing permission (`FORBIDDEN`) disables the feature with an explanation; missing or unknown fields decode as absent or `.unknown` instead of failing the whole screen.
+- `ConnectionTest` checks a server before it is saved. It reads the versions first and stops if the server is unreachable, rejects the key, or is too old. A prerelease of a minimum version counts as older than that version.
+- It then probes read access to `array`, `docker`, `notifications`, and `vms` with one small query each. The versions query itself proves `INFO:READ_ANY`. Each feature is reported as allowed, denied, or undetermined (the probe failed for another reason).
+- The probes cover read access only. They do not test `UPDATE_ANY`, because only a change to the server could prove it, and they do not test `DISK:READ_ANY`, because the `disks` query makes the server inspect its disk hardware.
 - When a server is older than the minimum, Arrayed shows a clear message. It never falls back to undocumented endpoints.
 
 ## Sources
