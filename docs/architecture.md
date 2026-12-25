@@ -1,6 +1,6 @@
 # Architecture
 
-Arrayed is a SwiftUI app for iPhone and iPad with two local Swift packages. The structure keeps the core rules hard to break: one way to talk to a server, separate types for reading and changing server state, and no server data in logs or errors.
+Arrayed is a SwiftUI app for iPhone and iPad with three local Swift packages. The structure keeps the core rules hard to break: one way to talk to a server, separate types for reading and changing server state, and no server data in logs or errors.
 
 ## Modules
 
@@ -9,8 +9,9 @@ Arrayed is a SwiftUI app for iPhone and iPad with two local Swift packages. The 
 | `Arrayed` (app target) | App entry point, features (`Features/`), shared UI (`DesignSystem/`), resources | Networking code, `URLSession`, raw response parsing |
 | `UnraidAPI` (package) | Transport protocol and `URLSessionTransport`, operation types, `UnraidClient`, confirmation tokens, response limits, untrusted-data types (`ServerText`, `BoundedList`, `UnknownCaseDecodable`), `ArrayedLog` | UI, Keychain access, persistence |
 | `ArrayedDemo` (package) | `DemoTransport` and synthetic JSON fixtures | Any networking API |
+| `ArrayedSecurity` (package) | `ServerProfileStore`, server profiles and credentials, Keychain access | UI, networking code |
 
-`scripts/check-sources.sh` enforces the boundaries that access control cannot: `URLSession` only in `URLSessionTransport`, no networking in `ArrayedDemo`, `Logger` only in `ArrayedLog`, no `print`, and `confirm()` only in the confirmation flow.
+`scripts/check-sources.sh` enforces the boundaries that access control cannot: `URLSession` only in `URLSessionTransport`, no networking in `ArrayedDemo`, Keychain access only in `ArrayedSecurity`, `Logger` only in `ArrayedLog`, no `print`, and `confirm()` only in the confirmation flow.
 
 ## Transport
 
@@ -25,7 +26,7 @@ public protocol UnraidTransport: Sendable {
 `URLSessionTransport` is the implementation for real servers:
 
 - ephemeral `URLSessionConfiguration`: no cookies, no URL cache, no credential storage, TLS 1.2 or later, request and resource timeouts;
-- one `POST` to `<base>/graphql` with the key in the `x-api-key` header;
+- one `POST` to `<base>/graphql` with the key in the `x-api-key` header and the server's custom headers, if it has any;
 - certificates checked by `ServerSessionDelegate` during the TLS handshake, before the key is sent: the system decides, or, if the user pinned a certificate for this server, exactly that certificate is accepted;
 - a refused certificate available as `rejectedCertificate`, so the app can show its fingerprint and ask the user; errors never carry it;
 - every redirect refused (`ServerSessionDelegate`) and every `3xx` response treated as an error, so the key never travels to another origin;
@@ -72,7 +73,7 @@ Every response is attacker-controlled. `UnraidClient` applies `ResponseLimits` (
 
 ## No leaks by design
 
-- `APICredential`, `ServerEndpoint`, `CertificateFingerprint`, `ServerText`, `BoundedList`, `TransportResponse`, and response models have redacted `description`, `debugDescription`, and reflection.
+- `APICredential`, `CustomHeader`, `ServerEndpoint`, `ServerProfile`, `ServerSecrets`, `CertificateFingerprint`, `ServerText`, `BoundedList`, `TransportResponse`, and response models have redacted `description`, `debugDescription`, and reflection.
 - `UnraidAPIError` cases carry no URLs, hosts, keys, server text, or bodies. `URLError` values are mapped to data-free cases, dropping their failing URL.
 - `ArrayedLog` is the only logging entry point. It accepts static messages and `UnraidAPIError.logCode` values only.
 
@@ -82,6 +83,20 @@ Tests: `RedactionTests`.
 
 `DemoTransport` implements `UnraidTransport` with JSON fixtures named after the operation (`Fixtures/<operationName>.json`). It refuses every mutation and unknown operation and has no networking code. The app's demo entry uses the real `UnraidClient` with `DemoTransport`, so demo mode exercises the same decoding and limits as a real server. Demo mode is clearly labeled in the UI.
 
+## Server profiles and credentials
+
+`ServerProfileStore` keeps the servers the user added. Everything is in the Keychain, readable only while the device is unlocked, never synced, and never moved to another device. Nothing about a server is written to files or `UserDefaults`.
+
+- Each server has two items: the profile (name, address, transport security, certificate pin) and the credentials (API key, custom headers). Listing servers does not load any credentials; `endpoint(for:)` loads them when a connection is about to be made.
+- The credentials are stored together with the address they were entered for, and are refused for any other address.
+- A stored server that is damaged or not understood is reported as unreadable. It never falls back to weaker transport security, and it can be removed.
+- `remove(_:)` deletes the credentials first, then the profile with its pin. A failure is reported, and the server stays in the list until it is gone completely. Caches will be removed here too, once they exist.
+- The Keychain keeps an app's items when the app is deleted. `InstallationMarker`, an empty file in the app's folder, tells a new installation from an existing one: if it is missing, `prepare()` deletes all stored servers before anything is read or saved. The app calls it at launch.
+
+`CustomHeader` is a header for a reverse proxy. Headers that Arrayed or the system sets, such as `Host`, `Cookie`, and `x-api-key`, are rejected.
+
+Tests: `ServerProfileStoreTests` in the package, with memory instead of the Keychain; `KeychainTests` in the app's tests, because the Keychain needs an app.
+
 ## State and navigation
 
 Features use `@Observable` models on the main actor that own an `UnraidClient` and expose a state enum (`idle`, `loading`, `loaded`, `failed`). Views are plain SwiftUI. Navigation is a `NavigationStack` placeholder; the real app shell is designed through the design process.
@@ -90,6 +105,6 @@ Features use `@Observable` models on the main actor that own an `UnraidClient` a
 
 These arrive through their own issues; none exists yet.
 
-- **Keychain and server profiles:** a separate package (`ArrayedSecurity`) that alone may access the Keychain and import `LocalAuthentication`. (`UnraidAPI` imports `Security` only to read TLS certificates.) It stores keys and header values with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, without iCloud sync, and removes keys, pins, and caches when a server is removed.
+- **App lock:** in `ArrayedSecurity`, the only module that may import `LocalAuthentication`.
 - **Widgets:** read-only, through a shared container that holds only what the widget displays, never credentials.
 - **Mac app:** decided in its own issue.

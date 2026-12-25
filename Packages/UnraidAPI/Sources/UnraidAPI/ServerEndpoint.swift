@@ -39,7 +39,11 @@ public struct ServerEndpoint: Sendable, Equatable {
 
     package let graphQLURL: URL
     package let credential: APICredential
+    package let customHeaders: [CustomHeader]
     let pin: CertificateFingerprint?
+
+    /// The most custom headers one server can have.
+    public static let maxCustomHeaders = 20
 
     /// Creates an endpoint from the server's base address.
     ///
@@ -48,9 +52,34 @@ public struct ServerEndpoint: Sendable, Equatable {
     ///     servers behind a reverse proxy. User info, queries, and fragments are rejected.
     ///   - credential: The API key.
     ///   - security: `.https` unless the user pinned a certificate or opted in to plain HTTP for this server.
-    public init(baseURL: URL, credential: APICredential, security: TransportSecurity = .https)
-        throws(UnraidAPIError)
-    {
+    ///   - customHeaders: Headers for a reverse proxy in front of the server. Names must be unique.
+    public init(
+        baseURL: URL,
+        credential: APICredential,
+        security: TransportSecurity = .https,
+        customHeaders: [CustomHeader] = []
+    ) throws(UnraidAPIError) {
+        graphQLURL = try Self.graphQLURL(baseURL: baseURL, security: security)
+        guard customHeaders.count <= Self.maxCustomHeaders,
+            Set(customHeaders.map { $0.name.lowercased() }).count == customHeaders.count
+        else {
+            throw .invalidEndpoint(.invalidCustomHeaders)
+        }
+        self.credential = credential
+        self.customHeaders = customHeaders
+        if case .pinnedCertificate(let fingerprint) = security {
+            pin = fingerprint
+        } else {
+            pin = nil
+        }
+    }
+
+    /// Checks a server address without a credential, with the same rules as the initializer.
+    public static func validate(baseURL: URL, security: TransportSecurity) throws(UnraidAPIError) {
+        _ = try graphQLURL(baseURL: baseURL, security: security)
+    }
+
+    private static func graphQLURL(baseURL: URL, security: TransportSecurity) throws(UnraidAPIError) -> URL {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw .invalidEndpoint(.missingHost)
         }
@@ -81,13 +110,7 @@ public struct ServerEndpoint: Sendable, Equatable {
         guard let url = components.url else {
             throw .invalidEndpoint(.missingHost)
         }
-        self.graphQLURL = url
-        self.credential = credential
-        if case .pinnedCertificate(let fingerprint) = security {
-            pin = fingerprint
-        } else {
-            pin = nil
-        }
+        return url
     }
 }
 

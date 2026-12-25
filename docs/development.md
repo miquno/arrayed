@@ -51,6 +51,7 @@ Package tests on the Mac (fast, no simulator):
 ```bash
 swift test --package-path Packages/UnraidAPI
 swift test --package-path Packages/ArrayedDemo
+swift test --package-path Packages/ArrayedSecurity
 ```
 
 ## Lint and format
