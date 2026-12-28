@@ -83,6 +83,17 @@
                ReferencedContainer = "container:Packages/ArrayedDemo">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ArrayedSecurityTests"
+               BuildableName = "ArrayedSecurityTests"
+               BlueprintName = "ArrayedSecurityTests"
+               ReferencedContainer = "container:Packages/ArrayedSecurity">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

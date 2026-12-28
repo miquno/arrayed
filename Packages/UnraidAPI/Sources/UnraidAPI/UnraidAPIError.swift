@@ -43,6 +43,8 @@ public enum UnraidAPIError: Error, Sendable, Equatable {
         case plainHTTPNotAcknowledged
         case containsCredentials
         case containsQueryOrFragment
+        /// Too many custom headers, or two with the same name.
+        case invalidCustomHeaders
     }
 
     /// Network failures, reduced to what the user can act on.

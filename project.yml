@@ -29,6 +29,8 @@ packages:
     path: Packages/UnraidAPI
   ArrayedDemo:
     path: Packages/ArrayedDemo
+  ArrayedSecurity:
+    path: Packages/ArrayedSecurity
 targets:
   Arrayed:
     type: application
@@ -76,6 +78,7 @@ targets:
     dependencies:
       - package: UnraidAPI
       - package: ArrayedDemo
+      - package: ArrayedSecurity
   ArrayedTests:
     type: bundle.unit-test
     platform: iOS
@@ -94,6 +97,7 @@ targets:
     dependencies:
       - target: Arrayed
       - package: UnraidAPI
+      - package: ArrayedSecurity
   ArrayedUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -122,5 +126,6 @@ schemes:
         - ArrayedUITests
         - package: UnraidAPI/UnraidAPITests
         - package: ArrayedDemo/ArrayedDemoTests
+        - package: ArrayedSecurity/ArrayedSecurityTests
     archive:
       config: Release

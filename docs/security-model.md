@@ -8,7 +8,7 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 | --- | --- | --- |
 | **No unconfirmed server changes.** Every mutation needs an explicit user action and, if disruptive, a confirmation. No mutations in the background, on launch, from previews, from notifications, or as retries. | Enforced: separate query and mutation types; mutations only via non-copyable, single-use `ConfirmedMutation`; document kind check; `confirm()` allowed in one file only (`check-sources.sh`). | `MutationConfirmationTests` |
 | **Least privilege on the server.** Only the official Unraid API; minimum key permissions per feature; read-only setup possible; missing permissions degrade gracefully. | Rule; permissions documented in [unraid-api.md](unraid-api.md). `FORBIDDEN` maps to `permissionDenied`. | `UnraidClientTests` |
-| **Credentials stay in the Keychain.** Never in `UserDefaults`, files, databases, URLs, logs, the clipboard, or shared containers. Sent only to the configured server. | Enforced in part: `APICredential` is redacted; redirects are refused; `check-sources.sh` flags credentials in `UserDefaults`. Keychain storage arrives with server profiles. | `RedactionTests`, `URLSessionTransportTests` |
+| **Credentials stay in the Keychain.** Never in `UserDefaults`, files, databases, URLs, logs, the clipboard, or shared containers. Sent only to the configured server. | Enforced: `ServerProfileStore` writes only to the Keychain (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, no sync) and binds credentials to the address they were entered for; credential types are redacted; redirects are refused; `check-sources.sh` allows Keychain calls in one file only and flags credentials in `UserDefaults`. | `ServerProfileStoreTests`, `KeychainTests`, `CustomHeaderTests`, `RedactionTests`, `URLSessionTransportTests` |
 | **Transport security.** HTTPS by default; plain HTTP only with explicit per-server opt-in; no global ATS exceptions; self-signed certificates only when pinned per server. | Enforced: `ServerSessionDelegate` accepts what the system trusts, or exactly the pinned certificate, before the key is sent; `ServerEndpoint` rejects `http` without `.plainHTTPAcknowledged`, user info, queries, and fragments; `check-sources.sh` rejects `NSAllowsArbitraryLoads`. | `CertificatePinningTests`, `RedactionTests.endpointValidation` |
 | **Server data is untrusted.** Typed decoding, size, string, and list limits, unknown enum values tolerated, text shown verbatim, no web views, URLs opened only on tap. | Enforced: `ResponseLimits`, `ServerText`, `BoundedList`, `UnknownCaseDecodable`, `ServerTextLabel`; `check-sources.sh` rejects `WKWebView`. | `UnraidClientTests`, `URLSessionTransportTests` |
 | **Only the user's server.** No telemetry, analytics, crash-reporting SDKs, remote configuration, ads, tracking, fonts, CDNs, or update checks. Container icons only after an explicit opt-in. | Enforced in part: `URLSession` exists only in `URLSessionTransport`, which talks only to the configured endpoint. No dependencies. | `URLSessionTransportTests` |
@@ -27,6 +27,13 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 - **A changed certificate** blocks the connection, even if the system trusts the new one. It is never adopted automatically; the user has to confirm the new fingerprint.
 - **Plain HTTP** needs its own opt-in per server. The API key then travels unencrypted.
 - **Local network only.** The app sets `NSAllowsLocalNetworking` and no other ATS exception. iOS therefore blocks self-signed certificates and plain HTTP for regular domain names, whatever the user chose in the app. Such servers need a trusted certificate.
+
+## Stored servers
+
+- **What is stored:** name, address, transport security, certificate pin, API key, and custom headers of each server, only in the Keychain of this device.
+- **Removing a server** deletes all of it.
+- **Deleting the app** does not delete Keychain items; iOS keeps them. Arrayed deletes them the first time it is opened after being installed again. Until then they stay on the device, readable only by Arrayed and only while the device is unlocked. To leave nothing behind, remove the servers in the app before deleting it.
+- **Backups:** the items cannot be restored to another device, so servers have to be added again there.
 
 ## Reporting
 

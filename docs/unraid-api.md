@@ -15,6 +15,7 @@ Unraid® is a trademark of Lime Technology, Inc. Not affiliated.
 
 - GraphQL over HTTP: `POST <server>/graphql`, on the same host as the web interface. A path prefix is supported for reverse proxies.
 - Authentication: an API key in the `x-api-key` header. Arrayed uses API keys only; it does not use web interface sessions or cookies.
+- Custom headers for a reverse proxy in front of the server (for example Cloudflare Access) are sent with every request, only to the configured address.
 - Keys are created by the server owner under *Settings → Management Access → API Keys*, or with `unraid-api apikey --create` on the server.
 
 ## Permission model

@@ -39,6 +39,7 @@ read_into app_sources < <(git ls-files -- 'Arrayed/*.swift')
 read_into demo_sources < <(git ls-files -- 'Packages/ArrayedDemo/Sources/*.swift')
 read_into non_transport < <(production_sources | grep -v '^Packages/UnraidAPI/Sources/UnraidAPI/URLSessionTransport.swift$')
 read_into non_log < <(production_sources | grep -v '^Packages/UnraidAPI/Sources/UnraidAPI/ArrayedLog.swift$')
+read_into non_keychain < <(production_sources | grep -v '^Packages/ArrayedSecurity/Sources/ArrayedSecurity/Keychain.swift$')
 read_into plists < <(git ls-files -- '*.plist' '*.entitlements' 'project.yml')
 
 fail_on "print-style output is not allowed in production code; use ArrayedLog" \
@@ -51,6 +52,12 @@ fail_on "the demo server must never use the network" '(URLSession|URLRequest|NWC
 fail_on "no web views for server content" '(import WebKit|WKWebView)' ${sources[@]+"${sources[@]}"}
 fail_on "no global ATS exceptions" '(NSAllowsArbitraryLoads|NSExceptionAllowsInsecureHTTPLoads)' ${plists[@]+"${plists[@]}"}
 fail_on "credentials never go to UserDefaults" 'UserDefaults.*([Kk]ey|[Tt]oken|[Pp]assword|[Ss]ecret|[Cc]redential)' \
+    ${sources[@]+"${sources[@]}"}
+
+fail_on "the Keychain is used only in ArrayedSecurity/Keychain.swift" '(SecItem(Add|Update|Delete|CopyMatching)|kSecAttr)' \
+    ${non_keychain[@]+"${non_keychain[@]}"}
+fail_on "Keychain items are readable only while unlocked, only on this device, and never synced" \
+    '(kSecAttrAccessible(Always|AfterFirstUnlock|WhenPasscode|WhenUnlocked([^T]|$))|kSecAttrSynchronizable.*(true|Any))' \
     ${sources[@]+"${sources[@]}"}
 
 # Mutations are confirmed only by the app's single confirmation flow (added with the first mutation).

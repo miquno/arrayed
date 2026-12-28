@@ -4,7 +4,7 @@ import os
 /// The transport for real servers.
 ///
 /// - Uses an ephemeral session: no cookies, no URL cache, no credential storage.
-/// - Sends the API key only to the configured endpoint, in the `x-api-key` header.
+/// - Sends the API key, in the `x-api-key` header, and the custom headers only to the configured endpoint.
 /// - Accepts only certificates the system trusts, or exactly the pinned one (see ``ServerSessionDelegate``).
 /// - Rejects every redirect, so the key can never be carried to another origin.
 /// - Stops reading as soon as the response grows beyond the request's size limit.
@@ -56,6 +56,9 @@ public final class URLSessionTransport: UnraidTransport {
         urlRequest.httpBody = request.body
         urlRequest.httpShouldHandleCookies = false
         urlRequest.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        for header in endpoint.customHeaders {
+            urlRequest.setValue(header.value, forHTTPHeaderField: header.name)
+        }
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
         urlRequest.setValue("application/graphql-response+json, application/json", forHTTPHeaderField: "Accept")
         urlRequest.setValue(endpoint.credential.value, forHTTPHeaderField: "x-api-key")
