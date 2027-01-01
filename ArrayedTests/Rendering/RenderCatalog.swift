@@ -43,6 +43,8 @@ enum RenderCatalog {
         [
             RenderEntry(name: "Welcome") { AnyView(WelcomeView(model: AppModel())) },
             RenderEntry(name: "Dashboard") { await shell(.dashboard) },
+            RenderEntry(name: "DashboardEmpty") { await shell(.dashboard, .empty) },
+            RenderEntry(name: "DashboardUnusual") { await shell(.dashboard, .unusual) },
             RenderEntry(name: "Array") { await shell(.array) },
             RenderEntry(name: "ArrayEmpty") { await shell(.array, .empty) },
             RenderEntry(name: "ArrayUnusual") { await shell(.array, .unusual) },

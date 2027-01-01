@@ -25,7 +25,7 @@ struct SectionsView: View {
     var body: some View {
         TabView(selection: $section) {
             Tab("Dashboard", systemImage: "gauge.with.dots.needle.50percent", value: AppSection.dashboard) {
-                page { DashboardView(session: session) }
+                page { DashboardView(session: session, section: $section) }
             }
             Tab("Array", systemImage: "internaldrive", value: AppSection.array) {
                 page { ArrayView(model: session.data.array) }

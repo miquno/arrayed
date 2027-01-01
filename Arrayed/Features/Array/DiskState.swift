@@ -39,6 +39,16 @@ extension ArrayStatusQuery.Disk {
         return warning > 0 && percent >= Double(warning) ? .orange : .green
     }
 
+    /// Whether the disk does not work or has errors. A hot disk is only a warning until it reaches the upper limit.
+    var isInTrouble: Bool {
+        problem != nil || (errorCount ?? 0) > 0 || temperatureLevel == .hot
+    }
+
+    /// Whether the user should look at the disk. Slots without a disk never need attention.
+    var needsAttention: Bool {
+        status != .notPresent && (isInTrouble || temperatureLevel == .warm)
+    }
+
     /// What is wrong with the disk, or `nil` if it works.
     var problem: LocalizedStringKey? {
         switch status {
@@ -58,6 +68,14 @@ extension ArrayStatusQuery.Disk {
         case .new, .unknown, nil: .orange
         case .missing, .invalid, .wrong, .disabled, .disabledNotPresent, .disabledNew: .red
         }
+    }
+}
+
+extension ArrayStatusQuery.Response {
+    /// The used share of all data disks, 0 through 1. `nil` if there are none.
+    var usedShare: Double? {
+        guard let usedBytes, let totalBytes, totalBytes > 0 else { return nil }
+        return min(1, Double(usedBytes) / Double(totalBytes))
     }
 }
 

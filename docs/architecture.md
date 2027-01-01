@@ -114,6 +114,8 @@ Tests: `QueryModelTests`.
 
 `SectionsView` shows the sections of a session as tabs, with a sidebar on iPad and a `NavigationStack` in each. Opening a server creates a new `Session` and rebuilds all sections, so no data of one server remains on the screen of another. `UnfinishedView` stands in for sections that are not built yet.
 
+`DashboardView` sums up the sections in tiles. Each tile reads only its own `QueryModel`, so the processor load, which is read every 5 seconds, does not redraw the others. A tile disappears if the API key may not read its section. `ColumnsLayout` places the tiles in as many columns as fit.
+
 ### Adding and changing servers
 
 `ServerSetupModel` holds the input, runs the `ConnectionTest`, and saves the result. Only the candidate that was tested can be saved; the one exception is a new name for a stored server.
