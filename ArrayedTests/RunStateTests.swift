@@ -4,7 +4,7 @@ import UnraidAPI
 
 @testable import Arrayed
 
-@Suite("State of containers")
+@Suite("State of containers and VMs")
 struct RunStateTests {
     private func containers(_ scenario: DemoScenario) async throws -> [String: ContainersQuery.Container] {
         let client = UnraidClient(transport: DemoTransport(scenario: scenario))
@@ -27,5 +27,17 @@ struct RunStateTests {
         let containers = try await containers(.unusual)
         #expect(containers["demo:container-0001"]?.runState == .unhealthy)
         #expect(containers["demo:container-0007"]?.runState == .unknown)
+    }
+
+    @Test(
+        "VMs show their state",
+        arguments: [
+            (VirtualMachinesQuery.Machine.State.running, RunState.started), (.idle, .started), (.paused, .paused),
+            (.suspended, .suspended), (.shuttingDown, .shuttingDown), (.shutOff, .stopped), (.crashed, .crashed),
+            (.noState, .unknown), (.unknown, .unknown),
+        ]
+    )
+    func machines(state: VirtualMachinesQuery.Machine.State, shown: RunState) {
+        #expect(state.runState == shown)
     }
 }

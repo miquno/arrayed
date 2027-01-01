@@ -71,6 +71,8 @@ enum RenderCatalog {
                     )
                 )
             },
+            RenderEntry(name: "VMs") { await shell(.virtualMachines) },
+            RenderEntry(name: "VMsUnusual") { await shell(.virtualMachines, .unusual) },
             RenderEntry(name: "Servers") {
                 let model = AppModel()
                 model.openDemo()
