@@ -98,12 +98,7 @@ public actor ServerProfileStore {
         let profile = try profile(id)
         let secrets = try secrets(for: profile)
         do {
-            return try ServerEndpoint(
-                baseURL: profile.address,
-                credential: secrets.credential,
-                security: profile.security,
-                customHeaders: secrets.customHeaders
-            )
+            return try secrets.endpoint(for: profile)
         } catch {
             throw .unreadable
         }

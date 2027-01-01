@@ -214,6 +214,24 @@ struct ServerProfileStoreTests {
         }
     }
 
+    @Test("Changed credentials keep what the user did not enter again")
+    func updatedCredentials() throws {
+        let current = try secrets()
+        #expect(current.headerNames == ["X-Proxy-Token"])
+        #expect(try current.updated(apiKey: nil, headers: [("X-Proxy-Token", nil)]) == current)
+        #expect(
+            try current.updated(apiKey: "other-key", headers: [("X-Proxy-Token", nil), ("X-New", "new")])
+                == ServerSecrets(
+                    apiKey: "other-key",
+                    headers: [("X-Proxy-Token", "proxy-token-not-real"), ("X-New", "new")]
+                )
+        )
+        #expect(try current.updated(apiKey: nil, headers: []) == ServerSecrets(apiKey: Self.apiKey))
+        #expect(throws: ServerStoreError.invalidHeaders) {
+            try current.updated(apiKey: nil, headers: [("X-Unknown", nil)])
+        }
+    }
+
     @Test("Descriptions reveal nothing about a server")
     func redaction() async throws {
         let store = launch()

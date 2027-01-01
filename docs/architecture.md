@@ -103,7 +103,19 @@ Features use `@Observable` models on the main actor that own an `UnraidClient` a
 
 `AppModel` decides what a window shows: the start screen without servers, or the open server as a `Session` with its `UnraidClient`. The demo server is a session of its own and is never opened as a fallback for a real server. Which server was open last is not stored, because nothing about a server is written outside the Keychain; the first one by name opens at launch.
 
-`SectionsView` shows the sections of a session as tabs, with a sidebar on iPad and a `NavigationStack` in each. Switching the server rebuilds all sections, so no data of one server remains on the screen of another. `UnfinishedView` stands in for sections that are not built yet.
+`SectionsView` shows the sections of a session as tabs, with a sidebar on iPad and a `NavigationStack` in each. Opening a server creates a new `Session` and rebuilds all sections, so no data of one server remains on the screen of another. `UnfinishedView` stands in for sections that are not built yet.
+
+### Adding and changing servers
+
+`ServerSetupModel` holds the input, runs the `ConnectionTest`, and saves the result. Only the candidate that was tested can be saved; the one exception is a new name for a stored server.
+
+- `ServerAddress` adds `https` if no scheme was typed and removes the page of an address copied from the web interface.
+- The form refuses plain HTTP without the switch, and for any address that `LocalNetwork` does not count as local. iOS would also allow it for public IP addresses.
+- A self-signed certificate ends the first test before anything is sent. The user compares its fingerprint, and the test starts again with the certificate pinned. The confirmation counts only for this host and port.
+- Stored credentials are never shown: the form knows only the names of the headers. They are reused for the stored address; any other address needs them to be entered again.
+- `SetupFailure` turns each failure into a title, things to check, and two ways on.
+
+Tests: `ServerSetupModelTests`, `AppModelTests`, and `LocalNetworkTests`.
 
 ## Planned boundaries
 

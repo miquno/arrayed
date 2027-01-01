@@ -1,4 +1,5 @@
 import SwiftUI
+import UnraidAPI
 
 @testable import Arrayed
 
@@ -24,7 +25,7 @@ enum RenderCatalog {
     /// The app's views, always with demo data.
     @MainActor static var builtIn: [RenderEntry] {
         [
-            RenderEntry(name: "Welcome") { AnyView(WelcomeView(openDemo: {})) },
+            RenderEntry(name: "Welcome") { AnyView(WelcomeView(model: AppModel())) },
             RenderEntry(name: "Dashboard") { await shell(.dashboard) },
             RenderEntry(name: "Docker") { await shell(.docker) },
             RenderEntry(name: "Servers") {
@@ -32,7 +33,56 @@ enum RenderCatalog {
                 model.openDemo()
                 return AnyView(ServersView(model: model))
             },
+            RenderEntry(name: "SetupForm") { await setup() },
+            RenderEntry(name: "SetupWarnings") {
+                await setup {
+                    $0.allowsSelfSigned = true
+                    $0.allowsPlainHTTP = true
+                }
+            },
+            RenderEntry(name: "SetupKeyGuide") { await setup { $0.path = [.keyGuide] } },
+            RenderEntry(name: "SetupHeaders") {
+                await setup {
+                    _ = $0.addHeader(name: "CF-Access-Client-Id", value: "not-real")
+                    _ = $0.addHeader(name: "CF-Access-Client-Secret", value: "not-real")
+                    $0.path = [.headers]
+                }
+            },
+            RenderEntry(name: "SetupCertificate") {
+                await setup(testing: .failed(.tlsProblem(.serverCertificateUntrusted))) { $0.allowsSelfSigned = true }
+            },
+            RenderEntry(name: "SetupConnected") {
+                let demo = AppModel()
+                demo.openDemo()
+                guard let client = demo.session?.client else { return AnyView(EmptyView()) }
+                return await setup(testing: ConnectionTest(client: client).run())
+            },
+            RenderEntry(name: "SetupUnreachable") { await setup(testing: .failed(.unreachable(.cannotConnect))) },
+            RenderEntry(name: "SetupKeyRejected") { await setup(testing: .failed(.unauthenticated)) },
+            RenderEntry(name: "SetupCertificateChanged") {
+                await setup(testing: .failed(.tlsProblem(.serverCertificateChanged)))
+            },
         ]
+    }
+
+    /// The form for a new server, or the outcome of its connection test.
+    @MainActor private static func setup(
+        testing result: ConnectionTestResult? = nil,
+        prepare: (ServerSetupModel) -> Void = { _ in }
+    ) async -> AnyView {
+        let certificate = CertificateFingerprint(String(repeating: "ABCDEF01", count: 8))
+        let model = ServerSetupModel(app: AppModel()) { _ in
+            ConnectionReport(result: result ?? .versionUnknown, rejectedCertificate: certificate)
+        }
+        model.name = "Tower"
+        model.address = "https://tower.local"
+        model.apiKey = "test-key-0000-not-real"
+        prepare(model)
+        if result != nil {
+            model.startTest()
+            await model.runTest()
+        }
+        return AnyView(ServerSetupView(model: model))
     }
 
     @MainActor private static func shell(_ section: AppSection) async -> AnyView {

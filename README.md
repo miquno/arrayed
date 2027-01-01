@@ -6,12 +6,12 @@ Unraid® is a registered trademark of Lime Technology, Inc. This application is 
 
 ## Status
 
-Arrayed is in early development and not available on the App Store yet. The repository currently contains the project structure, the API client foundation, an offline demo server, and the app shell with placeholder sections. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
+Arrayed is in early development and not available on the App Store yet. You can add servers and try the offline demo server; most sections are still placeholders. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
 
 ## Principles
 
 - **Talks only to your server.** Arrayed connects to the servers you configure and nothing else: no telemetry, analytics, ads, tracking, or third-party services.
-- **Keys stay on your device.** API keys will be stored in the Keychain, available only on this device while it is unlocked.
+- **Keys stay on your device.** API keys are stored in the Keychain, available only on this device while it is unlocked.
 - **Least privilege.** Arrayed uses only the official Unraid API and documents the minimum API key permissions per feature. A read-only key is enough for monitoring.
 - **No change without your confirmation.** Anything that changes your server (starting or stopping containers, VMs, or the array) runs only after you explicitly confirm it, and is never retried automatically.
 - **Server data is untrusted.** Names, logs, and messages from the server are size-limited and always shown as plain text.

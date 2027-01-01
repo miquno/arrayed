@@ -1,5 +1,6 @@
 import ArrayedDemo
 import ArrayedSecurity
+import Foundation
 import Observation
 import UnraidAPI
 
@@ -9,17 +10,19 @@ import UnraidAPI
 final class AppModel {
     /// The server on screen, with the client that talks to it.
     struct Session: Identifiable {
-        enum ID: Hashable {
+        enum ServerID: Hashable {
             case demo
             case server(ServerProfile.ID)
         }
 
-        let id: ID
+        /// New each time a server is opened, so that no screen keeps the client of an earlier session.
+        let id = UUID()
+        let server: ServerID
         /// The name the user gave the server. The demo server has none.
         let name: String?
         let client: UnraidClient
 
-        var isDemo: Bool { id == .demo }
+        var isDemo: Bool { server == .demo }
     }
 
     enum State {
@@ -31,6 +34,8 @@ final class AppModel {
 
     private(set) var state: State = .loading
     private(set) var profiles: [ServerProfile] = []
+    /// Stored servers whose data is damaged. They can only be removed.
+    private(set) var unreadable: [ServerProfile.ID] = []
     private let store: ServerProfileStore
 
     init(store: ServerProfileStore = ServerProfileStore()) {
@@ -45,7 +50,7 @@ final class AppModel {
     func load() async {
         state = .loading
         do {
-            profiles = try await store.contents().profiles
+            try await readServers()
         } catch {
             state = .failed
             return
@@ -53,7 +58,7 @@ final class AppModel {
         if let first = profiles.first {
             await open(first)
         } else {
-            state = .noServers
+            state = unreadable.isEmpty ? .noServers : .failed
         }
     }
 
@@ -61,13 +66,51 @@ final class AppModel {
         do {
             let endpoint = try await store.endpoint(for: profile.id)
             let client = UnraidClient(transport: URLSessionTransport(endpoint: endpoint))
-            state = .open(Session(id: .server(profile.id), name: profile.name, client: client))
+            state = .open(Session(server: .server(profile.id), name: profile.name, client: client))
         } catch {
             state = .failed
         }
     }
 
     func openDemo() {
-        state = .open(Session(id: .demo, name: nil, client: UnraidClient(transport: DemoTransport())))
+        let client = UnraidClient(transport: DemoTransport())
+        state = .open(Session(server: .demo, name: nil, client: client))
+    }
+
+    /// Updates the list of servers, for example after another window changed it.
+    func refreshServers() async {
+        try? await readServers()
+        if case .server(let id) = session?.server, !profiles.contains(where: { $0.id == id }) {
+            await load()
+        }
+    }
+
+    /// The credentials of a stored server, to change the server without entering them again.
+    func secrets(for id: ServerProfile.ID) async throws(ServerStoreError) -> ServerSecrets {
+        try await store.secrets(for: id)
+    }
+
+    /// Stores a new or changed server and opens it.
+    func save(_ profile: ServerProfile, secrets: ServerSecrets) async throws(ServerStoreError) {
+        try await store.save(profile, secrets: secrets)
+        try? await readServers()
+        await open(profile)
+    }
+
+    /// Removes a server with its credentials from this device. Nothing changes on the server itself.
+    func remove(_ id: ServerProfile.ID) async throws(ServerStoreError) {
+        try await store.remove(id)
+        try? await readServers()
+        // Opening something else also lets go of the client, which holds the API key.
+        let isOpen = session?.server == .server(id)
+        if isOpen || session == nil {
+            await load()
+        }
+    }
+
+    private func readServers() async throws(ServerStoreError) {
+        let contents = try await store.contents()
+        profiles = contents.profiles
+        unreadable = contents.unreadable
     }
 }
