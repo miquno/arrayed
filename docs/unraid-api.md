@@ -57,7 +57,7 @@ Checked against the published schemas at `v4.25.3` and `v4.37.14`.
 | Query | Reads | Notes |
 | --- | --- | --- |
 | `DashboardQuery` | `info { os cpu }`, `metrics { cpu memory }` | `info.os.uptime` is the boot time, not a duration. |
-| `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. The separate `disks` query is not used, because it inspects the disk hardware. |
+| `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. `warning` and `critical` are limits for the used space in percent, not for the temperature; the API does not report the temperature limits. The separate `disks` query is not used, because it inspects the disk hardware. |
 | `ContainersQuery` | `docker { containers }` | `isUpdateAvailable` is behind a server feature flag and therefore not requested. API 4.25.3 reports paused containers as `EXITED`. |
 | `VirtualMachinesQuery` | `vms { domains }` | The server answers with an error while its VM service is off. |
 | `NotificationsQuery` | `notifications { overview list }` | The latest 100 of one folder (unread or archive). |

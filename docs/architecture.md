@@ -99,7 +99,16 @@ Tests: `ServerProfileStoreTests` in the package, with memory instead of the Keyc
 
 ## State and navigation
 
-Features use `@Observable` models on the main actor that own an `UnraidClient` and expose a state enum (`idle`, `loading`, `loaded`, `failed`). Views are plain SwiftUI.
+Features use `@Observable` models on the main actor. Views are plain SwiftUI.
+
+`QueryModel` keeps the latest answer to one query and its last error. `ServerData` holds one model per query for the open server, so all sections show the same data without asking twice. Everything stays in memory only.
+
+- `keepsUpdated(_:every:)` loads while a view is on screen, and never in the background. A recent answer is not loaded again when the user returns to a section.
+- Low Power Mode makes the intervals three times longer. After an error the next request waits at least 15 seconds, or 60 if the server limits the rate. Errors that only the user can solve, such as a revoked key, stop the updates.
+- An answer that equals the last one does not redraw anything.
+- `QueryContent` shows the answer, a loading state, or the error. An older answer stays visible with a notice while the server does not respond.
+
+Tests: `QueryModelTests`.
 
 `AppModel` decides what a window shows: the start screen without servers, or the open server as a `Session` with its `UnraidClient`. The demo server is a session of its own and is never opened as a fallback for a real server. Which server was open last is not stored, because nothing about a server is written outside the Keychain; the first one by name opens at launch.
 

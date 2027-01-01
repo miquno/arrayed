@@ -98,6 +98,7 @@ targets:
     dependencies:
       - target: Arrayed
       - package: UnraidAPI
+      - package: ArrayedDemo
       - package: ArrayedSecurity
   ArrayedUITests:
     type: bundle.ui-testing

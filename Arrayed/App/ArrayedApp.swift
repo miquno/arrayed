@@ -9,6 +9,7 @@ struct ArrayedApp: App {
     var body: some Scene {
         WindowGroup {
             RootView(model: AppModel(store: servers))
+                .modifier(BackgroundTracking())
                 .task { await prepareServers() }
         }
     }
@@ -21,5 +22,14 @@ struct ArrayedApp: App {
             // The store does the same before every access, so nothing left over is used meanwhile.
             ArrayedLog(category: "servers").notice("Leftover servers could not be checked at launch")
         }
+    }
+}
+
+/// Tells the views of a window when it is in the background.
+private struct BackgroundTracking: ViewModifier {
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content.environment(\.isInBackground, scenePhase == .background)
     }
 }

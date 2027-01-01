@@ -36,7 +36,7 @@ struct DemoScenarioTests {
         #expect(array.parityCheck.status == .running)
         #expect((array.parities + array.disks + array.caches).allSatisfy { $0.status == .healthy })
         #expect(array.totalBytes == array.disks.compactMap(\.fileSystemSizeBytes).reduce(0, +))
-        #expect(array.disks.contains { ($0.temperatureCelsius ?? 0) > ($0.warningCelsius ?? .max) })
+        #expect(array.disks.contains { ($0.temperatureCelsius ?? 0) >= 45 })
         #expect(array.disks.contains { $0.isSpinning == false && $0.temperatureCelsius == nil })
 
         let containers = try await client.send(ContainersQuery()).containers

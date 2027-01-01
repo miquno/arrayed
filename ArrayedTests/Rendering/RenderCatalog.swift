@@ -1,4 +1,6 @@
+import ArrayedDemo
 import SwiftUI
+import Synchronization
 import UnraidAPI
 
 @testable import Arrayed
@@ -21,12 +23,39 @@ protocol RenderMockProviding: AnyObject {
     @MainActor static var entries: [RenderEntry] { get }
 }
 
+/// The demo server, which stops answering after its first answer.
+private final class InterruptedTransport: UnraidTransport {
+    private let hasAnswered = Mutex(false)
+
+    func send(_ request: GraphQLRequest) async throws(UnraidAPIError) -> TransportResponse {
+        let isFirst = hasAnswered.withLock { hasAnswered in
+            defer { hasAnswered = true }
+            return !hasAnswered
+        }
+        guard isFirst else { throw .network(.timedOut) }
+        return try await DemoTransport().send(request)
+    }
+}
+
 enum RenderCatalog {
     /// The app's views, always with demo data.
     @MainActor static var builtIn: [RenderEntry] {
         [
             RenderEntry(name: "Welcome") { AnyView(WelcomeView(model: AppModel())) },
             RenderEntry(name: "Dashboard") { await shell(.dashboard) },
+            RenderEntry(name: "Array") { await shell(.array) },
+            RenderEntry(name: "ArrayEmpty") { await shell(.array, .empty) },
+            RenderEntry(name: "ArrayUnusual") { await shell(.array, .unusual) },
+            RenderEntry(name: "ArrayOutdated") {
+                let client = UnraidClient(transport: InterruptedTransport())
+                let model = QueryModel(client: client, query: ArrayStatusQuery())
+                await model.load()
+                await model.load()
+                return AnyView(NavigationStack { ArrayView(model: model) })
+            },
+            RenderEntry(name: "NoPermission") {
+                AnyView(FailureView(error: .permissionDenied, permission: "ARRAY:READ_ANY", retry: {}))
+            },
             RenderEntry(name: "Docker") { await shell(.docker) },
             RenderEntry(name: "Servers") {
                 let model = AppModel()
@@ -85,9 +114,12 @@ enum RenderCatalog {
         return AnyView(ServerSetupView(model: model))
     }
 
-    @MainActor private static func shell(_ section: AppSection) async -> AnyView {
+    @MainActor private static func shell(
+        _ section: AppSection,
+        _ scenario: DemoScenario = .standard
+    ) async -> AnyView {
         let model = AppModel()
-        model.openDemo()
+        model.openDemo(scenario)
         return AnyView(RootView(model: model, section: section))
     }
 
