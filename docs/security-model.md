@@ -25,12 +25,12 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 - **Trusted certificates** work without any setting. This includes certificates the user installed and trusted in the device settings.
 - **Self-signed certificates** are refused until the user turns them on for one server and confirms the SHA-256 fingerprint. From then on exactly that certificate is accepted for that server. A pin replaces the system's checks, so expiry and host name no longer matter for it.
 - **A changed certificate** blocks the connection, even if the system trusts the new one. It is never adopted automatically; the user has to confirm the new fingerprint.
-- **Plain HTTP** needs its own opt-in per server. The API key then travels unencrypted.
+- **Plain HTTP** needs its own opt-in per server. The API key then travels unencrypted. The list of servers therefore does not check whether such a server answers unless it is open.
 - **Local network only.** The app sets `NSAllowsLocalNetworking` and no other ATS exception. iOS therefore blocks self-signed certificates and plain HTTP for regular domain names, whatever the user chose in the app. Such servers need a trusted certificate. For public IP addresses, which iOS would allow, the app itself refuses both.
 
 ## Stored servers
 
-- **What is stored:** name, address, transport security, certificate pin, API key, and custom headers of each server, only in the Keychain of this device.
+- **What is stored:** name, address, transport security, certificate pin, API key, and custom headers of each server, and which one was opened last, only in the Keychain of this device.
 - **Removing a server** deletes all of it.
 - **Deleting the app** does not delete Keychain items; iOS keeps them. Arrayed deletes them the first time it is opened after being installed again. Until then they stay on the device, readable only by Arrayed and only while the device is unlocked. To leave nothing behind, remove the servers in the app before deleting it.
 - **Backups:** the items cannot be restored to another device, so servers have to be added again there.

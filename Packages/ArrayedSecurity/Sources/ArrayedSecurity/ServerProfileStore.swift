@@ -16,6 +16,8 @@ public actor ServerProfileStore {
     private let marker: InstallationMarker
     private let profileService: String
     private let secretsService: String
+    private let lastOpenedService: String
+    private static let lastOpenedAccount = "id"
     private var isPrepared = false
 
     public init() {
@@ -27,6 +29,7 @@ public actor ServerProfileStore {
         self.marker = marker
         profileService = namespace + ".server-profile"
         secretsService = namespace + ".server-secrets"
+        lastOpenedService = namespace + ".last-server"
     }
 
     /// Deletes servers and credentials left over from an earlier installation of the app.
@@ -38,6 +41,7 @@ public actor ServerProfileStore {
         if try !marker.exists() {
             try storage.removeAll(service: secretsService)
             try storage.removeAll(service: profileService)
+            try storage.removeAll(service: lastOpenedService)
             try marker.create()
         }
         isPrepared = true
@@ -104,12 +108,30 @@ public actor ServerProfileStore {
         }
     }
 
+    /// The server that was opened last, unless it was removed.
+    public func lastOpened() throws(ServerStoreError) -> ServerProfile.ID? {
+        try prepare()
+        let data = try storage.data(service: lastOpenedService, account: Self.lastOpenedAccount)
+        return data.flatMap { UUID(uuidString: String(decoding: $0, as: UTF8.self)) }
+    }
+
+    /// Remembers which server to open at the next launch.
+    public func setLastOpened(_ id: ServerProfile.ID) throws(ServerStoreError) {
+        guard try lastOpened() != id else { return }
+        // Another window may just have removed the server, and nothing about it should stay behind.
+        guard try storage.data(service: profileService, account: id.uuidString) != nil else { throw .notFound }
+        try storage.set(Data(id.uuidString.utf8), service: lastOpenedService, account: Self.lastOpenedAccount)
+    }
+
     /// Removes a server with its credentials and its certificate pin.
     ///
     /// The credentials go first. If something fails, the server stays in the list and can be removed again.
     public func remove(_ id: ServerProfile.ID) throws(ServerStoreError) {
         try prepare()
         try storage.remove(service: secretsService, account: id.uuidString)
+        if try lastOpened() == id {
+            try storage.remove(service: lastOpenedService, account: Self.lastOpenedAccount)
+        }
         try storage.remove(service: profileService, account: id.uuidString)
     }
 

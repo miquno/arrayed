@@ -1,3 +1,4 @@
+import ArrayedDemo
 import ArrayedSecurity
 import Foundation
 import Testing
@@ -40,6 +41,74 @@ struct AppModelTests {
         await model.open(tower)
         #expect(model.session?.server == .server(tower.id))
         #expect(model.session?.isDemo == false)
+    }
+
+    @Test("The server that was open last opens again, whatever was shown in between")
+    func lastServer() async throws {
+        let secrets = try ServerSecrets(apiKey: "test-key-0000-not-real")
+        let backup = try ServerProfile(name: "Backup", address: #require(URL(string: "https://backup.example")))
+        let tower = try ServerProfile(name: "Tower", address: #require(URL(string: "https://tower.example")))
+        let model = AppModel(store: keychain.store)
+        try await model.save(tower, secrets: secrets)
+        try await model.save(backup, secrets: secrets)
+        await model.open(tower)
+        model.openDemo()
+
+        let next = AppModel(store: keychain.store)
+        await next.load()
+        #expect(next.session?.server == .server(tower.id))
+        try await next.remove(tower.id)
+        #expect(next.session?.server == .server(backup.id))
+    }
+
+    @Test("Each server is asked with its own address and key, and its data goes away with it")
+    func separateServers() async throws {
+        let (backupSecrets, towerSecrets) = try (
+            ServerSecrets(apiKey: "test-key-0001-not-real"), ServerSecrets(apiKey: "test-key-0002-not-real")
+        )
+        let backup = try ServerProfile(name: "Backup", address: #require(URL(string: "https://backup.example")))
+        let tower = try ServerProfile(name: "Tower", address: #require(URL(string: "https://tower.example")))
+        var endpoints: [ServerEndpoint] = []
+        let model = AppModel(store: keychain.store) { endpoint in
+            endpoints.append(endpoint)
+            return DemoTransport()
+        }
+        try await model.save(backup, secrets: backupSecrets)
+        let data = try #require(model.session).data
+        await data.loadOverview()
+        #expect(data.system.value != nil)
+
+        try await model.save(tower, secrets: towerSecrets)
+        #expect(model.session?.data.system.value == nil)
+        model.openDemo()
+        #expect(model.session?.data.system.value == nil)
+        let expected = try [backupSecrets.endpoint(for: backup), towerSecrets.endpoint(for: tower)]
+        #expect(endpoints == expected)
+    }
+
+    @Test("The list tells which servers answer, and sends no API key over plain HTTP for that")
+    func serverStatus() async throws {
+        let secrets = try ServerSecrets(apiKey: "test-key-0000-not-real")
+        let backup = try ServerProfile(name: "Backup", address: #require(URL(string: "https://backup.example")))
+        let tower = try ServerProfile(name: "Tower", address: #require(URL(string: "https://tower.example")))
+        let attic = try ServerProfile(
+            name: "Attic",
+            address: #require(URL(string: "http://192.0.2.10")),
+            security: .plainHTTPAcknowledged
+        )
+        for profile in [backup, tower, attic] { try await keychain.store.save(profile, secrets: secrets) }
+        let unreachable = try secrets.endpoint(for: backup)
+        let model = AppModel(store: keychain.store) { endpoint in
+            if endpoint == unreachable { return ScriptedTransport(.failure(.network(.timedOut))) }
+            return DemoTransport()
+        }
+        #expect(await model.status(of: tower) == .connected)
+        #expect(await model.status(of: backup) == .failed(.network(.timedOut)))
+        #expect(await model.status(of: attic) == .notConnected)
+        await model.open(attic)
+        #expect(await model.status(of: attic) == .connected)
+        #expect(ServerStatus(.permissionDenied) == .connected)
+        #expect(ServerStatus(.unauthenticated) == .failed(.unauthenticated))
     }
 
     @Test("A server that cannot be opened is reported and never replaced by the demo")

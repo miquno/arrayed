@@ -46,16 +46,22 @@ final class AppModel {
     /// Stored servers whose data is damaged. They can only be removed.
     private(set) var unreadable: [ServerProfile.ID] = []
     private let store: ServerProfileStore
+    private let connect: (ServerEndpoint) -> any UnraidTransport
 
-    init(store: ServerProfileStore = ServerProfileStore()) {
+    /// - Parameter connect: Makes the connection to a stored server. Tests use one without a network.
+    init(
+        store: ServerProfileStore = ServerProfileStore(),
+        connect: @escaping (ServerEndpoint) -> any UnraidTransport = { URLSessionTransport(endpoint: $0) }
+    ) {
         self.store = store
+        self.connect = connect
     }
 
     var session: Session? {
         if case .open(let session) = state { session } else { nil }
     }
 
-    /// Loads the stored servers and opens the first one.
+    /// Loads the stored servers and opens the one that was open last, or else the first one.
     func load() async {
         state = .loading
         do {
@@ -64,8 +70,9 @@ final class AppModel {
             state = .failed
             return
         }
-        if let first = profiles.first {
-            await open(first)
+        let last = try? await store.lastOpened()
+        if let profile = profiles.first(where: { $0.id == last }) ?? profiles.first {
+            await open(profile)
         } else {
             state = unreadable.isEmpty ? .noServers : .failed
         }
@@ -73,17 +80,40 @@ final class AppModel {
 
     func open(_ profile: ServerProfile) async {
         do {
-            let endpoint = try await store.endpoint(for: profile.id)
-            let client = UnraidClient(transport: URLSessionTransport(endpoint: endpoint))
+            let client = try await client(for: profile.id)
             state = .open(Session(server: .server(profile.id), name: profile.name, client: client))
         } catch {
             state = .failed
+            return
         }
+        // If this fails, another server opens at the next launch, which is no reason to bother anyone.
+        try? await store.setLastOpened(profile.id)
     }
 
     func openDemo(_ scenario: DemoScenario = .standard) {
         let client = UnraidClient(transport: DemoTransport(scenario: scenario))
         state = .open(Session(server: .demo, name: nil, client: client))
+    }
+
+    /// Asks a stored server for its versions to see whether the connection works.
+    ///
+    /// A server with plain HTTP is asked only while it is open. Its API key travels unencrypted, which a look at
+    /// the list does not justify.
+    func status(of profile: ServerProfile) async -> ServerStatus {
+        let client: UnraidClient
+        if let session, session.server == .server(profile.id) {
+            client = session.client
+        } else if profile.security != .plainHTTPAcknowledged, let other = try? await self.client(for: profile.id) {
+            client = other
+        } else {
+            return .notConnected
+        }
+        do {
+            _ = try await client.send(ServerVersionsQuery())
+            return .connected
+        } catch {
+            return ServerStatus(error)
+        }
     }
 
     /// Updates the list of servers, for example after another window changed it.
@@ -115,6 +145,10 @@ final class AppModel {
         if isOpen || session == nil {
             await load()
         }
+    }
+
+    private func client(for id: ServerProfile.ID) async throws(ServerStoreError) -> UnraidClient {
+        UnraidClient(transport: connect(try await store.endpoint(for: id)))
     }
 
     private func readServers() async throws(ServerStoreError) {

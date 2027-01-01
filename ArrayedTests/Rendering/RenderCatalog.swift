@@ -1,4 +1,5 @@
 import ArrayedDemo
+import ArrayedSecurity
 import SwiftUI
 import Synchronization
 import UnraidAPI
@@ -73,7 +74,8 @@ enum RenderCatalog {
             },
             RenderEntry(name: "VMs") { await shell(.virtualMachines) },
             RenderEntry(name: "VMsUnusual") { await shell(.virtualMachines, .unusual) },
-            RenderEntry(name: "Servers") {
+            RenderEntry(name: "Servers") { await servers() },
+            RenderEntry(name: "ServersDemo") {
                 let model = AppModel()
                 model.openDemo()
                 return AnyView(ServersView(model: model))
@@ -108,6 +110,31 @@ enum RenderCatalog {
                 await setup(testing: .failed(.tlsProblem(.serverCertificateChanged)))
             },
         ]
+    }
+
+    /// A list with one server that is open, one that does not answer, and one with plain HTTP.
+    @MainActor private static func servers() async -> AnyView {
+        let keychain = TestStore()
+        var unreachable: ServerEndpoint?
+        let model = AppModel(store: keychain.store) { endpoint in
+            // Holding on to the test store keeps the servers in the Keychain while the list is on screen.
+            withExtendedLifetime(keychain) { () -> any UnraidTransport in
+                endpoint == unreachable ? ScriptedTransport(.failure(.network(.timedOut))) : DemoTransport()
+            }
+        }
+        let servers: [(String, String, ServerEndpoint.TransportSecurity)] = [
+            ("Backup", "https://192.0.2.20", .https),
+            ("Attic", "http://192.0.2.30", .plainHTTPAcknowledged),
+            ("Tower", "https://tower.example", .https),
+        ]
+        for (name, address, security) in servers {
+            guard let secrets = try? ServerSecrets(apiKey: "test-key-0000-not-real"), let url = URL(string: address),
+                let profile = try? ServerProfile(name: name, address: url, security: security)
+            else { continue }
+            if name == "Backup" { unreachable = try? secrets.endpoint(for: profile) }
+            try? await model.save(profile, secrets: secrets)
+        }
+        return AnyView(ServersView(model: model))
     }
 
     /// The form for a new server, or the outcome of its connection test.
