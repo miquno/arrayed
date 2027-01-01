@@ -31,7 +31,7 @@ struct SectionsView: View {
                 page { ArrayView(model: session.data.array) }
             }
             Tab("Docker", systemImage: "shippingbox", value: AppSection.docker) {
-                page { UnfinishedView(icon: "shippingbox").navigationTitle("Docker") }
+                page { ContainersView(model: session.data.containers) }
             }
             Tab("VMs", systemImage: "desktopcomputer", value: AppSection.virtualMachines) {
                 page { UnfinishedView(icon: "desktopcomputer").navigationTitle("VMs") }

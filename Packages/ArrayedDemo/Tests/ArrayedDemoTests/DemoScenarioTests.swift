@@ -41,7 +41,7 @@ struct DemoScenarioTests {
 
         let containers = try await client.send(ContainersQuery()).containers
         #expect(Set(containers.map(\.state)) == [.running, .paused, .exited])
-        #expect(containers.first?.name?.value == "media-server")
+        #expect(containers.first?.name?.value == "backup", "sorted by name")
         #expect(try await !client.send(VirtualMachinesQuery()).machines.isEmpty)
     }
 

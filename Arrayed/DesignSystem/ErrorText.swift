@@ -38,7 +38,8 @@ extension UnraidAPIError {
         case .rateLimited: "Too Many Requests"
         case .unsupportedOperation: "Not Available"
         case .invalidEndpoint: "Address Not Valid"
-        case .cancelled, .responseTooLarge, .httpStatus, .graphQL, .missingData, .decoding, .limitExceeded,
+        case .graphQL: "Server Error"
+        case .cancelled, .responseTooLarge, .httpStatus, .missingData, .decoding, .limitExceeded,
             .operationKindMismatch:
             "Unexpected Answer"
         }

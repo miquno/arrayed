@@ -116,8 +116,6 @@ private struct ArrayTile: View {
     let model: QueryModel<ArrayStatusQuery>
     @Binding var section: AppSection
 
-    private static let maxProblems = 3
-
     var body: some View {
         SectionTile("Array", icon: "internaldrive", model: model, opens: .array, section: $section) { array in
             Text(array.state.title)
@@ -128,38 +126,58 @@ private struct ArrayTile: View {
             if [.running, .paused].contains(array.parityCheck.status) {
                 ParityCheckRow(check: array.parityCheck)
             }
-            let problems = (array.parities + array.disks + array.caches).filter(\.needsAttention)
-            ForEach(problems.prefix(Self.maxProblems)) { disk in
-                DiskProblem(disk: disk)
-            }
-            if problems.count > Self.maxProblems {
-                Text("And \(problems.count - Self.maxProblems) more")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+            ProblemList((array.parities + array.disks + array.caches).filter(\.needsAttention)) { disk in
+                ProblemRow(name: disk.name, isSevere: disk.isInTrouble) {
+                    if let problem = disk.problem {
+                        Text(problem)
+                    } else if let count = disk.errorCount, count > 0 {
+                        Text("\(count) Errors")
+                    } else {
+                        TemperatureText(celsius: disk.temperatureCelsius)
+                    }
+                }
             }
         }
     }
 }
 
-/// One line about a disk that is too hot, has errors, or does not work.
-private struct DiskProblem: View {
-    let disk: ArrayStatusQuery.Disk
+/// The first things that need attention, and how many more there are.
+private struct ProblemList<Item: Identifiable, Row: View>: View {
+    private let items: [Item]
+    private let row: (Item) -> Row
+
+    private static var maxCount: Int { 3 }
+
+    init(_ items: [Item], @ViewBuilder row: @escaping (Item) -> Row) {
+        self.items = items
+        self.row = row
+    }
+
+    var body: some View {
+        ForEach(items.prefix(Self.maxCount), content: row)
+        if items.count > Self.maxCount {
+            Text("And \(items.count - Self.maxCount) more")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// One line about something that needs attention: its name and what is wrong.
+private struct ProblemRow<Detail: View>: View {
+    let name: ServerText?
+    let isSevere: Bool
+    @ViewBuilder let detail: Detail
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(disk.isInTrouble ? .red : .orange)
+                .foregroundStyle(isSevere ? .red : .orange)
                 .accessibilityHidden(true)
-            ServerTextLabel(disk.name)
+            ServerTextLabel(name)
                 .lineLimit(1)
             Spacer()
-            if let problem = disk.problem {
-                Text(problem)
-            } else if let count = disk.errorCount, count > 0 {
-                Text("\(count) Errors")
-            } else {
-                TemperatureText(celsius: disk.temperatureCelsius)
-            }
+            detail
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)
@@ -173,7 +191,10 @@ private struct ContainersTile: View {
     var body: some View {
         SectionTile("Docker", icon: "shippingbox", model: model, opens: .docker, section: $section) { answer in
             StartedCount.text(answer.containers.count { $0.state == .running }, of: answer.containers.count)
-        } content: { _ in
+        } content: { answer in
+            ProblemList(answer.containers.filter(\.isUnhealthy)) { container in
+                ProblemRow(name: container.name, isSevere: false) { Text(container.runState.title) }
+            }
         }
     }
 }

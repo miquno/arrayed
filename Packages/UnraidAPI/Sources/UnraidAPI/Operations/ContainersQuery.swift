@@ -21,6 +21,7 @@ public struct ContainersQuery: QueryOperation {
     public init() {}
 
     public struct Response: Decodable, Sendable, Equatable, RedactedModel {
+        /// Sorted by name. Docker's own order changes whenever a container is updated.
         public let containers: [Container]
 
         private enum Keys: String, CodingKey {
@@ -30,7 +31,7 @@ public struct ContainersQuery: QueryOperation {
         public init(from decoder: any Decoder) throws {
             let root = try decoder.container(keyedBy: Keys.self)
             let docker = try root.nestedContainer(keyedBy: Keys.self, forKey: .docker)
-            containers = try docker.decodeList(of: Container.self, forKey: .containers)
+            containers = try docker.decodeList(of: Container.self, forKey: .containers).sorted(byName: \.name)
         }
     }
 
@@ -53,6 +54,9 @@ public struct ContainersQuery: QueryOperation {
         public let creationDate: Date
         public let startsAutomatically: Bool
         public let ports: [Port]
+
+        /// Whether Docker's health check fails. Docker reports this only as a part of ``status``.
+        public var isUnhealthy: Bool { state == .running && status.value.hasSuffix("(unhealthy)") }
 
         private enum Keys: String, CodingKey {
             case id, names, image, state, status, created, autoStart, ports
