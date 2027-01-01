@@ -1,8 +1,42 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ of %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
     "%lld Errors" : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Fehler"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Fehler"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -19,6 +53,2334 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld of %lld started" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld gestartet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld started"
+          }
+        }
+      }
+    },
+    "Add Header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header hinzufügen"
+          }
+        }
+      }
+    },
+    "Add Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server hinzufügen"
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse"
+          }
+        }
+      }
+    },
+    "Address Not Valid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse ungültig"
+          }
+        }
+      }
+    },
+    "Allow on Local Network" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im lokalen Netzwerk erlauben"
+          }
+        }
+      }
+    },
+    "And %lld more" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weiterer Eintrag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weitere Einträge"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Anyone on your network can read your API key and all data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder in deinem Netzwerk kann deinen API-Schlüssel und alle Daten mitlesen."
+          }
+        }
+      }
+    },
+    "API" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        }
+      }
+    },
+    "API Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel"
+          }
+        }
+      }
+    },
+    "API Key Not Accepted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel nicht akzeptiert"
+          }
+        }
+      }
+    },
+    "API Key Permissions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigungen des API-Schlüssels"
+          }
+        }
+      }
+    },
+    "Applies only to this server. If the certificate changes later, Arrayed stops connecting and warns you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gilt nur für diesen Server. Ändert sich das Zertifikat später, verbindet sich Arrayed nicht mehr und warnt dich."
+          }
+        }
+      }
+    },
+    "Are the address and port correct?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmen Adresse und Port?"
+          }
+        }
+      }
+    },
+    "Are you on your home network or connected to your VPN?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bist du in deinem Heimnetz oder mit deinem VPN verbunden?"
+          }
+        }
+      }
+    },
+    "Array" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Array"
+          }
+        }
+      }
+    },
+    "Array Devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Array-Geräte"
+          }
+        }
+      }
+    },
+    "Arrayed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed"
+          }
+        }
+      }
+    },
+    "Arrayed cannot verify who is answering. You confirm the fingerprint of the certificate before connecting." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed kann nicht prüfen, wer antwortet. Vor dem Verbinden bestätigst du den Fingerabdruck des Zertifikats."
+          }
+        }
+      }
+    },
+    "Arrayed could not read the answer of the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed konnte die Antwort des Servers nicht lesen."
+          }
+        }
+      }
+    },
+    "Arrayed does not follow redirects, so your key stays with your server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed folgt keinen Weiterleitungen, damit dein Schlüssel bei deinem Server bleibt."
+          }
+        }
+      }
+    },
+    "Arrayed needs Unraid 7.2 or later with API 4.25.3 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed benötigt Unraid 7.2 oder neuer mit API 4.25.3 oder neuer."
+          }
+        }
+      }
+    },
+    "Arrayed sets this header itself. Choose another name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Header setzt Arrayed selbst. Wähle einen anderen Namen."
+          }
+        }
+      }
+    },
+    "Asleep" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Ruhezustand"
+          }
+        }
+      }
+    },
+    "Can Read" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darf lesen"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Canceled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen"
+          }
+        }
+      }
+    },
+    "Certificate Has Changed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zertifikat hat sich geändert"
+          }
+        }
+      }
+    },
+    "Certificate Not Trusted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zertifikat nicht vertrauenswürdig"
+          }
+        }
+      }
+    },
+    "Changes nothing without your confirmation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändert nichts ohne deine Bestätigung"
+          }
+        }
+      }
+    },
+    "Check Certificate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zertifikat prüfen"
+          }
+        }
+      }
+    },
+    "Check New Certificate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Zertifikat prüfen"
+          }
+        }
+      }
+    },
+    "Check that the server is turned on and that you are on your home network or connected to your VPN." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe, ob der Server eingeschaltet ist und ob du in deinem Heimnetz oder mit deinem VPN verbunden bist."
+          }
+        }
+      }
+    },
+    "Check the network connection of your device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe die Netzwerkverbindung deines Geräts."
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geprüft …"
+          }
+        }
+      }
+    },
+    "Choose the role **VIEWER**." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Rolle **VIEWER**."
+          }
+        }
+      }
+    },
+    "Client for Unraid®" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Client für Unraid®"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        }
+      }
+    },
+    "Connection Test" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungstest"
+          }
+        }
+      }
+    },
+    "Connects only to the servers you add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindet sich nur mit Servern, die du hinzufügst"
+          }
+        }
+      }
+    },
+    "Content Not Valid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhalt ungültig"
+          }
+        }
+      }
+    },
+    "Copy the key and paste it into Arrayed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiere den Schlüssel und füge ihn in Arrayed ein."
+          }
+        }
+      }
+    },
+    "Crashed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgestürzt"
+          }
+        }
+      }
+    },
+    "Create a key, for example with the name **Arrayed**." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstelle einen Schlüssel, zum Beispiel mit dem Namen **Arrayed**."
+          }
+        }
+      }
+    },
+    "Create an API Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel erstellen"
+          }
+        }
+      }
+    },
+    "Custom Headers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene Header"
+          }
+        }
+      }
+    },
+    "Damaged Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschädigter Server"
+          }
+        }
+      }
+    },
+    "Dashboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dashboard"
+          }
+        }
+      }
+    },
+    "Demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo"
+          }
+        }
+      }
+    },
+    "Demo Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demoserver"
+          }
+        }
+      }
+    },
+    "Demo server, switch server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demoserver, Server wechseln"
+          }
+        }
+      }
+    },
+    "Did you copy the whole key?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hast du den ganzen Schlüssel kopiert?"
+          }
+        }
+      }
+    },
+    "Did you renew the certificate or reinstall the server?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hast du das Zertifikat erneuert oder den Server neu installiert?"
+          }
+        }
+      }
+    },
+    "Disabled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deaktiviert"
+          }
+        }
+      }
+    },
+    "Disabled Disk Replaced" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deaktivierte Festplatte ersetzt"
+          }
+        }
+      }
+    },
+    "Disk Disabled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplatte deaktiviert"
+          }
+        }
+      }
+    },
+    "Do Not Connect" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbinden"
+          }
+        }
+      }
+    },
+    "Docker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Docker"
+          }
+        }
+      }
+    },
+    "Docker may be turned off on the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Docker ist auf dem Server möglicherweise ausgeschaltet."
+          }
+        }
+      }
+    },
+    "Does a reverse proxy show a sign-in page? Then add its headers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt ein Reverse-Proxy eine Anmeldeseite? Dann füge seine Header hinzu."
+          }
+        }
+      }
+    },
+    "Does the address match the name in the certificate?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passt die Adresse zum Namen im Zertifikat?"
+          }
+        }
+      }
+    },
+    "Does the new fingerprint match the one on your server?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimmt der neue Fingerabdruck mit dem auf deinem Server überein?"
+          }
+        }
+      }
+    },
+    "Does the server have a trusted certificate now? Then turn off Self-Signed Certificate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hat der Server jetzt ein vertrauenswürdiges Zertifikat? Dann schalte „Selbstsigniertes Zertifikat“ aus."
+          }
+        }
+      }
+    },
+    "Does the server redirect HTTP to HTTPS? Then use the https address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitet der Server HTTP auf HTTPS um? Dann verwende die https-Adresse."
+          }
+        }
+      }
+    },
+    "Does the server support TLS 1.2 or later?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstützt der Server TLS 1.2 oder neuer?"
+          }
+        }
+      }
+    },
+    "Does the server use HTTPS on this port?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwendet der Server auf diesem Port HTTPS?"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit Address" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit API Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit the server to correct its address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeite den Server, um die Adresse zu korrigieren."
+          }
+        }
+      }
+    },
+    "Edits this server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeitet diesen Server."
+          }
+        }
+      }
+    },
+    "Enter the address of your server, for example tower.local or 192.168.1.20." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Adresse deines Servers ein, zum Beispiel tower.local oder 192.168.1.20."
+          }
+        }
+      }
+    },
+    "Enter the API key and the custom headers again. The stored ones belong to another address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den API-Schlüssel und die eigenen Header erneut ein. Die gespeicherten gehören zu einer anderen Adresse."
+          }
+        }
+      }
+    },
+    "Enter the API key exactly as your server shows it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib den API-Schlüssel genau so ein, wie ihn dein Server anzeigt."
+          }
+        }
+      }
+    },
+    "Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Fingerprint Matches, Trust" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fingerabdruck stimmt, vertrauen"
+          }
+        }
+      }
+    },
+    "Full access, not needed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollzugriff, nicht nötig"
+          }
+        }
+      }
+    },
+    "Give the key the role VIEWER or the permission INFO:READ_ANY." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib dem Schlüssel die Rolle VIEWER oder die Berechtigung INFO:READ_ANY."
+          }
+        }
+      }
+    },
+    "Go to **Settings → Management Access → API Keys**." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne **Settings → Management Access → API Keys**."
+          }
+        }
+      }
+    },
+    "Has the certificate expired?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist das Zertifikat abgelaufen?"
+          }
+        }
+      }
+    },
+    "Hidden value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verborgener Wert"
+          }
+        }
+      }
+    },
+    "Hot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heiß"
+          }
+        }
+      }
+    },
+    "How to Create a Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So erstellst du einen Schlüssel"
+          }
+        }
+      }
+    },
+    "In Use" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegt"
+          }
+        }
+      }
+    },
+    "Invalid Expansion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungültige Erweiterung"
+          }
+        }
+      }
+    },
+    "iOS allows unencrypted HTTP only on the local network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS erlaubt unverschlüsseltes HTTP nur im lokalen Netzwerk."
+          }
+        }
+      }
+    },
+    "iOS allows unencrypted HTTP only on the local network. Arrayed has sent nothing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS erlaubt unverschlüsseltes HTTP nur im lokalen Netzwerk. Arrayed hat nichts gesendet."
+          }
+        }
+      }
+    },
+    "Is Arrayed allowed to use the local network in iOS Settings?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darf Arrayed laut iOS-Einstellungen auf das lokale Netzwerk zugreifen?"
+          }
+        }
+      }
+    },
+    "Is the certificate self-signed? On the local network you can allow that and check its fingerprint." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist das Zertifikat selbstsigniert? Im lokalen Netzwerk kannst du das erlauben und den Fingerabdruck prüfen."
+          }
+        }
+      }
+    },
+    "Is the server turned on?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist der Server eingeschaltet?"
+          }
+        }
+      }
+    },
+    "Is this the address of your Unraid server?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist das die Adresse deines Unraid-Servers?"
+          }
+        }
+      }
+    },
+    "Is Wi-Fi or mobile data turned on?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sind WLAN oder mobile Daten eingeschaltet?"
+          }
+        }
+      }
+    },
+    "It needs the role VIEWER or this permission:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er benötigt die Rolle VIEWER oder diese Berechtigung:"
+          }
+        }
+      }
+    },
+    "Its address and API key are deleted from this device. Nothing changes on the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse und API-Schlüssel werden von diesem Gerät gelöscht. Auf dem Server ändert sich nichts."
+          }
+        }
+      }
+    },
+    "Last Parity Check" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Paritätsprüfung"
+          }
+        }
+      }
+    },
+    "Leave Demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo verlassen"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird geladen …"
+          }
+        }
+      }
+    },
+    "Manage Servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server verwalten"
+          }
+        }
+      }
+    },
+    "Memory" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsspeicher"
+          }
+        }
+      }
+    },
+    "Missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlt"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie"
+          }
+        }
+      }
+    },
+    "New Array" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Array"
+          }
+        }
+      }
+    },
+    "New Disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Festplatte"
+          }
+        }
+      }
+    },
+    "New Disk Too Small" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Festplatte zu klein"
+          }
+        }
+      }
+    },
+    "New Header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Header"
+          }
+        }
+      }
+    },
+    "New SHA-256 Fingerprint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer SHA-256-Fingerabdruck"
+          }
+        }
+      }
+    },
+    "No answer from this address." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Antwort von dieser Adresse."
+          }
+        }
+      }
+    },
+    "No Containers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Container"
+          }
+        }
+      }
+    },
+    "No Data Disks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Datenfestplatten"
+          }
+        }
+      }
+    },
+    "No Errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Fehler"
+          }
+        }
+      }
+    },
+    "No Network Connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Netzwerkverbindung"
+          }
+        }
+      }
+    },
+    "No Permission" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Berechtigung"
+          }
+        }
+      }
+    },
+    "No VMs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine VMs"
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        }
+      }
+    },
+    "Not Available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Not Available Yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Not Checked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht geprüft"
+          }
+        }
+      }
+    },
+    "Not Connected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbunden"
+          }
+        }
+      }
+    },
+    "Not Up to Date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht aktuell"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benachrichtigungen"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "One of the custom headers cannot be used." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einer der eigenen Header kann nicht verwendet werden."
+          }
+        }
+      }
+    },
+    "Only needed if a reverse proxy such as Cloudflare Access, Authelia, or Authentik protects your server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur nötig, wenn ein Reverse-Proxy wie Cloudflare Access, Authelia oder Authentik deinen Server schützt."
+          }
+        }
+      }
+    },
+    "Open your server's web interface in a browser." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die Weboberfläche deines Servers im Browser."
+          }
+        }
+      }
+    },
+    "Overall Load" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamtauslastung"
+          }
+        }
+      }
+    },
+    "Parity" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parität"
+          }
+        }
+      }
+    },
+    "Parity Check" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paritätsprüfung"
+          }
+        }
+      }
+    },
+    "Parity Check Paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paritätsprüfung pausiert"
+          }
+        }
+      }
+    },
+    "Parity Disk Too Small" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paritätsplatte zu klein"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        }
+      }
+    },
+    "Permission Missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechtigung fehlt"
+          }
+        }
+      }
+    },
+    "Pool Devices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pool-Geräte"
+          }
+        }
+      }
+    },
+    "Port %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %@"
+          }
+        }
+      }
+    },
+    "Processor" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prozessor"
+          }
+        }
+      }
+    },
+    "Reads everything, changes nothing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liest alles, ändert nichts"
+          }
+        }
+      }
+    },
+    "Rebuilding a Disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplatte wird wiederhergestellt"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server entfernen"
+          }
+        }
+      }
+    },
+    "Remove this server?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Server entfernen?"
+          }
+        }
+      }
+    },
+    "Required" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erforderlich"
+          }
+        }
+      }
+    },
+    "Requires Unraid 7.2 or later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benötigt Unraid 7.2 oder neuer."
+          }
+        }
+      }
+    },
+    "Roles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rollen"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save Changes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen sichern"
+          }
+        }
+      }
+    },
+    "Secure Connection Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichere Verbindung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "See your array, Docker containers, and VMs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt dein Array, deine Docker-Container und VMs"
+          }
+        }
+      }
+    },
+    "Self-Signed Certificate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selbstsigniertes Zertifikat"
+          }
+        }
+      }
+    },
+    "Server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
+    "Server Error" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverfehler"
+          }
+        }
+      }
+    },
+    "Server Not Reachable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server nicht erreichbar"
+          }
+        }
+      }
+    },
+    "Server Redirects Elsewhere" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server leitet weiter"
+          }
+        }
+      }
+    },
+    "Servers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        }
+      }
+    },
+    "Servers Not Available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server nicht verfügbar"
+          }
+        }
+      }
+    },
+    "SHA-256 Fingerprint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SHA-256-Fingerabdruck"
+          }
+        }
+      }
+    },
+    "Show All %lld Threads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld Threads anzeigen"
+          }
+        }
+      }
+    },
+    "Show Fewer Threads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weniger Threads anzeigen"
+          }
+        }
+      }
+    },
+    "Shows synthetic data and never connects to a network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt erfundene Daten und verbindet sich nie mit einem Netzwerk."
+          }
+        }
+      }
+    },
+    "Shutting Down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird heruntergefahren"
+          }
+        }
+      }
+    },
+    "Something answered, but not like the Unraid API." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es kam eine Antwort, aber nicht von der Unraid-API."
+          }
+        }
+      }
+    },
+    "Started" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestartet"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        }
+      }
+    },
+    "Stay Disconnected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verbinden"
+          }
+        }
+      }
+    },
+    "Stopped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestoppt"
+          }
+        }
+      }
+    },
+    "Suspended" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Standby"
+          }
+        }
+      }
+    },
+    "Switch server" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server wechseln"
+          }
+        }
+      }
+    },
+    "Synthetic data. Not a real server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfundene Daten. Kein echter Server."
+          }
+        }
+      }
+    },
+    "Test Connection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung testen"
+          }
+        }
+      }
+    },
+    "Testing Connection…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird getestet …"
+          }
+        }
+      }
+    },
+    "The API key does not allow this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der API-Schlüssel erlaubt das nicht."
+          }
+        }
+      }
+    },
+    "The change could not be saved on this device. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Änderung konnte auf diesem Gerät nicht gesichert werden. Versuche es erneut."
+          }
+        }
+      }
+    },
+    "The encrypted connection could not be set up." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die verschlüsselte Verbindung konnte nicht aufgebaut werden."
+          }
+        }
+      }
+    },
+    "The encrypted connection could not be set up. Arrayed has sent nothing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die verschlüsselte Verbindung konnte nicht aufgebaut werden. Arrayed hat nichts gesendet."
+          }
+        }
+      }
+    },
+    "The key is valid but may not read basic information about the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel ist gültig, darf aber keine grundlegenden Informationen über den Server lesen."
+          }
+        }
+      }
+    },
+    "The key may have been revoked. Edit the server to enter a new one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel wurde möglicherweise widerrufen. Bearbeite den Server, um einen neuen einzugeben."
+          }
+        }
+      }
+    },
+    "The role VIEWER is enough. Arrayed never asks for your root password." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Rolle VIEWER reicht aus. Arrayed fragt nie nach deinem Root-Passwort."
+          }
+        }
+      }
+    },
+    "The server answered but rejected the key." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat geantwortet, aber den Schlüssel abgelehnt."
+          }
+        }
+      }
+    },
+    "The server asked Arrayed to slow down." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server möchte weniger Anfragen bekommen."
+          }
+        }
+      }
+    },
+    "The server asked Arrayed to slow down. Wait a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server möchte weniger Anfragen bekommen. Warte einen Moment."
+          }
+        }
+      }
+    },
+    "The server could not be removed. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server konnte nicht entfernt werden. Versuche es erneut."
+          }
+        }
+      }
+    },
+    "The server could not be saved on this device. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server konnte auf diesem Gerät nicht gesichert werden. Versuche es erneut."
+          }
+        }
+      }
+    },
+    "The server did not report its load." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat seine Auslastung nicht gemeldet."
+          }
+        }
+      }
+    },
+    "The server reported an error." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat einen Fehler gemeldet."
+          }
+        }
+      }
+    },
+    "The stored data of this server cannot be read. Remove it and add the server again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die gespeicherten Daten dieses Servers sind nicht lesbar. Entferne ihn und füge ihn erneut hinzu."
+          }
+        }
+      }
+    },
+    "The VM service may be turned off on the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der VM-Dienst ist auf dem Server möglicherweise ausgeschaltet."
+          }
+        }
+      }
+    },
+    "There is already a header with this name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt bereits einen Header mit diesem Namen."
+          }
+        }
+      }
+    },
+    "This address is not encrypted. Use https, or allow unencrypted HTTP below." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Adresse ist nicht verschlüsselt. Verwende https oder erlaube unten unverschlüsseltes HTTP."
+          }
+        }
+      }
+    },
+    "This certificate is self-signed. Trust it only if the fingerprint matches the one on your server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Zertifikat ist selbstsigniert. Vertraue ihm nur, wenn der Fingerabdruck mit dem auf deinem Server übereinstimmt."
+          }
+        }
+      }
+    },
+    "This header cannot be sent. Check the name and the value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Header kann nicht gesendet werden. Prüfe den Namen und den Wert."
+          }
+        }
+      }
+    },
+    "This is not the certificate you trusted. Someone may be intercepting the connection. Arrayed has sent nothing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht das Zertifikat, dem du vertraut hast. Möglicherweise fängt jemand die Verbindung ab. Arrayed hat nichts gesendet."
+          }
+        }
+      }
+    },
+    "This is not the certificate you trusted. Someone may be intercepting the connection. Edit the server to check the new one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist nicht das Zertifikat, dem du vertraut hast. Möglicherweise fängt jemand die Verbindung ab. Bearbeite den Server, um das neue zu prüfen."
+          }
+        }
+      }
+    },
+    "This name is too long." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Name ist zu lang."
+          }
+        }
+      }
+    },
+    "This part of Arrayed is still in development." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Teil von Arrayed wird noch entwickelt."
+          }
+        }
+      }
+    },
+    "This server does not support it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Server unterstützt das nicht."
+          }
+        }
+      }
+    },
+    "Too Many Missing Disks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Festplatten fehlen"
+          }
+        }
+      }
+    },
+    "Too Many Requests" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Anfragen"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        }
+      }
+    },
+    "Try the Demo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo ausprobieren"
+          }
+        }
+      }
+    },
+    "Unchanged" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverändert"
+          }
+        }
+      }
+    },
+    "Unencrypted HTTP" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverschlüsseltes HTTP"
+          }
+        }
+      }
+    },
+    "Unencrypted HTTP Blocked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverschlüsseltes HTTP blockiert"
+          }
+        }
+      }
+    },
+    "Unencrypted HTTP works only with an IP address of your own network or a name ending in .local." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverschlüsseltes HTTP funktioniert nur mit einer IP-Adresse deines eigenen Netzwerks oder einem Namen, der auf .local endet."
+          }
+        }
+      }
+    },
+    "Unexpected Answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unerwartete Antwort"
+          }
+        }
+      }
+    },
+    "Unhealthy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlerhaft"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        }
+      }
+    },
+    "Unknown Status" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status unbekannt"
+          }
+        }
+      }
+    },
+    "Unraid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unraid"
+          }
+        }
+      }
+    },
+    "Unraid Version Too Old" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unraid-Version zu alt"
+          }
+        }
+      }
+    },
+    "Unraid® is a trademark of Lime Technology, Inc. Not affiliated." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unraid® ist eine Marke von Lime Technology, Inc. Arrayed gehört nicht dazu."
+          }
+        }
+      }
+    },
+    "Update Unraid in the web interface, then test again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualisiere Unraid in der Weboberfläche und teste dann erneut."
+          }
+        }
+      }
+    },
+    "Uptime" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betriebszeit"
+          }
+        }
+      }
+    },
+    "Use the IP address of your server, a name ending in .local, or HTTPS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwende die IP-Adresse deines Servers, einen Namen, der auf .local endet, oder HTTPS."
+          }
+        }
+      }
+    },
+    "Used Space" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher"
+          }
+        }
+      }
+    },
+    "Usually not needed. Other networks always need a trusted certificate." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meist nicht nötig. Andere Netzwerke brauchen immer ein vertrauenswürdiges Zertifikat."
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert"
+          }
+        }
+      }
+    },
+    "Values are stored in the Keychain and sent only to this server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werte werden im Schlüsselbund gespeichert und nur an diesen Server gesendet."
+          }
+        }
+      }
+    },
+    "VMs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VMs"
+          }
+        }
+      }
+    },
+    "Wait a minute, then test again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warte eine Minute und teste dann erneut."
+          }
+        }
+      }
+    },
+    "Was the key revoked on the server?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wurde der Schlüssel auf dem Server widerrufen?"
+          }
+        }
+      }
+    },
+    "What You Can Check" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kannst du prüfen"
+          }
+        }
+      }
+    },
+    "Wrong Disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falsche Festplatte"
+          }
+        }
+      }
+    },
+    "You can allow single areas instead of a role. Arrayed then shows only these." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statt einer Rolle kannst du auch einzelne Bereiche erlauben. Arrayed zeigt dann nur diese."
+          }
+        }
+      }
+    },
+    "You can revoke the key on your server at any time." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst den Schlüssel jederzeit auf deinem Server widerrufen."
+          }
+        }
+      }
+    },
+    "You can use the server without these areas and change the key later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst den Server auch ohne diese Bereiche verwenden und den Schlüssel später ändern."
+          }
+        }
+      }
+    },
+    "Your device does not trust the certificate of this server. Arrayed has sent nothing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gerät vertraut dem Zertifikat dieses Servers nicht. Arrayed hat nichts gesendet."
+          }
+        }
+      }
+    },
+    "Your device does not trust the certificate of this server. Edit the server to check it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gerät vertraut dem Zertifikat dieses Servers nicht. Bearbeite den Server, um es zu prüfen."
+          }
+        }
+      }
+    },
+    "Your device is not connected to a network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gerät ist mit keinem Netzwerk verbunden."
+          }
+        }
+      }
+    },
+    "Your key stays in the Keychain on this device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Schlüssel bleibt im Schlüsselbund dieses Geräts."
+          }
+        }
+      }
+    },
+    "Your saved servers could not be opened." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine gespeicherten Server konnten nicht geöffnet werden."
           }
         }
       }

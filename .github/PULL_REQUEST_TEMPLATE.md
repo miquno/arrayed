@@ -45,7 +45,7 @@
 
 ## Screenshots
 
-<!-- Required for every visible change. Demo data only (scripts/render-views.sh). -->
+<!-- Required for every visible change, in English and German. Demo data only (scripts/render-views.sh). -->
 
 | Scenario | iPhone light | iPhone dark | iPad (where layout differs) |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@
 
 ## Localization
 
-<!-- New or changed strings, and whether they are in the String Catalog. -->
+<!-- New or changed strings, and whether they are in the String Catalog with a German translation. -->
 
 ## Breaking changes
 

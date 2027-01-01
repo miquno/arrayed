@@ -117,6 +117,10 @@ Tests: `QueryModelTests`.
 
 `DashboardView` sums up the sections in tiles. Each tile reads only its own `QueryModel`, so the processor load, which is read every 5 seconds, does not redraw the others. A tile disappears if the API key may not read its section. `ColumnsLayout` places the tiles in as many columns as fit.
 
+### Texts
+
+All texts are literals in SwiftUI views or `LocalizedStringKey` values, so the compiler lists them and `Localizable.xcstrings` holds their translations. Text from a server is never a key: it is shown with `Text(verbatim:)` or `ServerTextLabel`.
+
 ### Adding and changing servers
 
 `ServerSetupModel` holds the input, runs the `ConnectionTest`, and saves the result. Only the candidate that was tested can be saved; the one exception is a new name for a stored server.

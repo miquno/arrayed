@@ -62,7 +62,18 @@ scripts/lint.sh
 actionlint
 ```
 
-`scripts/lint.sh` runs `swift-format lint --strict` and `scripts/check-sources.sh`, which enforces the project rules from [CONTRIBUTING.md](../CONTRIBUTING.md).
+`scripts/lint.sh` runs `swift-format lint --strict`, `scripts/check-sources.sh`, which enforces the project rules from [CONTRIBUTING.md](../CONTRIBUTING.md), and `scripts/check-translations.py`.
+
+## Texts and translations
+
+Xcode adds new texts to `Arrayed/Resources/Localizable.xcstrings` when it builds the app. Without the Xcode window, build on the command line and update the catalog from the result:
+
+```bash
+xcodebuild build -project Arrayed.xcodeproj -scheme Arrayed -destination "generic/platform=iOS Simulator" -derivedDataPath build/DerivedData
+scripts/check-translations.py --update build/DerivedData
+```
+
+The script then lists the texts that still need a German translation. `InfoPlist.xcstrings` holds the texts that iOS shows for the app, such as the reason for using the local network.
 
 ## Render views
 
@@ -70,7 +81,7 @@ actionlint
 scripts/render-views.sh
 ```
 
-Renders the app's views and any mocks in `scratch/mocks/` to PNG files under `scratch/renders/`. See [scripts/README.md](../scripts/README.md) and [design-process.md](design-process.md).
+Renders the app's views and any mocks in `scratch/mocks/` to PNG files under `scratch/renders/`, in German with `--language de`. See [scripts/README.md](../scripts/README.md) and [design-process.md](design-process.md).
 
 ## Test data and fixtures
 
@@ -86,7 +97,7 @@ Renders the app's views and any mocks in `scratch/mocks/` to PNG files under `sc
 | Check | What it does |
 | --- | --- |
 | `lint` | XcodeGen drift check, `scripts/lint.sh`, `actionlint` |
-| `unit-tests` | `xcodegen generate`, unit and package tests on an iPhone simulator, warnings as errors |
+| `unit-tests` | `xcodegen generate`, unit and package tests on an iPhone simulator, warnings as errors, and a check that the String Catalog has every text of the app |
 | `ui-tests` | `xcodegen generate`, demo-mode UI tests on an iPhone simulator |
 
 CI uses the GitHub-hosted `xcode-27` image with Xcode 27.2 selected explicitly (the newest Xcode on that image). XcodeGen and actionlint are downloaded from their releases and verified by SHA-256; actions are pinned to full commit SHAs.

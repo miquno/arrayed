@@ -14,6 +14,7 @@
 		1E1C07910C9A63CF687A146A /* ServersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CC081BC3E1CF3601673904D /* ServersView.swift */; };
 		220D7A4649CD09DB66EA0977 /* ServerData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB18CBC06E312A4656FAAFC2 /* ServerData.swift */; };
 		22734EDAECF272EAD610D1C0 /* ColumnsLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5BBADF4FE432B2A5AF4FCEB /* ColumnsLayout.swift */; };
+		281BFD45D66C8999A8171D6A /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 061A4B1DBE551DDF7A379013 /* InfoPlist.xcstrings */; };
 		2B33F4638F42E6C580810620 /* KeyGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEA11B32E1E8C18801638AE /* KeyGuideView.swift */; };
 		317150384C3D86D9683960CE /* TestStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5056C914BD7E554C15BBAD /* TestStore.swift */; };
 		31CA649E80E9921D6B8E2111 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 363FAB19C09C4CCF062142C5 /* Assets.xcassets */; };
@@ -84,6 +85,7 @@
 /* Begin PBXFileReference section */
 		02DDDD796B669F389967105D /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		060DD59FD8A721266303A23A /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		061A4B1DBE551DDF7A379013 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		09AB794D6C7910A59E2B03A6 /* MainButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainButtonStyle.swift; sourceTree = "<group>"; };
 		0A19EADBA476151A4EB9022F /* FingerprintText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FingerprintText.swift; sourceTree = "<group>"; };
 		0C757380D3EDA0A96BB075F8 /* FormLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormLayout.swift; sourceTree = "<group>"; };
@@ -335,6 +337,7 @@
 			isa = PBXGroup;
 			children = (
 				363FAB19C09C4CCF062142C5 /* Assets.xcassets */,
+				061A4B1DBE551DDF7A379013 /* InfoPlist.xcstrings */,
 				40A1680E6171154FBAD6C8BB /* Localizable.xcstrings */,
 			);
 			path = Resources;
@@ -497,6 +500,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				de,
 				en,
 			);
 			mainGroup = F1AC36E93916AC8042A4E65B;
@@ -531,6 +535,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				31CA649E80E9921D6B8E2111 /* Assets.xcassets in Resources */,
+				281BFD45D66C8999A8171D6A /* InfoPlist.xcstrings in Resources */,
 				3FA118540F96C95E7B9CAC7C /* Localizable.xcstrings in Resources */,
 				1D76C71AE787FAF9D0497817 /* PrivacyInfo.xcprivacy in Resources */,
 			);

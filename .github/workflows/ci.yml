@@ -95,6 +95,9 @@ jobs:
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
             GCC_TREAT_WARNINGS_AS_ERRORS=YES
 
+      - name: Check that the String Catalog has every text of the app
+        run: scripts/check-translations.py build/DerivedData
+
   ui-tests:
     name: ui-tests
     runs-on: xcode-27

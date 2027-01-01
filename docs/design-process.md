@@ -47,5 +47,5 @@ struct ContainerListVariantA: RenderMock {
 ## Screenshots
 
 - Demo data only: never a real server, real names, or real addresses.
-- Render with `scripts/render-views.sh`; include iPhone light and dark, and iPad where the layout differs.
+- Render with `scripts/render-views.sh`; include iPhone light and dark, iPad where the layout differs, and German (`--language de`).
 - No Unraid logos or other third-party trademarks as graphics.

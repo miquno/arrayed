@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Shown by iOS when it asks whether Arrayed may use the local network.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed verbindet sich mit den Unraid-Servern, die du in deinem lokalen Netzwerk hinzufügst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed connects to the Unraid servers you add on your local network."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -67,7 +67,7 @@ These rules are part of the security model ([docs/security-model.md](docs/securi
 
 ## Localization
 
-User-facing strings live in the String Catalog (`Arrayed/Resources/Localizable.xcstrings`). Write them as string literals in SwiftUI so they are extracted automatically, and keep server text out of the catalog. English is the source language; further languages arrive through their own issue.
+User-facing strings live in the String Catalog (`Arrayed/Resources/Localizable.xcstrings`). Write them as string literals in SwiftUI so they are extracted automatically, and keep server text out of the catalog. English is the source language, and every string also needs a German translation; CI fails without it. German texts address the user with "du" and stay as short as the English ones. Further languages arrive through their own issue. Commands: [docs/development.md](docs/development.md#texts-and-translations).
 
 ## Reviews
 

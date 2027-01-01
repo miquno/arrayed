@@ -7,3 +7,4 @@ xcrun swift-format lint --strict --recursive --parallel \
     Arrayed ArrayedTests ArrayedUITests Packages/*/Package.swift Packages/*/Sources Packages/*/Tests
 echo "swift-format: OK"
 scripts/check-sources.sh
+scripts/check-translations.py
