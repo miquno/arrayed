@@ -99,7 +99,11 @@ Tests: `ServerProfileStoreTests` in the package, with memory instead of the Keyc
 
 ## State and navigation
 
-Features use `@Observable` models on the main actor that own an `UnraidClient` and expose a state enum (`idle`, `loading`, `loaded`, `failed`). Views are plain SwiftUI. Navigation is a `NavigationStack` placeholder; the real app shell is designed through the design process.
+Features use `@Observable` models on the main actor that own an `UnraidClient` and expose a state enum (`idle`, `loading`, `loaded`, `failed`). Views are plain SwiftUI.
+
+`AppModel` decides what a window shows: the start screen without servers, or the open server as a `Session` with its `UnraidClient`. The demo server is a session of its own and is never opened as a fallback for a real server. Which server was open last is not stored, because nothing about a server is written outside the Keychain; the first one by name opens at launch.
+
+`SectionsView` shows the sections of a session as tabs, with a sidebar on iPad and a `NavigationStack` in each. Switching the server rebuilds all sections, so no data of one server remains on the screen of another. `UnfinishedView` stands in for sections that are not built yet.
 
 ## Planned boundaries
 

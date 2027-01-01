@@ -8,7 +8,7 @@ struct ArrayedApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView(model: AppModel(store: servers))
                 .task { await prepareServers() }
         }
     }

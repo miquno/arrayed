@@ -75,6 +75,7 @@ targets:
         GENERATE_INFOPLIST_FILE: "NO"
         # No app icon yet; it arrives with the App Store readiness work.
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     dependencies:
       - package: UnraidAPI
       - package: ArrayedDemo

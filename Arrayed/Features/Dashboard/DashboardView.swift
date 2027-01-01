@@ -1,12 +1,14 @@
 import SwiftUI
 import UnraidAPI
 
-/// Shows one synthetic value from the offline demo server, proving the wiring end to end.
-struct DemoView: View {
-    @State private var model: DemoModel
+/// The overview of the open server. It shows only the versions so far.
+struct DashboardView: View {
+    private let session: AppModel.Session
+    @State private var model: DashboardModel
 
-    init(model: DemoModel = DemoModel()) {
-        _model = State(initialValue: model)
+    init(session: AppModel.Session) {
+        self.session = session
+        _model = State(initialValue: DashboardModel(client: session.client))
     }
 
     var body: some View {
@@ -23,31 +25,27 @@ struct DemoView: View {
                     LabeledContent("Unraid Version") {
                         ServerTextLabel(versions.unraid)
                     }
-                    .accessibilityIdentifier("demo.unraidVersion")
+                    .accessibilityIdentifier("dashboard.unraidVersion")
                     LabeledContent("API Version") {
                         ServerTextLabel(versions.api)
                     }
-                    .accessibilityIdentifier("demo.apiVersion")
                 case .failed:
-                    Text("The demo data could not be loaded.")
+                    Text("The server could not be read.")
+                    Button("Try Again") {
+                        Task { await model.load() }
+                    }
                 }
-            } header: {
-                Text("Demo Server")
             } footer: {
-                Text("Synthetic data. Not a real server.")
+                if session.isDemo {
+                    Text("Synthetic data. Not a real server.")
+                }
             }
         }
-        .navigationTitle("Demo")
+        .navigationTitle(session.name.map { Text(verbatim: $0) } ?? Text("Demo Server"))
         .task {
             if model.state == .idle {
                 await model.load()
             }
         }
-    }
-}
-
-#Preview {
-    NavigationStack {
-        DemoView()
     }
 }

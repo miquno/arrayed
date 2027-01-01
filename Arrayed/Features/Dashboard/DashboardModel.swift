@@ -1,11 +1,10 @@
-import ArrayedDemo
 import Observation
 import UnraidAPI
 
-/// Loads the demo server's versions through the real client.
+/// Loads the versions of the open server.
 @MainActor
 @Observable
-final class DemoModel {
+final class DashboardModel {
     enum State: Equatable {
         case idle
         case loading
@@ -16,7 +15,7 @@ final class DemoModel {
     private(set) var state: State = .idle
     private let client: UnraidClient
 
-    init(client: UnraidClient = UnraidClient(transport: DemoTransport())) {
+    init(client: UnraidClient) {
         self.client = client
     }
 
@@ -24,6 +23,8 @@ final class DemoModel {
         state = .loading
         do {
             state = .loaded(try await client.send(ServerVersionsQuery()))
+        } catch .cancelled {
+            state = .idle
         } catch {
             state = .failed(error)
         }

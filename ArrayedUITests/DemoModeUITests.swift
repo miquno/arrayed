@@ -7,16 +7,28 @@ final class DemoModeUITests: XCTestCase {
     }
 
     @MainActor
-    func testDemoServerShowsSyntheticVersion() {
+    func testDemoServerCanBeOpenedAndLeft() {
         let app = XCUIApplication()
         app.launch()
 
-        let demoEntry = app.buttons["home.demo"]
+        let demoEntry = app.buttons["welcome.demo"]
         XCTAssertTrue(demoEntry.waitForExistence(timeout: 10))
         demoEntry.tap()
 
-        let version = app.staticTexts["demo.unraidVersion"]
+        let version = app.staticTexts["dashboard.unraidVersion"]
         XCTAssertTrue(version.waitForExistence(timeout: 10))
         XCTAssertTrue(version.label.contains("7.2.0"), "expected the synthetic demo version")
+
+        for section in ["Array", "Docker", "VMs"] {
+            app.buttons[section].firstMatch.tap()
+            XCTAssertTrue(app.navigationBars[section].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["shell.servers"].label.contains("Demo"), "demo mode must stay labeled")
+        }
+
+        app.buttons["shell.servers"].tap()
+        let leave = app.buttons["servers.leaveDemo"]
+        XCTAssertTrue(leave.waitForExistence(timeout: 10))
+        leave.tap()
+        XCTAssertTrue(demoEntry.waitForExistence(timeout: 10))
     }
 }
