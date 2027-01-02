@@ -15,6 +15,9 @@ struct InstallationMarker: Sendable {
     /// `false` only if the file is known to be missing. Any other failure throws, so that a passing problem
     /// never looks like a new installation.
     func exists() throws(ServerStoreError) -> Bool {
+        // A URL remembers its earlier answers, and a file that is gone must not count as present.
+        var url = url
+        url.removeAllCachedResourceValues()
         do {
             return try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true
         } catch CocoaError.fileReadNoSuchFile, CocoaError.fileNoSuchFile {

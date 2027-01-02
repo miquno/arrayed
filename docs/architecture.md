@@ -88,6 +88,7 @@ Tests: `RedactionTests`.
 `ServerProfileStore` keeps the servers the user added. Everything is in the Keychain, readable only while the device is unlocked, never synced, and never moved to another device. Nothing about a server is written to files or `UserDefaults`.
 
 - Each server has two items: the profile (name, address, transport security, certificate pin) and the credentials (API key, custom headers). Listing servers does not load any credentials; `endpoint(for:)` loads them when a connection is about to be made.
+- An item of its own says which server was opened last, so that it opens again at the next launch. It goes away with that server.
 - The credentials are stored together with the address they were entered for, and are refused for any other address.
 - A stored server that is damaged or not understood is reported as unreadable. It never falls back to weaker transport security, and it can be removed.
 - `remove(_:)` deletes the credentials first, then the profile with its pin. A failure is reported, and the server stays in the list until it is gone completely. Caches will be removed here too, once they exist.
@@ -110,7 +111,7 @@ Features use `@Observable` models on the main actor. Views are plain SwiftUI.
 
 Tests: `QueryModelTests`.
 
-`AppModel` decides what a window shows: the start screen without servers, or the open server as a `Session` with its `UnraidClient`. The demo server is a session of its own and is never opened as a fallback for a real server. Which server was open last is not stored, because nothing about a server is written outside the Keychain; the first one by name opens at launch.
+`AppModel` decides what a window shows: the start screen without servers, or the open server as a `Session` with its `UnraidClient`. The demo server is a session of its own and is never opened as a fallback for a real server. At launch it opens the server that was open last, or else the first one by name. The list of servers asks each one for its versions when it appears, with `AppModel.status(of:)`, to show which of them answer.
 
 `SectionsView` shows the sections of a session as tabs, with a sidebar on iPad and a `NavigationStack` in each. Opening a server creates a new `Session` and rebuilds all sections, so no data of one server remains on the screen of another. `UnfinishedView` stands in for sections that are not built yet.
 

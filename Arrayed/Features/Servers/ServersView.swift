@@ -21,6 +21,7 @@ struct ServersView: View {
     @State private var editor: Editor?
     @State private var hasRemovalFailed = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NavigationStack {
@@ -35,9 +36,11 @@ struct ServersView: View {
                             }
                         } label: {
                             Text(verbatim: profile.name)
+                                .fontWeight(.medium)
                             Text(verbatim: profile.address.host(percentEncoded: false) ?? "")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
+                            ServerStatusLabel(model: model, profile: profile)
                         }
                         .swipeActions {
                             Button("Edit", systemImage: "pencil") { editor = .change(profile) }
@@ -48,6 +51,7 @@ struct ServersView: View {
                         if model.session?.isDemo != true { model.openDemo() }
                     } label: {
                         Text("Demo Server")
+                            .fontWeight(.medium)
                         Text("Synthetic data. Not a real server.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -134,9 +138,12 @@ struct ServersView: View {
     ) -> some View {
         Button(action: select) {
             HStack(spacing: 12) {
-                Image(systemName: "server.rack")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
+                // The text needs the space more when it is large.
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Image(systemName: "server.rack")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: 2, content: label)
                 Spacer()
                 if isEditing {
@@ -155,5 +162,24 @@ struct ServersView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
         .accessibilityHint(isEditing ? Text("Edits this server.") : Text(verbatim: ""))
+    }
+}
+
+/// Whether a server answers. It is asked when it appears in the list, and again after it was changed.
+private struct ServerStatusLabel: View {
+    let model: AppModel
+    let profile: ServerProfile
+    @State private var status = ServerStatus.checking
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            StatusDot(color: status.color)
+            Text(status.title)
+        }
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+        .task(id: profile) {
+            status = await model.status(of: profile)
+        }
     }
 }

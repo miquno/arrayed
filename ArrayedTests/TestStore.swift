@@ -14,7 +14,7 @@ final class TestStore {
     }
 
     deinit {
-        for kind in [".server-profile", ".server-secrets"] {
+        for kind in [".server-profile", ".server-secrets", ".last-server"] {
             try? Keychain().removeAll(service: namespace + kind)
         }
         try? FileManager.default.removeItem(at: folder)

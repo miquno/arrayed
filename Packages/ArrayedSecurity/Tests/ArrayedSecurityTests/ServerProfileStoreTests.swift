@@ -86,6 +86,22 @@ struct ServerProfileStoreTests {
         await #expect(throws: ServerStoreError.notFound) { try await store.endpoint(for: first.id) }
     }
 
+    @Test("The server that was opened last is remembered until it is removed")
+    func lastOpened() async throws {
+        let store = launch()
+        let (first, second) = try (profile(name: "First"), profile(name: "Second"))
+        try await store.save(first, secrets: secrets())
+        try await store.save(second, secrets: secrets())
+        #expect(try await store.lastOpened() == nil)
+        try await store.setLastOpened(second.id)
+        #expect(try await launch().lastOpened() == second.id)
+        try await store.remove(first.id)
+        #expect(try await store.lastOpened() == second.id)
+        try await store.remove(second.id)
+        await #expect(throws: ServerStoreError.notFound) { try await store.setLastOpened(second.id) }
+        #expect(storage.items.allSatisfy { $0.value.isEmpty })
+    }
+
     @Test("A failed removal is reported and leaves a server that can be removed again")
     func failedRemoval() async throws {
         let store = launch()
@@ -158,7 +174,9 @@ struct ServerProfileStoreTests {
 
     @Test("Servers left over from an earlier installation are deleted, and later ones are kept")
     func reinstallation() async throws {
-        try await launch().save(profile(), secrets: secrets())
+        let old = try profile()
+        try await launch().save(old, secrets: secrets())
+        try await launch().setLastOpened(old.id)
         // Deleting the app removes its folder but not its Keychain items.
         try FileManager.default.removeItem(at: marker.url)
         try await launch().prepare()
