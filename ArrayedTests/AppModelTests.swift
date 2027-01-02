@@ -76,7 +76,7 @@ struct AppModelTests {
         try await model.save(backup, secrets: backupSecrets)
         let data = try #require(model.session).data
         await data.loadOverview()
-        #expect(data.system.value != nil)
+        #expect(data.system.value != nil && data.load.value != nil)
 
         try await model.save(tower, secrets: towerSecrets)
         #expect(model.session?.data.system.value == nil)
@@ -162,6 +162,7 @@ struct AppModelTests {
         let data = try #require(model.session).data
         await data.loadOverview()
         #expect(data.system.value?.serverName?.value == "demo-tower")
+        #expect(data.load.value?.memory != nil)
         #expect(data.array.value?.state == .started)
         #expect(data.containers.value?.containers.isEmpty == false)
         #expect(data.machines.value?.machines.isEmpty == false)

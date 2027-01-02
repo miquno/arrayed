@@ -11,15 +11,15 @@ struct DashboardView: View {
     private var data: ServerData { session.data }
 
     var body: some View {
-        QueryContent(data.system, permission: "INFO:READ_ANY") { system in
+        QueryContent(data.load, permission: "INFO:READ_ANY") { load in
             ScrollView {
                 ColumnsLayout {
-                    ProcessorTile(processor: system.processor, load: system.processorLoad)
-                    MemoryTile(memory: system.memory)
+                    ProcessorTile(system: data.system, load: load.processor)
+                    MemoryTile(memory: load.memory)
                     ArrayTile(model: data.array, section: $section)
                     ContainersTile(model: data.containers, section: $section)
                     MachinesTile(model: data.machines, section: $section)
-                    ServerTile(bootDate: system.bootDate, versions: data.versions)
+                    ServerTile(system: data.system, versions: data.versions)
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 16)
@@ -27,11 +27,16 @@ struct DashboardView: View {
             .background(Color(.systemGroupedBackground))
             .refreshable { await data.loadOverview() }
         }
-        .keepsUpdated(data.system, every: .seconds(5))
+        .keepsUpdated(data.load, every: .seconds(5))
+        .keepsUpdated(data.system, every: .seconds(300))
         .keepsUpdated(data.array, every: .seconds(30))
         .keepsUpdated(data.containers, every: .seconds(30))
         .keepsUpdated(data.machines, every: .seconds(30))
         .keepsUpdated(data.versions, every: .seconds(3600))
+        .onChange(of: data.load.error == nil) { _, isAnswering in
+            // The server may have been restarted meanwhile.
+            if isAnswering { Task { await data.system.load() } }
+        }
         .navigationTitle(title)
     }
 
@@ -45,11 +50,11 @@ struct DashboardView: View {
 }
 
 private struct ProcessorTile: View {
-    let processor: DashboardQuery.Processor
-    let load: DashboardQuery.ProcessorLoad?
+    let system: QueryModel<SystemQuery>
+    let load: SystemLoadQuery.ProcessorLoad?
 
     var body: some View {
-        Tile("Processor", icon: "cpu", detail: processor.brand.map { Text(verbatim: $0.value) }) {
+        Tile("Processor", icon: "cpu", detail: system.value?.processor.brand.map { Text(verbatim: $0.value) }) {
             if let load {
                 let share = load.percent / 100
                 UsageRow(title: "Overall Load", value: share, color: .usage(share))
@@ -101,7 +106,7 @@ private struct ThreadBars: View {
 }
 
 private struct MemoryTile: View {
-    let memory: DashboardQuery.Memory?
+    let memory: SystemLoadQuery.Memory?
 
     var body: some View {
         if let memory {
@@ -268,13 +273,13 @@ private struct SectionTile<Query: QueryOperation, Content: View>: View where Que
 }
 
 private struct ServerTile: View {
-    let bootDate: Date?
+    let system: QueryModel<SystemQuery>
     let versions: QueryModel<ServerVersionsQuery>
 
     var body: some View {
         Tile("Server", icon: "server.rack") {
             VStack(spacing: 8) {
-                if let bootDate {
+                if let bootDate = system.value?.bootDate {
                     TimelineView(.everyMinute) { context in
                         if let uptime = Uptime.text(from: bootDate, to: context.date) {
                             LabeledContent("Uptime", value: uptime)

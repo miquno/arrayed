@@ -1,16 +1,12 @@
 import Foundation
 
-/// Reads the server's name, boot time, processor, and current processor and memory load.
+/// Reads the current load of the processor and the memory. Cheap enough to ask every few seconds.
 ///
 /// Needs `INFO:READ_ANY`.
-public struct DashboardQuery: QueryOperation {
-    public static let operationName = "ArrayedDashboard"
+public struct SystemLoadQuery: QueryOperation {
+    public static let operationName = "ArrayedSystemLoad"
     public static let document = """
-        query ArrayedDashboard {
-          info {
-            os { hostname uptime }
-            cpu { brand cores threads }
-          }
+        query ArrayedSystemLoad {
           metrics {
             cpu { percentTotal cpus { percentTotal } }
             memory { total available percentTotal }
@@ -23,36 +19,21 @@ public struct DashboardQuery: QueryOperation {
     public init() {}
 
     public struct Response: Decodable, Sendable, Equatable, RedactedModel {
-        public let serverName: ServerText?
-        public let bootDate: Date?
-        public let processor: Processor
         /// `nil` if the server could not measure it.
-        public let processorLoad: ProcessorLoad?
+        public let processor: ProcessorLoad?
         /// `nil` if the server could not measure it.
         public let memory: Memory?
 
         private enum Keys: String, CodingKey {
-            case info, metrics, os, cpu, memory, hostname, uptime
+            case metrics, cpu, memory
         }
 
         public init(from decoder: any Decoder) throws {
             let root = try decoder.container(keyedBy: Keys.self)
-            let info = try root.nestedContainer(keyedBy: Keys.self, forKey: .info)
-            let system = try info.nestedContainer(keyedBy: Keys.self, forKey: .os)
-            serverName = try system.decodeIfPresent(ServerText.self, forKey: .hostname)
-            // Despite its name, `uptime` is the time the server started.
-            bootDate = try system.decodeDate(forKey: .uptime)
-            processor = try info.decode(Processor.self, forKey: .cpu)
             let metrics = try root.nestedContainer(keyedBy: Keys.self, forKey: .metrics)
-            processorLoad = try metrics.decodeIfPresent(ProcessorLoad.self, forKey: .cpu)
+            processor = try metrics.decodeIfPresent(ProcessorLoad.self, forKey: .cpu)
             memory = try metrics.decodeIfPresent(Memory.self, forKey: .memory)
         }
-    }
-
-    public struct Processor: Decodable, Sendable, Equatable, RedactedModel {
-        public let brand: ServerText?
-        public let cores: Int?
-        public let threads: Int?
     }
 
     public struct ProcessorLoad: Decodable, Sendable, Equatable, RedactedModel {

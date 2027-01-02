@@ -1,16 +1,5 @@
 {
   "data": {
-    "info": {
-      "os": {
-        "hostname": "demo-tower",
-        "uptime": "2026-11-28T06:15:00.000Z"
-      },
-      "cpu": {
-        "brand": "Example CPU 8-Core",
-        "cores": 8,
-        "threads": 16
-      }
-    },
     "metrics": {
       "cpu": {
         "percentTotal": 13.44,

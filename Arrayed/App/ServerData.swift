@@ -6,14 +6,16 @@ import UnraidAPI
 @MainActor
 final class ServerData {
     let versions: QueryModel<ServerVersionsQuery>
-    let system: QueryModel<DashboardQuery>
+    let system: QueryModel<SystemQuery>
+    let load: QueryModel<SystemLoadQuery>
     let array: QueryModel<ArrayStatusQuery>
     let containers: QueryModel<ContainersQuery>
     let machines: QueryModel<VirtualMachinesQuery>
 
     init(client: UnraidClient) {
         versions = QueryModel(client: client, query: ServerVersionsQuery())
-        system = QueryModel(client: client, query: DashboardQuery())
+        system = QueryModel(client: client, query: SystemQuery())
+        load = QueryModel(client: client, query: SystemLoadQuery())
         array = QueryModel(client: client, query: ArrayStatusQuery())
         containers = QueryModel(client: client, query: ContainersQuery())
         machines = QueryModel(client: client, query: VirtualMachinesQuery())
@@ -22,9 +24,10 @@ final class ServerData {
     /// Loads everything the dashboard shows, at the same time.
     func loadOverview() async {
         async let system: Void = system.load()
+        async let load: Void = load.load()
         async let array: Void = array.load()
         async let containers: Void = containers.load()
         async let machines: Void = machines.load()
-        _ = await (system, array, containers, machines)
+        _ = await (system, load, array, containers, machines)
     }
 }

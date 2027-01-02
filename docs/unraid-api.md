@@ -56,7 +56,8 @@ Checked against the published schemas at `v4.25.3` and `v4.37.14`.
 
 | Query | Reads | Notes |
 | --- | --- | --- |
-| `DashboardQuery` | `info { os cpu }`, `metrics { cpu memory }` | `info.os.uptime` is the boot time, not a duration. |
+| `SystemQuery` | `info { os cpu }` | Asked every five minutes, because the server starts several programs for each answer. `info.os.uptime` is the boot time, not a duration. |
+| `SystemLoadQuery` | `metrics { cpu memory }` | Asked every five seconds while the dashboard is on screen, because it costs the server little. |
 | `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. `warning` and `critical` are limits for the used space in percent, not for the temperature; the API does not report the temperature limits. `parityCheckStatus` has an `errors` field, but the server never fills it. The separate `disks` query is not used, because it inspects the disk hardware. |
 | `ContainersQuery` | `docker { containers }` | `isUpdateAvailable` is behind a server feature flag and therefore not requested. API 4.25.3 reports paused containers as `EXITED`. A failing health check is only part of the `status` text. The server answers with an error while Docker is off. |
 | `VirtualMachinesQuery` | `vms { domains }` | The server answers with an error while its VM service is off. |
