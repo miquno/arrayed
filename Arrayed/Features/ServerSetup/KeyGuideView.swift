@@ -43,6 +43,13 @@ struct KeyGuideView: View {
                 Text("You can allow single areas instead of a role. Arrayed then shows only these.")
             }
             Section {
+                Text(verbatim: ContainerView.permission).monospaced()
+            } header: {
+                Text("For Actions")
+            } footer: {
+                Text("Add this permission only if you want to start and stop containers with Arrayed.")
+            }
+            Section {
                 Label("Your key stays in the Keychain on this device.", systemImage: "lock")
                 Label("You can revoke the key on your server at any time.", systemImage: "arrow.uturn.backward")
             }

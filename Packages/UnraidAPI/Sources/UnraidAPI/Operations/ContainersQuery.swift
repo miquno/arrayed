@@ -77,7 +77,7 @@ public struct ContainersQuery: QueryOperation {
         }
     }
 
-    public struct Port: Decodable, Sendable, Equatable, RedactedModel {
+    public struct Port: Decodable, Sendable, Hashable, RedactedModel {
         public enum Kind: String, UnknownCaseDecodable {
             case tcp = "TCP"
             case udp = "UDP"

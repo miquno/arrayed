@@ -32,6 +32,36 @@ final class DemoModeUITests: XCTestCase {
         XCTAssertTrue(demoEntry.waitForExistence(timeout: 10))
     }
 
+    /// Nothing may change before the user has confirmed it.
+    @MainActor
+    func testContainerStopsOnlyAfterConfirmation() {
+        let app = XCUIApplication()
+        app.launch()
+        let demo = app.buttons["welcome.demo"]
+        XCTAssertTrue(demo.waitForExistence(timeout: 10))
+        demo.tap()
+        app.buttons["Docker"].firstMatch.tap()
+        let row = app.staticTexts["media-server"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+
+        let (start, stop) = (app.buttons["container.start"], app.buttons["container.stop"])
+        XCTAssertTrue(stop.waitForExistence(timeout: 10))
+        XCTAssertFalse(start.isEnabled)
+        stop.tap()
+        let confirm = app.buttons["action.confirm"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        app.alerts.buttons.matching(NSPredicate(format: "identifier != 'action.confirm'")).firstMatch.tap()
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(stop.isEnabled, "canceling must not stop the container")
+
+        stop.tap()
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(start.wait(for: \.isEnabled, toEqual: true, timeout: 10))
+        XCTAssertFalse(stop.isEnabled)
+    }
+
     /// iOS offers to save a hidden input as a password, and the Passwords app can sync it to other devices.
     @MainActor
     func testKeyIsNotOfferedToThePasswordsApp() {

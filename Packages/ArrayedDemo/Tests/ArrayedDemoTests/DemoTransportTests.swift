@@ -25,8 +25,29 @@ struct DemoTransportTests {
         }
     }
 
-    @Test("The demo server refuses mutations")
-    func refusesMutations() async {
+    @Test("An action changes what this demo server answers, and only this one")
+    func actions() async throws {
+        let client = UnraidClient(transport: DemoTransport())
+        func state(_ name: String, on client: UnraidClient) async throws -> ContainersQuery.Container.State? {
+            try await client.send(ContainersQuery()).containers.first { $0.name?.value == name }?.state
+        }
+        let before = try await client.send(ContainersQuery()).containers
+        let notes = try #require(before.first { $0.name?.value == "notes" })
+        #expect(notes.state == .running)
+
+        _ = try await client.perform(client.prepare(StopContainerMutation(id: notes.id)).confirm())
+        #expect(try await state("notes", on: client) == .exited)
+        let after = try await client.send(ContainersQuery()).containers
+        #expect(after.filter { $0.id != notes.id } == before.filter { $0.id != notes.id })
+
+        _ = try await client.perform(client.prepare(StartContainerMutation(id: notes.id)).confirm())
+        #expect(try await state("notes", on: client) == .running)
+        _ = try await client.perform(client.prepare(StopContainerMutation(id: notes.id)).confirm())
+        #expect(try await state("notes", on: UnraidClient(transport: DemoTransport())) == .running)
+    }
+
+    @Test("The demo server refuses actions it does not know")
+    func refusesUnknownMutations() async {
         let client = UnraidClient(transport: DemoTransport())
         await #expect(throws: UnraidAPIError.unsupportedOperation) {
             try await client.perform(client.prepare(DemoTestMutation()).confirm())

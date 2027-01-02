@@ -26,6 +26,11 @@ public struct ServerVersionsQuery: QueryOperation {
         /// The Unraid API version, if the server reports it.
         public let api: ServerText?
 
+        /// Whether the API can restart containers.
+        public var supportsContainerRestart: Bool {
+            api.flatMap(ServerVersion.init)?.isAtLeast(.containerRestart) ?? false
+        }
+
         private enum Keys: String, CodingKey {
             case info, versions, core, unraid, api
         }
