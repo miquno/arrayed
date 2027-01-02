@@ -103,6 +103,16 @@
         }
       }
     },
+    "About Arrayed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Arrayed"
+          }
+        }
+      }
+    },
     "Action Failed" : {
       "localizations" : {
         "de" : {
@@ -401,6 +411,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrayed ist gesperrt"
+          }
+        }
+      }
+    },
+    "Arrayed is open source under the Mozilla Public License 2.0." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed ist Open Source unter der Mozilla Public License 2.0."
           }
         }
       }
@@ -1971,6 +1991,16 @@
         }
       }
     },
+    "Privacy Policy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        }
+      }
+    },
     "Processor" : {
       "localizations" : {
         "de" : {
@@ -2037,6 +2067,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diesen Server entfernen?"
+          }
+        }
+      }
+    },
+    "Report a Problem" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problem melden"
           }
         }
       }
@@ -2357,6 +2397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es kam eine Antwort, aber nicht von der Unraid-API."
+          }
+        }
+      }
+    },
+    "Source Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode"
           }
         }
       }
@@ -2831,6 +2881,16 @@
         }
       }
     },
+    "These pages open in your browser. Arrayed itself connects only to your servers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Seiten öffnen sich im Browser. Arrayed selbst verbindet sich nur mit deinen Servern."
+          }
+        }
+      }
+    },
     "This address is not encrypted. Use https, or allow unencrypted HTTP below." : {
       "localizations" : {
         "de" : {
@@ -3277,6 +3337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Werte werden im Schlüsselbund gespeichert und nur an diesen Server gesendet."
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
           }
         }
       }

@@ -28,16 +28,22 @@ Everything that goes into App Store Connect, so that it is reviewed like code. N
 >
 > WHAT YOU SEE
 > • Dashboard: processor load, memory, array, containers, and virtual machines, updated every few seconds
-> • Array: every disk with temperature, used space, and problems, and the progress or result of the parity check
-> • Docker: all containers with their state and port
+> • Array: every disk with temperature, used space, and problems, the running parity check, and the earlier ones
+> • Docker: all containers with their state and ports
 > • VMs: all virtual machines with their state
+> • Notifications: read and archive them
 > • Several servers: switch between them and see which ones answer
+>
+> WHAT YOU CAN DO
+> • Start, stop, and restart containers and virtual machines
+> • Nothing happens without your confirmation, and nothing is repeated automatically
 >
 > YOUR DATA STAYS WITH YOU
 > • No account, no analytics, no ads, no tracking
 > • Connects only to the servers you add
 > • API keys are stored in the Keychain of your device and are not synced
-> • A read-only API key is enough
+> • App lock with Face ID, Touch ID, or your passcode, if you want it
+> • To look at everything, a read-only API key is enough
 > • Open source, so everyone can check what the app does
 >
 > TRY IT FIRST
@@ -58,16 +64,22 @@ Everything that goes into App Store Connect, so that it is reviewed like code. N
 >
 > DAS SIEHST DU
 > • Dashboard: Prozessorlast, Arbeitsspeicher, Array, Container und virtuelle Maschinen, alle paar Sekunden aktualisiert
-> • Array: jede Festplatte mit Temperatur, belegtem Speicher und Problemen, dazu Fortschritt oder Ergebnis der Paritätsprüfung
-> • Docker: alle Container mit Zustand und Port
+> • Array: jede Festplatte mit Temperatur, belegtem Speicher und Problemen, dazu die laufende Paritätsprüfung und die früheren
+> • Docker: alle Container mit Zustand und Ports
 > • VMs: alle virtuellen Maschinen mit ihrem Zustand
+> • Benachrichtigungen: lesen und archivieren
 > • Mehrere Server: zwischen ihnen wechseln und sehen, welche antworten
+>
+> DAS KANNST DU TUN
+> • Container und virtuelle Maschinen starten, stoppen und neu starten
+> • Nichts passiert ohne deine Bestätigung, und nichts wird automatisch wiederholt
 >
 > DEINE DATEN BLEIBEN BEI DIR
 > • Kein Konto, keine Analyse, keine Werbung, kein Tracking
 > • Verbindet sich nur mit den Servern, die du hinzufügst
 > • API-Schlüssel liegen im Schlüsselbund deines Geräts und werden nicht synchronisiert
-> • Ein API-Schlüssel nur zum Lesen reicht aus
+> • App-Sperre mit Face ID, Touch ID oder Code, wenn du sie willst
+> • Zum Anschauen reicht ein API-Schlüssel nur mit Leserechten
 > • Open Source, jeder kann also nachsehen, was die App tut
 >
 > ERST AUSPROBIEREN
@@ -100,7 +112,8 @@ Everything that goes into App Store Connect, so that it is reviewed like code. N
 >
 > 1. Open the app and tap "Try the Demo".
 > 2. Look at the tabs Dashboard, Array, Docker, and VMs. All data is made up, and the app does not connect to anything.
-> 3. Tap "Demo" at the top left to see the list of servers. "Leave Demo" goes back to the start screen.
+> 3. Open a container or a VM to try the actions, and tap the bell for the notifications. In demo mode they change only the made-up data.
+> 4. Tap "Demo" at the top left to see the list of servers, the app lock, and "About Arrayed" with the privacy policy. "Leave Demo" goes back to the start screen.
 >
 > Demo mode is there for everyone, not only for review.
 >

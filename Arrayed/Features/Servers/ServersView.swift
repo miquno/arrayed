@@ -85,6 +85,14 @@ struct ServersView: View {
                     }
                 }
                 AppLockSection(lock: model.lock)
+                Section {
+                    NavigationLink {
+                        AboutView()
+                    } label: {
+                        Text("About Arrayed")
+                    }
+                    .accessibilityIdentifier("servers.about")
+                }
             }
             .readableFormWidth()
             .navigationTitle("Servers")

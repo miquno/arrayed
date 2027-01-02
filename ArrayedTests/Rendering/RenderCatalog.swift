@@ -92,6 +92,7 @@ enum RenderCatalog {
             RenderEntry(name: "LockNoPasscode") {
                 AnyView(LockView(method: .passcode, failure: .noPasscode, isChecking: false) {})
             },
+            RenderEntry(name: "About") { AnyView(NavigationStack { AboutView() }) },
             RenderEntry(name: "Servers") { await servers() },
             RenderEntry(name: "ServersDemo") {
                 let model = AppModel()
