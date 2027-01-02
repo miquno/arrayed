@@ -1,4 +1,5 @@
 import SwiftUI
+import UnraidAPI
 
 /// The main areas of a server.
 enum AppSection: Hashable {
@@ -40,12 +41,13 @@ struct SectionsView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .keepsUpdated(session.data.unreadCount, every: .seconds(60))
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .servers:
                 ServersView(model: model)
             case .notifications:
-                UnfinishedSheet(title: "Notifications", icon: "bell")
+                NotificationsView(data: session.data)
             }
         }
     }
@@ -68,11 +70,22 @@ struct SectionsView: View {
                         .accessibilityIdentifier("shell.servers")
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button("Notifications", systemImage: "bell") {
-                            sheet = .notifications
-                        }
+                        NotificationsButton(model: session.data.unreadCount) { sheet = .notifications }
                     }
                 }
         }
+    }
+}
+
+/// The bell, with a dot while something is unread. A view of its own, so that a new count does not redraw the sections.
+private struct NotificationsButton: View {
+    let model: QueryModel<UnreadCountQuery>
+    let open: () -> Void
+
+    var body: some View {
+        let count = model.value?.total ?? 0
+        Button("Notifications", systemImage: count > 0 ? "bell.badge" : "bell", action: open)
+            .accessibilityValue(count > 0 ? Text("\(count) unread") : Text(verbatim: ""))
+            .accessibilityIdentifier("shell.notifications")
     }
 }

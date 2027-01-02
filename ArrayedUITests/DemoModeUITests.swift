@@ -62,6 +62,32 @@ final class DemoModeUITests: XCTestCase {
         XCTAssertFalse(stop.isEnabled)
     }
 
+    @MainActor
+    func testNotificationCanBeArchivedAndMarkedAsUnread() {
+        let app = XCUIApplication()
+        app.launch()
+        let demo = app.buttons["welcome.demo"]
+        XCTAssertTrue(demo.waitForExistence(timeout: 10))
+        demo.tap()
+        let bell = app.buttons["shell.notifications"].firstMatch
+        XCTAssertTrue(bell.waitForExistence(timeout: 10))
+        bell.tap()
+
+        let row = app.cells.containing(NSPredicate(format: "label CONTAINS 'disk2 is hot'")).firstMatch
+        let folders = app.segmentedControls.firstMatch.buttons
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        // First from unread to the archive, and then back.
+        for other in [1, 0] {
+            row.swipeLeft()
+            let move = app.buttons["notification.move"].firstMatch
+            XCTAssertTrue(move.waitForExistence(timeout: 5))
+            move.tap()
+            XCTAssertTrue(row.waitForNonExistence(timeout: 10))
+            folders.element(boundBy: other).tap()
+            XCTAssertTrue(row.waitForExistence(timeout: 10))
+        }
+    }
+
     /// iOS offers to save a hidden input as a password, and the Passwords app can sync it to other devices.
     @MainActor
     func testKeyIsNotOfferedToThePasswordsApp() {

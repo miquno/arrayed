@@ -22,7 +22,7 @@ struct FeatureQueryTests {
         let documents = [
             SystemQuery.document, SystemLoadQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
             VirtualMachinesQuery.document, NotificationsQuery.document,
-            KeyRightsQuery.document,
+            KeyRightsQuery.document, UnreadCountQuery.document,
         ]
         for document in documents {
             #expect(OperationDocument.kind(of: document) == .query)
@@ -64,6 +64,17 @@ struct FeatureQueryTests {
         #expect(running.mutation(for: .start) is StartContainerMutation)
         #expect(running.mutation(for: .restart) is RestartContainerMutation)
         #expect(running.mutation(for: .stop) is StopContainerMutation)
+    }
+
+    @Test("One notification moves without a dialog, all of them only with one")
+    func notificationActions() {
+        let id = ServerText(sanitizing: "server:notification-1")
+        #expect(OperationDocument.kind(of: ArchiveNotificationMutation.document) == .mutation)
+        #expect(OperationDocument.kind(of: UnarchiveNotificationMutation.document) == .mutation)
+        #expect(OperationDocument.kind(of: ArchiveAllNotificationsMutation.document) == .mutation)
+        #expect(ArchiveNotificationMutation(id: id).confirmation.impact == .reversible)
+        #expect(UnarchiveNotificationMutation(id: id).confirmation.impact == .reversible)
+        #expect(ArchiveAllNotificationsMutation().confirmation.impact == .disruptive)
     }
 
     @Test(

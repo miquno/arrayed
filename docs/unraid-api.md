@@ -61,6 +61,7 @@ Checked against the published schemas at `v4.25.3` and `v4.37.14`.
 | `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. `warning` and `critical` are limits for the used space in percent, not for the temperature; the API does not report the temperature limits. `parityCheckStatus` has an `errors` field, but the server never fills it. The separate `disks` query is not used, because it inspects the disk hardware. |
 | `ContainersQuery` | `docker { containers }` | `isUpdateAvailable` is behind a server feature flag and therefore not requested. API 4.25.3 reports paused containers as `EXITED`. A failing health check is only part of the `status` text. The server answers with an error while Docker is off. |
 | `VirtualMachinesQuery` | `vms { domains }` | The server answers with an error while its VM service is off. |
+| `UnreadCountQuery` | `notifications { overview }` | Asked every minute for the dot on the bell. The server has the number ready, while it reads a file for each notification of `NotificationsQuery`. |
 | `NotificationsQuery` | `notifications { overview list }` | The latest 100 of one folder (unread or archive). |
 
 `BigInt` values arrive as JSON numbers, or as strings when they are too large for JavaScript. Both are accepted.

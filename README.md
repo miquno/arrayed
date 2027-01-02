@@ -6,7 +6,7 @@ Unraid® is a registered trademark of Lime Technology, Inc. This application is 
 
 ## Status
 
-Arrayed is in early development and not available on the App Store yet. You can add one or more servers, see their dashboard, array, Docker containers, and VMs, and try the offline demo server. The app is available in English and German. You can start, restart, and stop containers and VMs. Notifications are not available yet. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
+Arrayed is in early development and not available on the App Store yet. You can add one or more servers, see their dashboard, array, Docker containers, and VMs, and try the offline demo server. The app is available in English and German. You can start, restart, and stop containers and VMs, and read and archive notifications. Features arrive step by step through the [roadmap issues](https://github.com/miquno/arrayed/issues).
 
 ## Principles
 

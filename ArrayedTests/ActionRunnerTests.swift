@@ -57,6 +57,23 @@ struct ActionRunnerTests {
         #expect(counter.refreshes == 1)
     }
 
+    @Test("Only a mutation that can be undone in the app is sent without the dialog")
+    func reversible() async throws {
+        let transport = ScriptedTransport(.success(#"{"data":{}}"#))
+        let runner = ActionRunner(client: UnraidClient(transport: transport))
+        let counter = Counter()
+        let id = try await container().id
+        await runner.performReversible(ArchiveNotificationMutation(id: id)) { counter.refreshes += 1 }
+        #expect(transport.requestCount == 1)
+        #expect(counter.refreshes == 1)
+        #expect(runner.request == nil)
+
+        await runner.performReversible(StopContainerMutation(id: id)) { counter.refreshes += 1 }
+        #expect(transport.requestCount == 1)
+        #expect(counter.refreshes == 1)
+        #expect(runner.request != nil)
+    }
+
     @Test("While an action runs, no other can start")
     func oneAtATime() async throws {
         let runner = ActionRunner(client: UnraidClient(transport: DemoTransport()))
