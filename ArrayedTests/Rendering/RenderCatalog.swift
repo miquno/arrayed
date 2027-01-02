@@ -67,6 +67,7 @@ enum RenderCatalog {
             RenderEntry(name: "Container") { await container("media-server") },
             RenderEntry(name: "ContainerStopped") { await container(nil) { $0.state == .exited } },
             RenderEntry(name: "ContainerReadOnly") { await container(nil, .unusual) },
+            RenderEntry(name: "ContainerWebInterface") { await container(nil, .unusual) { $0.state == .running } },
             RenderEntry(name: "DockerEmpty") { await shell(.docker, .empty) },
             RenderEntry(name: "DockerUnusual") { await shell(.docker, .unusual) },
             RenderEntry(name: "DockerOff") {

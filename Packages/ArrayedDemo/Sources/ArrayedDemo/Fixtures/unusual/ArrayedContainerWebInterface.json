@@ -1,0 +1,9 @@
+{
+  "data": {
+    "docker": {
+      "container": {
+        "webUiUrl": "https://media.tower.example/web/index.html"
+      }
+    }
+  }
+}

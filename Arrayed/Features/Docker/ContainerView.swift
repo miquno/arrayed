@@ -7,6 +7,18 @@ struct ContainerView: View {
 
     let id: ServerText
     let data: ServerData
+    @State private var webInterface: QueryModel<ContainerWebInterfaceQuery>
+
+    init(id: ServerText, data: ServerData) {
+        self.id = id
+        self.data = data
+        _webInterface = State(initialValue: data.webInterface(of: id))
+    }
+
+    /// The address answers only while the container runs, and older servers do not know it.
+    private var hasWebInterface: Bool {
+        container?.state == .running && data.versions.value?.supportsContainerWebInterface == true
+    }
 
     private var container: ContainersQuery.Container? {
         data.containers.value?.containers.first { $0.id == id }
@@ -24,6 +36,9 @@ struct ContainerView: View {
         .keepsUpdated(data.containers, every: .seconds(15))
         .keepsUpdated(data.keyRights, every: .seconds(3600))
         .keepsUpdated(data.versions, every: .seconds(3600))
+        .task(id: hasWebInterface) {
+            if hasWebInterface { await webInterface.load() }
+        }
         .navigationTitle(container?.name.map { Text(verbatim: $0.value) } ?? Text("Container"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -41,6 +56,11 @@ struct ContainerView: View {
             }
             if isReadOnly {
                 ReadOnlyNotice(permission: Self.permission)
+            }
+            if hasWebInterface, let address = webInterface.value?.address {
+                Section {
+                    ExternalLink("Open Web Interface", destination: address, showsAddress: true)
+                }
             }
             Section {
                 DetailRow("Details", text: container.status)

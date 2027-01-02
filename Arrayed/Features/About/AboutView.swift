@@ -50,17 +50,7 @@ struct AboutView: View {
 
     @ViewBuilder private func link(_ title: LocalizedStringKey, to address: String) -> some View {
         if let url = URL(string: address) {
-            Link(destination: url) {
-                HStack {
-                    Text(title)
-                        .foregroundStyle(Color.primary)
-                    Spacer()
-                    Image(systemName: "arrow.up.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(Color.secondary)
-                        .accessibilityHidden(true)
-                }
-            }
+            ExternalLink(title, destination: url)
         }
     }
 }

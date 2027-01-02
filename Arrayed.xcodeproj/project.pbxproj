@@ -75,6 +75,7 @@
 		EC04B3F8FAD9B2627DE5453B /* ContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E595D74E4093D404A898A6 /* ContainerView.swift */; };
 		F8F6937BBC8395F88F23C446 /* ServerSetupModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1C97F868B9FBB5986F8A11 /* ServerSetupModel.swift */; };
 		F9758FDAB74FE31FBAA0571A /* UnraidAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 58D0D7677549EB19E6DE2DFD /* UnraidAPI */; };
+		FACA21A10AAE68E80765579B /* ExternalLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A8FBDA35956A14C1809082 /* ExternalLink.swift */; };
 		FC2899D6701487F71BD1B0E4 /* ArrayedApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEC0937EE1513F7E222BB89F /* ArrayedApp.swift */; };
 		FE3C5FB9500CC930BD208C59 /* QueryContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F371A051E2B3393B06EC82B /* QueryContent.swift */; };
 		FFC4A9428631569F8DA72695 /* SetupFailure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D0BF2AC4BB9414B2488344B /* SetupFailure.swift */; };
@@ -160,6 +161,7 @@
 		CF4DD378782A247268FF2031 /* StatusDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusDot.swift; sourceTree = "<group>"; };
 		D170BB20DC36C1D24183DC18 /* Arrayed.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Arrayed.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D24CDB4FD1FC55AC9761504F /* KeychainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTests.swift; sourceTree = "<group>"; };
+		D2A8FBDA35956A14C1809082 /* ExternalLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalLink.swift; sourceTree = "<group>"; };
 		D6EDC4188F54AB27DF4FACA1 /* AppStoreScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreScreenshots.swift; sourceTree = "<group>"; };
 		DA65B6CFC603D78C52E0CA00 /* ConnectionTestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionTestView.swift; sourceTree = "<group>"; };
 		DEFD41F28C35F6E8E339D079 /* LockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockView.swift; sourceTree = "<group>"; };
@@ -253,6 +255,7 @@
 				0ED4BE245C664ED6606C4456 /* ActionHeader.swift */,
 				E5BBADF4FE432B2A5AF4FCEB /* ColumnsLayout.swift */,
 				A75B63E03AE940B27B9F0FBD /* ErrorText.swift */,
+				D2A8FBDA35956A14C1809082 /* ExternalLink.swift */,
 				0A19EADBA476151A4EB9022F /* FingerprintText.swift */,
 				0C757380D3EDA0A96BB075F8 /* FormLayout.swift */,
 				09AB794D6C7910A59E2B03A6 /* MainButtonStyle.swift */,
@@ -642,6 +645,7 @@
 				6BCB09EECE1C2382084E8406 /* DiskState.swift in Sources */,
 				C58E5D8FB8B50D73704605D4 /* DiskView.swift in Sources */,
 				378C621C1B388D08914B021A /* ErrorText.swift in Sources */,
+				FACA21A10AAE68E80765579B /* ExternalLink.swift in Sources */,
 				9FBBCEA17030C25DCFD5EA05 /* FingerprintText.swift in Sources */,
 				7CC9E33AEC0F180DBEBA73A0 /* FormLayout.swift in Sources */,
 				2B33F4638F42E6C580810620 /* KeyGuideView.swift in Sources */,

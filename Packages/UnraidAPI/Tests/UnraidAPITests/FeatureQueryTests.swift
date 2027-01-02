@@ -23,7 +23,7 @@ struct FeatureQueryTests {
             SystemQuery.document, SystemLoadQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
             VirtualMachinesQuery.document, NotificationsQuery.document,
             KeyRightsQuery.document, UnreadCountQuery.document,
-            ParityHistoryQuery.document,
+            ParityHistoryQuery.document, ContainerWebInterfaceQuery.document,
         ]
         for document in documents {
             #expect(OperationDocument.kind(of: document) == .query)
@@ -142,14 +142,42 @@ struct FeatureQueryTests {
     }
 
     @Test(
-        "Containers can be restarted since API 4.36",
-        arguments: [("4.25.3", false), ("4.35.1", false), ("4.36.0", true), ("4.37.14+build", true), ("dev", false)]
+        "Containers have a web address since API 4.29 and can be restarted since API 4.36",
+        arguments: [
+            ("4.28.9", false, false), ("4.29.0", true, false), ("4.35.1", true, false), ("4.36.0", true, true),
+            ("4.37.14+build", true, true), ("dev", false, false),
+        ]
     )
-    func containerRestart(api: String, isSupported: Bool) async throws {
+    func containerFeatures(api: String, hasWebInterface: Bool, canRestart: Bool) async throws {
         let body = #"{"data":{"info":{"versions":{"core":{"unraid":"7.2.0","api":"\#(api)"}}}}}"#
         let versions = try await UnraidClient(transport: StubTransport(body: Fixture.json(body))).send(
             ServerVersionsQuery())
-        #expect(versions.supportsContainerRestart == isSupported)
+        #expect(versions.supportsContainerRestart == canRestart)
+        #expect(versions.supportsContainerWebInterface == hasWebInterface)
+    }
+
+    @Test(
+        "Only plain web addresses of containers can be opened",
+        arguments: [
+            (#""http://192.0.2.10:8096/web""#, "http://192.0.2.10:8096/web"),
+            (#""HTTPS://tower.example""#, "HTTPS://tower.example"),
+            (#""javascript:alert(1)""#, nil), (#""file:///etc/passwd""#, nil), (#""shortcuts://run""#, nil),
+            (#""https://tower.example@elsewhere.example""#, nil), (#""http://user:pass@192.0.2.10""#, nil),
+            (#""http://""#, nil), (#""http://[IP]:[PORT:80]""#, nil), (#""""#, nil), ("null", nil),
+        ]
+    )
+    func webInterface(value: String, expected: String?) async throws {
+        let body = #"{"data":{"docker":{"container":{"webUiUrl":"# + value + "}}}}"
+        let client = UnraidClient(transport: StubTransport(body: Fixture.json(body)))
+        let answer = try await client.send(ContainerWebInterfaceQuery(id: ServerText(sanitizing: "c1")))
+        #expect(answer.address?.absoluteString == expected)
+    }
+
+    @Test("A container that is gone has no web address")
+    func webInterfaceOfMissingContainer() async throws {
+        let transport = StubTransport(body: Fixture.json(#"{"data":{"docker":{"container":null}}}"#))
+        let query = ContainerWebInterfaceQuery(id: ServerText(sanitizing: "c1"))
+        #expect(try await UnraidClient(transport: transport).send(query).address == nil)
     }
 
     @Test("Sizes become bytes, whichever unit and JSON type the API uses")

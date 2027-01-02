@@ -21,7 +21,11 @@ struct DemoScenarioTests {
         #expect(try await client.send(UnreadCountQuery()).total == unread)
         _ = try await client.send(ArrayStatusQuery())
         _ = try await client.send(ParityHistoryQuery())
-        _ = try await client.send(ContainersQuery())
+        for container in try await client.send(ContainersQuery()).containers {
+            let address = try await client.send(ContainerWebInterfaceQuery(id: container.id)).address
+            // A link out of the demo would lead nowhere.
+            if scenario == .standard { #expect(address == nil) }
+        }
         _ = try await client.send(VirtualMachinesQuery())
         for folder in NotificationsQuery.Folder.allCases {
             _ = try await client.send(NotificationsQuery(folder: folder))

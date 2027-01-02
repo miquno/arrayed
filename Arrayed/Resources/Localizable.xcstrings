@@ -1835,6 +1835,16 @@
         }
       }
     },
+    "Open Web Interface" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weboberfläche öffnen"
+          }
+        }
+      }
+    },
     "Open your server's web interface in a browser." : {
       "localizations" : {
         "de" : {

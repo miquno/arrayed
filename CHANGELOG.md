@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - German translation.
 - App icon.
 - Page for each container with its ports, image, and state, and buttons to start, restart, and stop it. Every action has to be confirmed, runs once, and needs an API key with `DOCKER:UPDATE_ANY`. Restarting needs API 4.36.0 or later.
+- Link from a running container to its web interface, which opens in the browser. Needs API 4.29.0 or later.
 - Page for each VM with buttons to start, pause, resume, restart, and shut it down, and to stop it by force if it no longer responds. Every action has to be confirmed, runs once, and needs an API key with `VMS:UPDATE_ANY`.
 - Notifications, unread or archived. Swipe to archive one or to mark it as unread, or archive all of them after a confirmation. The bell shows when something is unread. Archiving needs an API key with `NOTIFICATIONS:UPDATE_ANY`.
 - Page for each disk with its state, space, and type, and a page with the running parity check and the earlier ones with their duration, speed, and errors.

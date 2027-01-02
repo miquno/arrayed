@@ -102,13 +102,13 @@ Everything that goes into App Store Connect, so that it is reviewed like code. N
 | Privacy manifest | No tracking, no collected data, no required-reason APIs | `check-sources.sh` fails if the code starts to use one of these APIs without an entry in `PrivacyInfo.xcprivacy`. |
 | Export compliance | Only encryption that is part of iOS (HTTPS, Keychain) | The person who submits the app gives this answer. |
 | Age rating | No to every question | No web browsing, no content or messages from other people, no ads. |
-| Sign-in for review | Not required | Demo mode shows every feature. |
+| Sign-in for review | Not required | Demo mode shows every feature except links to the web interfaces of containers. |
 | Content rights | No third-party content | Icon and screenshots are made for this app. |
 | Mac with Apple silicon | Off, until the iPad app was tried on a Mac | Decided: the iPad app runs on the Mac, see `docs/architecture.md`. |
 
 ## Notes for App Review
 
-> Arrayed shows the state of the user's own Unraid server. You do not need one: demo mode has every feature.
+> Arrayed shows the state of the user's own Unraid server. You do not need one: demo mode has every feature except links to the web interfaces of containers, which would lead nowhere.
 >
 > 1. Open the app and tap "Try the Demo".
 > 2. Look at the tabs Dashboard, Array, Docker, and VMs. All data is made up, and the app does not connect to anything.

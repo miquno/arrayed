@@ -1,0 +1,9 @@
+{
+  "data": {
+    "docker": {
+      "container": {
+        "webUiUrl": null
+      }
+    }
+  }
+}

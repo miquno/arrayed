@@ -21,8 +21,10 @@ final class ServerData {
     let containerActions: ActionRunner
     let machineActions: ActionRunner
     let notificationActions: ActionRunner
+    private let client: UnraidClient
 
     init(client: UnraidClient) {
+        self.client = client
         versions = QueryModel(client: client, query: ServerVersionsQuery())
         system = QueryModel(client: client, query: SystemQuery())
         load = QueryModel(client: client, query: SystemLoadQuery())
@@ -37,6 +39,11 @@ final class ServerData {
         containerActions = ActionRunner(client: client)
         machineActions = ActionRunner(client: client)
         notificationActions = ActionRunner(client: client)
+    }
+
+    /// Only the page of the container needs it, so it is not kept here.
+    func webInterface(of container: ServerText) -> QueryModel<ContainerWebInterfaceQuery> {
+        QueryModel(client: client, query: ContainerWebInterfaceQuery(id: container))
     }
 
     /// Whether the API key is known to lack the right to change `resource`.

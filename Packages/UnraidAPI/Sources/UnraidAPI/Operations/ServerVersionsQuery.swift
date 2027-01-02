@@ -31,6 +31,11 @@ public struct ServerVersionsQuery: QueryOperation {
             api.flatMap(ServerVersion.init)?.isAtLeast(.containerRestart) ?? false
         }
 
+        /// Whether the API knows the address of a container's web interface.
+        public var supportsContainerWebInterface: Bool {
+            api.flatMap(ServerVersion.init)?.isAtLeast(.containerWebInterface) ?? false
+        }
+
         private enum Keys: String, CodingKey {
             case info, versions, core, unraid, api
         }
