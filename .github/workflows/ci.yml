@@ -119,11 +119,11 @@ jobs:
         id: simulator
         run: echo "udid=$(scripts/find-simulator.sh iPhone)" >> "$GITHUB_OUTPUT"
 
-      - name: Run demo-mode UI tests
+      - name: Build app and UI tests
         env:
           SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: |
-          xcodebuild test \
+          xcodebuild build-for-testing \
             -project Arrayed.xcodeproj \
             -scheme Arrayed \
             -destination "id=$SIMULATOR_UDID" \
@@ -131,3 +131,25 @@ jobs:
             -only-testing:ArrayedUITests \
             SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
             GCC_TREAT_WARNINGS_AS_ERRORS=YES
+
+      # On a fresh simulator, the first launch can take longer than a UI test waits for it. The simulator starts after
+      # the build, because both at the same time slow each other down.
+      - name: Start the simulator and open the app once
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcrun simctl install "$SIMULATOR_UDID" build/DerivedData/Build/Products/Debug-iphonesimulator/Arrayed.app
+          xcrun simctl launch "$SIMULATOR_UDID" com.miquno.arrayed
+          xcrun simctl terminate "$SIMULATOR_UDID" com.miquno.arrayed
+
+      # Without the scheme, the tests launch the app directly and not through Xcode's debugger.
+      - name: Run demo-mode UI tests
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          xcodebuild test-without-building \
+            -xctestrun "$(find build/DerivedData/Build/Products -maxdepth 1 -name '*.xctestrun')" \
+            -destination "id=$SIMULATOR_UDID" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:ArrayedUITests
