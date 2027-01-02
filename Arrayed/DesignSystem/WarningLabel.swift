@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension Color {
+    /// Red for text. The red of symbols and bars is too light to read in small text.
+    static let warningText = Color(.warningText)
+}
+
 /// A red warning for choices that weaken security and for input that cannot be used.
 struct WarningLabel: View {
     private let text: LocalizedStringKey
@@ -15,7 +20,7 @@ struct WarningLabel: View {
             Text(text)
         }
         .font(.footnote)
-        .foregroundStyle(.red)
+        .foregroundStyle(Color.warningText)
         .accessibilityElement(children: .combine)
     }
 }

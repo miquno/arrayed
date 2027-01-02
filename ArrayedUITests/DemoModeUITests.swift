@@ -31,4 +31,31 @@ final class DemoModeUITests: XCTestCase {
         leave.tap()
         XCTAssertTrue(demoEntry.waitForExistence(timeout: 10))
     }
+
+    /// iOS offers to save a hidden input as a password, and the Passwords app can sync it to other devices.
+    @MainActor
+    func testKeyIsNotOfferedToThePasswordsApp() {
+        let app = XCUIApplication()
+        app.launch()
+        let add = app.buttons["welcome.addServer"]
+        XCTAssertTrue(add.waitForExistence(timeout: 10))
+        add.tap()
+
+        // Without a text before the hidden input, iOS does not ask. Nothing connects to this address.
+        let address = app.textFields["setup.address"]
+        XCTAssertTrue(address.waitForExistence(timeout: 10))
+        address.tap()
+        address.typeText("192.0.2.10")
+        let key = app.secureTextFields["setup.apiKey"]
+        key.tap()
+        key.typeText("test-key-0000-not-real")
+        // The next page opens while the input still has the focus.
+        app.buttons["setup.keyGuide"].tap()
+
+        let refusal = NSPredicate(format: "label IN {'Not Now', 'Später'}")
+        for owner in [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
+            let question = owner.buttons.matching(refusal).firstMatch
+            XCTAssertFalse(question.waitForExistence(timeout: 3), "iOS offers to save the API key")
+        }
+    }
 }

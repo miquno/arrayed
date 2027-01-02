@@ -67,13 +67,13 @@ struct ParityCheckRow: View {
     private var result: Text {
         switch check.status {
         case .cancelled: Text("Canceled")
-        case .failed: Text("Failed").foregroundStyle(.red)
+        case .failed: Text("Failed").foregroundStyle(Color.warningText)
         case .neverRun: Text("Never")
         case .completed, .running, .paused, .unknown:
             switch check.errorCount {
             case nil: Text("Unknown")
             case 0: Text("No Errors")
-            case .some(let count): Text("\(count) Errors").foregroundStyle(.red)
+            case .some(let count): Text("\(count) Errors").foregroundStyle(Color.warningText)
             }
         }
     }
@@ -115,7 +115,7 @@ private struct DiskRow: View {
                         .accessibilityLabel("Hot")
                 }
                 TemperatureText(celsius: celsius)
-                    .foregroundStyle(disk.temperatureLevel.color ?? .secondary)
+                    .foregroundStyle(disk.temperatureLevel.textColor)
             }
         } else if disk.isSpinning == false {
             // Unraid shows the same sign for a sleeping disk.

@@ -23,6 +23,7 @@ struct ServerSetupView: View {
     var body: some View {
         NavigationStack(path: $model.path) {
             form
+                .scrollingClosesKeyboard()
                 .readableFormWidth()
                 .navigationTitle(model.original == nil ? "Add Server" : "Edit Server")
                 .navigationBarTitleDisplayMode(.inline)
@@ -47,10 +48,10 @@ struct ServerSetupView: View {
             localNetworkSection
             Section {
                 NavigationLink(value: ServerSetupModel.Route.headers) {
-                    LabeledContent("Custom Headers") {
-                        if !model.headers.isEmpty {
-                            Text(model.headers.count, format: .number)
-                        }
+                    if model.headers.isEmpty {
+                        Text("Custom Headers")
+                    } else {
+                        LabeledContent("Custom Headers", value: model.headers.count, format: .number)
                     }
                 }
                 if model.problem == .headers {
@@ -120,7 +121,7 @@ struct ServerSetupView: View {
     private var keySection: some View {
         Section {
             LabeledContent("API Key") {
-                SecureField(
+                SecretField(
                     "API Key",
                     text: $model.apiKey,
                     prompt: model.keepsStoredKey ? Text("Unchanged") : Text("Required")
@@ -136,6 +137,7 @@ struct ServerSetupView: View {
                     "Enter the API key and the custom headers again. The stored ones belong to another address.")
             }
             NavigationLink("How to Create a Key", value: ServerSetupModel.Route.keyGuide)
+                .accessibilityIdentifier("setup.keyGuide")
         } footer: {
             Text("The role VIEWER is enough. Arrayed never asks for your root password.")
         }

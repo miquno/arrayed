@@ -208,19 +208,18 @@ final class ServerSetupModel {
         startTest()
     }
 
-    /// Stores what was tested, or the new name, and opens the server. Returns whether that worked.
+    /// Stores what was tested and opens the server, or stores only the new name. Returns whether that worked.
     func save() async -> Bool {
         problem = nil
         do {
-            if hasOnlyNewName {
-                candidate = try makeCandidate()
-            } else if case .connected = outcome {
-                // The candidate is what was tested.
+            if path.last == .test, case .connected = outcome, let candidate {
+                try await app.save(candidate.profile, secrets: candidate.secrets)
+            } else if hasOnlyNewName {
+                let renamed = try makeCandidate()
+                try await app.rename(renamed.profile, secrets: renamed.secrets)
             } else {
                 return false
             }
-            guard let candidate else { return false }
-            try await app.save(candidate.profile, secrets: candidate.secrets)
             return true
         } catch {
             problem = error as? Problem ?? .notSaved

@@ -19,7 +19,7 @@ final class AppModel {
         let id = UUID()
         let server: ServerID
         /// The name the user gave the server. The demo server has none.
-        let name: String?
+        fileprivate(set) var name: String?
         let client: UnraidClient
         let data: ServerData
 
@@ -136,6 +136,12 @@ final class AppModel {
         await open(profile)
     }
 
+    /// Stores a new name. An open server stays open, with its connection and its data.
+    func rename(_ profile: ServerProfile, secrets: ServerSecrets) async throws(ServerStoreError) {
+        try await store.save(profile, secrets: secrets)
+        try? await readServers()
+    }
+
     /// Removes a server with its credentials from this device. Nothing changes on the server itself.
     func remove(_ id: ServerProfile.ID) async throws(ServerStoreError) {
         try await store.remove(id)
@@ -155,5 +161,12 @@ final class AppModel {
         let contents = try await store.contents()
         profiles = contents.profiles
         unreadable = contents.unreadable
+        // The open server may have got a new name, here or in another window.
+        if case .open(var session) = state, let profile = profiles.first(where: { .server($0.id) == session.server }),
+            session.name != profile.name
+        {
+            session.name = profile.name
+            state = .open(session)
+        }
     }
 }

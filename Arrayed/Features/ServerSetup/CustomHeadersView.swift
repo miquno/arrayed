@@ -31,7 +31,7 @@ struct CustomHeadersView: View {
                         .keyboardType(.asciiCapable)
                 }
                 LabeledContent("Value") {
-                    SecureField("Value", text: $value, prompt: Text("Required"))
+                    SecretField("Value", text: $value, prompt: Text("Required"))
                 }
                 if let warning {
                     WarningLabel(warning)
@@ -51,6 +51,7 @@ struct CustomHeadersView: View {
                 Label("Values are stored in the Keychain and sent only to this server.", systemImage: "lock")
             }
         }
+        .scrollingClosesKeyboard()
         .readableFormWidth()
         .navigationTitle("Custom Headers")
         .navigationBarTitleDisplayMode(.inline)

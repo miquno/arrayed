@@ -8,6 +8,11 @@ extension View {
             .background(Color(.systemGroupedBackground))
     }
 
+    /// Closes the keyboard as soon as the user scrolls, because it covers the main button at the end of a form.
+    func scrollingClosesKeyboard() -> some View {
+        scrollDismissesKeyboard(.immediately)
+    }
+
     /// Shows a button of a form at full width, without the background of a row.
     func plainFormRow() -> some View {
         listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
