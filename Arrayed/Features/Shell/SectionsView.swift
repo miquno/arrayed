@@ -28,7 +28,7 @@ struct SectionsView: View {
                 page { DashboardView(session: session) }
             }
             Tab("Array", systemImage: "internaldrive", value: AppSection.array) {
-                page { UnfinishedView(icon: "internaldrive").navigationTitle("Array") }
+                page { ArrayView(model: session.data.array) }
             }
             Tab("Docker", systemImage: "shippingbox", value: AppSection.docker) {
                 page { UnfinishedView(icon: "shippingbox").navigationTitle("Docker") }

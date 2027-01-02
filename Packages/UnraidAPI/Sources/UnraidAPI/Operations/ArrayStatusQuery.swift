@@ -135,8 +135,10 @@ public struct ArrayStatusQuery: QueryOperation {
         public let status: Status?
         /// `nil` if unknown, for example while the disk sleeps.
         public let temperatureCelsius: Int?
-        public let warningCelsius: Int?
-        public let criticalCelsius: Int?
+        /// The used share of the file system, in percent, from which the server warns. `nil` if the server's default applies.
+        public let warningUsagePercent: Int?
+        /// Like ``warningUsagePercent``, for the critical level.
+        public let criticalUsagePercent: Int?
         public let errorCount: Int64?
         public let fileSystem: ServerText?
         public let fileSystemSizeBytes: Int64?
@@ -158,8 +160,8 @@ public struct ArrayStatusQuery: QueryOperation {
             sizeBytes = try container.decodeBytes(in: .kibibytes, forKey: .size)
             status = try container.decodeIfPresent(Status.self, forKey: .status)
             temperatureCelsius = try container.decodeIfPresent(Int.self, forKey: .temp)
-            warningCelsius = try container.decodeIfPresent(Int.self, forKey: .warning)
-            criticalCelsius = try container.decodeIfPresent(Int.self, forKey: .critical)
+            warningUsagePercent = try container.decodeIfPresent(Int.self, forKey: .warning)
+            criticalUsagePercent = try container.decodeIfPresent(Int.self, forKey: .critical)
             errorCount = try container.decodeIfPresent(WireInteger.self, forKey: .numErrors)?.value
             fileSystem = try container.decodeIfPresent(ServerText.self, forKey: .fsType)
             fileSystemSizeBytes = try container.decodeBytes(in: .kilobytes, forKey: .fsSize)

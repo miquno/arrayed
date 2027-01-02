@@ -35,7 +35,9 @@ struct WelcomeView: View {
                     Button("Add Server") { isAddingServer = true }
                         .buttonStyle(MainButtonStyle())
                         .accessibilityIdentifier("welcome.addServer")
-                    Button(action: model.openDemo) {
+                    Button {
+                        model.openDemo()
+                    } label: {
                         Text("Try the Demo")
                             .font(.headline)
                             .frame(maxWidth: .infinity)

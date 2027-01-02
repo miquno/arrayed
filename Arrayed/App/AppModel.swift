@@ -21,6 +21,15 @@ final class AppModel {
         /// The name the user gave the server. The demo server has none.
         let name: String?
         let client: UnraidClient
+        let data: ServerData
+
+        @MainActor
+        init(server: ServerID, name: String?, client: UnraidClient) {
+            self.server = server
+            self.name = name
+            self.client = client
+            data = ServerData(client: client)
+        }
 
         var isDemo: Bool { server == .demo }
     }
@@ -72,8 +81,8 @@ final class AppModel {
         }
     }
 
-    func openDemo() {
-        let client = UnraidClient(transport: DemoTransport())
+    func openDemo(_ scenario: DemoScenario = .standard) {
+        let client = UnraidClient(transport: DemoTransport(scenario: scenario))
         state = .open(Session(server: .demo, name: nil, client: client))
     }
 
