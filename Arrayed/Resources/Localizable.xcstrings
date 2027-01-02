@@ -1395,6 +1395,16 @@
         }
       }
     },
+    "Last Opened" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt geöffnet"
+          }
+        }
+      }
+    },
     "Last Parity Check" : {
       "localizations" : {
         "de" : {
@@ -1791,6 +1801,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nur die neuesten %lld werden angezeigt."
+          }
+        }
+      }
+    },
+    "Open at Launch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Start öffnen"
           }
         }
       }

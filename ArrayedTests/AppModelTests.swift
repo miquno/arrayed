@@ -61,6 +61,29 @@ struct AppModelTests {
         #expect(next.session?.server == .server(backup.id))
     }
 
+    @Test("The server chosen for the start opens at every launch, whatever was open last")
+    func startServer() async throws {
+        let secrets = try ServerSecrets(apiKey: "test-key-0000-not-real")
+        let backup = try ServerProfile(name: "Backup", address: #require(URL(string: "https://backup.example")))
+        let tower = try ServerProfile(name: "Tower", address: #require(URL(string: "https://tower.example")))
+        let model = AppModel(store: keychain.store)
+        try await model.save(backup, secrets: secrets)
+        try await model.save(tower, secrets: secrets)
+        await model.setStartServer(tower.id)
+        await model.open(backup)
+        #expect(model.session?.server == .server(backup.id))
+
+        for _ in 0..<2 {
+            let next = AppModel(store: keychain.store)
+            await next.load()
+            #expect(next.startServer == tower.id)
+            #expect(next.session?.server == .server(tower.id))
+            await next.open(backup)
+        }
+        try await model.remove(tower.id)
+        #expect(model.startServer == nil)
+    }
+
     @Test("Each server is asked with its own address and key, and its data goes away with it")
     func separateServers() async throws {
         let (backupSecrets, towerSecrets) = try (

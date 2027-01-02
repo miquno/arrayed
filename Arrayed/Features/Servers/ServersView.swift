@@ -72,6 +72,18 @@ struct ServersView: View {
                         .accessibilityIdentifier("servers.leaveDemo")
                     }
                 }
+                // With a single server there is nothing to choose.
+                if model.profiles.count > 1 {
+                    Section {
+                        Picker("Open at Launch", selection: startServer) {
+                            Text("Last Opened").tag(ServerProfile.ID?.none)
+                            ForEach(model.profiles) { profile in
+                                Text(verbatim: profile.name).tag(ServerProfile.ID?.some(profile.id))
+                            }
+                        }
+                        .accessibilityIdentifier("servers.start")
+                    }
+                }
                 AppLockSection(lock: model.lock)
             }
             .readableFormWidth()
@@ -96,6 +108,14 @@ struct ServersView: View {
             .alert("The server could not be removed. Try again.", isPresented: $hasRemovalFailed) {
                 Button("OK", role: .cancel) {}
             }
+        }
+    }
+
+    private var startServer: Binding<ServerProfile.ID?> {
+        Binding {
+            model.startServer
+        } set: { id in
+            Task { await model.setStartServer(id) }
         }
     }
 

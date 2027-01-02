@@ -24,6 +24,7 @@ public actor ServerProfileStore {
     private let lockService: String
     private let deviceOwner: any DeviceOwner
     private static let lastOpenedAccount = "id"
+    private static let startServerAccount = "start"
     private static let lockAccount = "lock"
     private var isPrepared = false
     /// The last successful check of the device owner. `nil` while the app is locked.
@@ -226,17 +227,40 @@ public actor ServerProfileStore {
 
     /// The server that was opened last, unless it was removed.
     public func lastOpened() throws(ServerStoreError) -> ServerProfile.ID? {
-        try requireOpen()
-        let data = try storage.data(service: lastOpenedService, account: Self.lastOpenedAccount)
-        return data.flatMap { UUID(uuidString: String(decoding: $0, as: UTF8.self)) }
+        try remembered(Self.lastOpenedAccount)
     }
 
     /// Remembers which server to open at the next launch.
     public func setLastOpened(_ id: ServerProfile.ID) throws(ServerStoreError) {
-        guard try lastOpened() != id else { return }
+        try remember(id, as: Self.lastOpenedAccount)
+    }
+
+    /// The server the user chose to open at every launch. `nil` opens the last one.
+    public func startServer() throws(ServerStoreError) -> ServerProfile.ID? {
+        try remembered(Self.startServerAccount)
+    }
+
+    /// Chooses the server to open at every launch, or `nil` for the last one.
+    public func setStartServer(_ id: ServerProfile.ID?) throws(ServerStoreError) {
+        if let id {
+            try remember(id, as: Self.startServerAccount)
+        } else {
+            try requireOpen()
+            try storage.remove(service: lastOpenedService, account: Self.startServerAccount)
+        }
+    }
+
+    private func remembered(_ account: String) throws(ServerStoreError) -> ServerProfile.ID? {
+        try requireOpen()
+        let data = try storage.data(service: lastOpenedService, account: account)
+        return data.flatMap { UUID(uuidString: String(decoding: $0, as: UTF8.self)) }
+    }
+
+    private func remember(_ id: ServerProfile.ID, as account: String) throws(ServerStoreError) {
+        guard try remembered(account) != id else { return }
         // Another window may just have removed the server, and nothing about it should stay behind.
         guard try storage.data(service: profileService, account: id.uuidString) != nil else { throw .notFound }
-        try storage.set(Data(id.uuidString.utf8), service: lastOpenedService, account: Self.lastOpenedAccount)
+        try storage.set(Data(id.uuidString.utf8), service: lastOpenedService, account: account)
     }
 
     /// Removes a server with its credentials and its certificate pin.
@@ -245,8 +269,8 @@ public actor ServerProfileStore {
     public func remove(_ id: ServerProfile.ID) throws(ServerStoreError) {
         try requireOpen()
         try storage.remove(service: secretsService, account: id.uuidString)
-        if try lastOpened() == id {
-            try storage.remove(service: lastOpenedService, account: Self.lastOpenedAccount)
+        for account in [Self.lastOpenedAccount, Self.startServerAccount] where try remembered(account) == id {
+            try storage.remove(service: lastOpenedService, account: account)
         }
         try storage.remove(service: profileService, account: id.uuidString)
     }

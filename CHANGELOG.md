@@ -29,4 +29,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Notifications, unread or archived. Swipe to archive one or to mark it as unread, or archive all of them after a confirmation. The bell shows when something is unread. Archiving needs an API key with `NOTIFICATIONS:UPDATE_ANY`.
 - Page for each disk with its state, space, and type, and a page with the running parity check and the earlier ones with their duration, speed, and errors.
 - App lock with Face ID, Touch ID, or the device passcode. Arrayed locks as soon as you leave it, and the app switcher shows nothing. The switch is in the list of servers.
+- With several servers, one of them can open at every launch instead of the last one.
 - Privacy policy, and the texts for the App Store.

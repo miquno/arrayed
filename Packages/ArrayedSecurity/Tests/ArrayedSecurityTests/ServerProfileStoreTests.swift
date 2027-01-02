@@ -86,6 +86,28 @@ struct ServerProfileStoreTests {
         await #expect(throws: ServerStoreError.notFound) { try await store.endpoint(for: first.id) }
     }
 
+    @Test("The server to start with stays set, whatever is opened, until it is changed or removed")
+    func startServer() async throws {
+        let store = launch()
+        let (first, second) = try (profile(name: "First"), profile(name: "Second"))
+        try await store.save(first, secrets: secrets())
+        try await store.save(second, secrets: secrets())
+        #expect(try await store.startServer() == nil)
+        try await store.setStartServer(first.id)
+        try await store.setLastOpened(second.id)
+        #expect(try await launch().startServer() == first.id)
+        #expect(try await store.lastOpened() == second.id)
+        try await store.setStartServer(nil)
+        #expect(try await store.startServer() == nil)
+        try await store.setStartServer(first.id)
+        try await store.remove(first.id)
+        #expect(try await store.startServer() == nil)
+        #expect(try await store.lastOpened() == second.id)
+        await #expect(throws: ServerStoreError.notFound) { try await store.setStartServer(first.id) }
+        try await store.remove(second.id)
+        #expect(storage.items.allSatisfy { $0.value.isEmpty })
+    }
+
     @Test("The server that was opened last is remembered until it is removed")
     func lastOpened() async throws {
         let store = launch()

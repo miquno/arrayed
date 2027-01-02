@@ -44,6 +44,8 @@ final class AppModel {
 
     private(set) var state: State = .loading
     private(set) var profiles: [ServerProfile] = []
+    /// The server that opens at every launch. `nil` opens the last one.
+    private(set) var startServer: ServerProfile.ID?
     /// Stored servers whose data is damaged. They can only be removed.
     private(set) var unreadable: [ServerProfile.ID] = []
     /// Changes with every ``close()``, so that an answer that arrives later brings nothing back.
@@ -70,7 +72,7 @@ final class AppModel {
         if case .open(let session) = state { session } else { nil }
     }
 
-    /// Loads the stored servers and opens the one that was open last, or else the first one.
+    /// Loads the stored servers and opens the one chosen for the start, the one that was open last, or the first one.
     func load() async {
         state = .loading
         let count = closeCount
@@ -82,7 +84,8 @@ final class AppModel {
         }
         let last = try? await store.lastOpened()
         guard count == closeCount else { return }
-        if let profile = profiles.first(where: { $0.id == last }) ?? profiles.first {
+        let preferred = [startServer, last].lazy.compactMap { id in self.profiles.first { $0.id == id } }
+        if let profile = preferred.first ?? profiles.first {
             await open(profile)
         } else {
             state = unreadable.isEmpty ? .noServers : .failed
@@ -94,6 +97,7 @@ final class AppModel {
         closeCount += 1
         state = .loading
         profiles = []
+        startServer = nil
         unreadable = []
     }
 
@@ -174,6 +178,14 @@ final class AppModel {
         }
     }
 
+    /// Chooses the server that opens at every launch, or `nil` for the last one. What is open now stays open.
+    func setStartServer(_ id: ServerProfile.ID?) async {
+        startServer = id
+        try? await store.setStartServer(id)
+        // If that failed, this shows what is really stored.
+        try? await readServers()
+    }
+
     private func fail(_ error: ServerStoreError) async {
         if error == .locked, lock.isEnabled {
             // The Keychain no longer accepts the last check, so the app has to ask again.
@@ -190,8 +202,10 @@ final class AppModel {
     private func readServers() async throws(ServerStoreError) {
         let count = closeCount
         let contents = try await store.contents()
+        let startServer = try await store.startServer()
         guard count == closeCount else { throw .locked }
         profiles = contents.profiles
+        self.startServer = startServer
         unreadable = contents.unreadable
         // The open server may have got a new name, here or in another window.
         if case .open(var session) = state, let profile = profiles.first(where: { .server($0.id) == session.server }),

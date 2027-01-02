@@ -7,7 +7,7 @@ Für die App „Arrayed: Client for Unraid“ auf iPhone und iPad. Zuletzt geän
 ## Was Arrayed auf deinem Gerät speichert
 
 - Zu jedem Server, den du hinzufügst: Name und Adresse, wie die Verbindung gesichert ist, den Fingerabdruck eines Zertifikats, das du bestätigt hast, den API-Schlüssel und eigene Header.
-- Welcher deiner Server zuletzt geöffnet war und ob die App-Sperre eingeschaltet ist.
+- Welcher deiner Server zuletzt geöffnet war, welcher beim Start geöffnet wird und ob die App-Sperre eingeschaltet ist.
 
 Das alles liegt im Schlüsselbund, dem geschützten Speicher deines Geräts. Nur Arrayed kann es lesen, und nur solange das Gerät entsperrt ist. Es wird nicht mit deinen anderen Geräten synchronisiert und lässt sich nicht aus einem Backup auf ein anderes Gerät übertragen.
 

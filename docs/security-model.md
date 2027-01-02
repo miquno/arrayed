@@ -30,7 +30,7 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 
 ## Stored servers
 
-- **What is stored:** name, address, transport security, certificate pin, API key, and custom headers of each server, and which one was opened last, only in the Keychain of this device.
+- **What is stored:** name, address, transport security, certificate pin, API key, and custom headers of each server, which one was opened last, and which one opens at launch, only in the Keychain of this device.
 - **Removing a server** deletes all of it.
 - **Deleting the app** does not delete Keychain items; iOS keeps them. Arrayed deletes them the first time it is opened after being installed again. Until then they stay on the device, readable only by Arrayed and only while the device is unlocked. To leave nothing behind, remove the servers in the app before deleting it.
 - **Backups:** the items cannot be restored to another device, so servers have to be added again there.
