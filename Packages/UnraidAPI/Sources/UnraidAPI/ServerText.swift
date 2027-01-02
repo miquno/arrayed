@@ -35,6 +35,19 @@ extension ServerText: CustomStringConvertible, CustomDebugStringConvertible, Cus
     public var customMirror: Mirror { Mirror(self, children: [:]) }
 }
 
+extension Array {
+    /// Sorted the way people read names, so that `vm2` comes before `vm10`. Elements without a name come last.
+    func sorted(byName name: KeyPath<Element, ServerText?>) -> [Element] {
+        sorted { first, second in
+            switch (first[keyPath: name]?.value, second[keyPath: name]?.value) {
+            case (let first?, let second?): first.localizedStandardCompare(second) == .orderedAscending
+            case (_?, nil): true
+            case (nil, _): false
+            }
+        }
+    }
+}
+
 /// A list from a server, limited to ``ResponseLimits/maxListCount`` elements.
 public struct BoundedList<Element: Decodable & Sendable>: Sendable, Decodable {
     public let elements: [Element]

@@ -5,22 +5,32 @@ import UnraidAPI
 struct QueryContent<Query: QueryOperation, Content: View>: View where Query.Response: Equatable {
     private let model: QueryModel<Query>
     private let permission: String
+    private let serverErrorAdvice: LocalizedStringKey?
     private let content: (Query.Response) -> Content
 
-    /// - Parameter permission: The permission the API key needs, such as `ARRAY:READ_ANY`.
+    /// - Parameters:
+    ///   - permission: The permission the API key needs, such as `ARRAY:READ_ANY`.
+    ///   - serverErrorAdvice: What it usually means here if the server reports an error of its own.
     init(
         _ model: QueryModel<Query>,
         permission: String,
+        serverErrorAdvice: LocalizedStringKey? = nil,
         @ViewBuilder content: @escaping (Query.Response) -> Content
     ) {
         self.model = model
         self.permission = permission
+        self.serverErrorAdvice = serverErrorAdvice
         self.content = content
     }
 
     var body: some View {
         if let error = model.blockingError {
-            FailureView(error: error, permission: permission, retry: model.retry)
+            FailureView(
+                error: error,
+                permission: permission,
+                serverErrorAdvice: serverErrorAdvice,
+                retry: model.retry
+            )
         } else if let value = model.value {
             content(value)
                 .refreshable { await model.load() }
@@ -51,17 +61,29 @@ private struct LoadingView: View {
     }
 }
 
+/// Fills a section that has nothing to list.
+struct EmptySectionView: View {
+    let title: LocalizedStringKey
+    let icon: String
+
+    var body: some View {
+        ContentUnavailableView(title, systemImage: icon)
+            .background(Color(.systemGroupedBackground))
+    }
+}
+
 /// Fills a section whose data could not be read.
 struct FailureView: View {
     let error: UnraidAPIError
     let permission: String
+    var serverErrorAdvice: LocalizedStringKey?
     let retry: () -> Void
 
     var body: some View {
         ContentUnavailableView {
             Label(error.title, systemImage: error == .permissionDenied ? "lock" : "exclamationmark.triangle")
         } description: {
-            Text(error.advice)
+            Text(error == .graphQL ? serverErrorAdvice ?? error.advice : error.advice)
             if error == .permissionDenied {
                 Text("It needs the role VIEWER or this permission:")
                 Text(verbatim: permission).monospaced()

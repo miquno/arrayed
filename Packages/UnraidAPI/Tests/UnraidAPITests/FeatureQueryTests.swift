@@ -68,6 +68,34 @@ struct FeatureQueryTests {
         #expect(response.machines.isEmpty)
     }
 
+    private func container(_ name: String?, status: String = "Up 2 hours", state: String = "RUNNING") -> String {
+        let names = name.map { #""/\#($0)""# } ?? ""
+        return """
+            {"id":"c-\(name ?? "none")","names":[\(names)],"image":"i","state":"\(state)","status":"\(status)",
+            "created":0,"autoStart":true,"ports":[]}
+            """
+    }
+
+    @Test("Containers are sorted by name, whatever order Docker uses")
+    func containerOrder() async throws {
+        let list = [nil, "media10", "Backup", "media2"].map { container($0) }.joined(separator: ",")
+        let answer = #"{"data":{"docker":{"containers":[\#(list)]}}}"#
+        let containers = try await send(ContainersQuery(), answer: answer).containers
+        #expect(containers.map(\.name?.value) == ["Backup", "media2", "media10", nil])
+    }
+
+    @Test("Only a running container can be unhealthy")
+    func containerHealth() async throws {
+        let list = [
+            container("a", status: "Up 2 hours (healthy)"),
+            container("b", status: "Up 2 hours (unhealthy)"),
+            container("c", status: "Exited (1) 2 hours ago (unhealthy)", state: "EXITED"),
+        ]
+        let answer = #"{"data":{"docker":{"containers":[\#(list.joined(separator: ","))]}}}"#
+        let containers = try await send(ContainersQuery(), answer: answer).containers
+        #expect(containers.map(\.isUnhealthy) == [false, true, false])
+    }
+
     @Test("The notifications query sends the requested folder")
     func notificationVariables() async throws {
         let counts = #"{"info":0,"warning":0,"alert":0,"total":0}"#

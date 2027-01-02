@@ -59,6 +59,18 @@ enum RenderCatalog {
                 AnyView(FailureView(error: .permissionDenied, permission: "ARRAY:READ_ANY", retry: {}))
             },
             RenderEntry(name: "Docker") { await shell(.docker) },
+            RenderEntry(name: "DockerEmpty") { await shell(.docker, .empty) },
+            RenderEntry(name: "DockerUnusual") { await shell(.docker, .unusual) },
+            RenderEntry(name: "DockerOff") {
+                AnyView(
+                    FailureView(
+                        error: .graphQL,
+                        permission: "DOCKER:READ_ANY",
+                        serverErrorAdvice: "Docker may be turned off on the server.",
+                        retry: {}
+                    )
+                )
+            },
             RenderEntry(name: "Servers") {
                 let model = AppModel()
                 model.openDemo()
