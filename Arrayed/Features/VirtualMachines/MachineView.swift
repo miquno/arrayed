@@ -27,7 +27,7 @@ struct MachineView: View {
     }
 
     private func page(for machine: VirtualMachinesQuery.Machine) -> some View {
-        let isReadOnly = data.keyRights.value?.allowsChanges(to: .virtualMachines) == false
+        let isReadOnly = data.isReadOnly(for: .virtualMachines)
         let available = isReadOnly ? [] : machine.availableActions
         return List {
             Section {

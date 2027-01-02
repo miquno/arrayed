@@ -27,12 +27,17 @@ public struct DemoTransport: UnraidTransport {
     public func send(_ request: GraphQLRequest) async throws(UnraidAPIError) -> TransportResponse {
         switch request.kind {
         case .query:
+            if let folder = DemoFixtures.folder(of: request),
+                let body = await changes.notifications(in: folder, of: scenario)
+            {
+                return TransportResponse(statusCode: 200, body: body)
+            }
             guard let fixture = DemoFixtures.response(for: DemoFixtures.name(for: request), in: scenario) else {
                 throw .unsupportedOperation
             }
             return TransportResponse(statusCode: 200, body: await changes.applied(to: fixture))
         case .mutation:
-            guard await changes.record(request) else { throw .unsupportedOperation }
+            guard await changes.record(request, in: scenario) else { throw .unsupportedOperation }
             return TransportResponse(statusCode: 200, body: Data(#"{"data":{}}"#.utf8))
         }
     }
@@ -48,6 +53,12 @@ enum DemoFixtures {
 
     private struct Body: Decodable {
         let variables: Variables
+    }
+
+    /// The folder whose notifications, or whose count, the query asks for.
+    static func folder(of request: GraphQLRequest) -> DemoFolder? {
+        if request.operationName == UnreadCountQuery.operationName { return .unread }
+        return variables(of: request)?.type.flatMap(DemoFolder.init)
     }
 
     static func variables(of request: GraphQLRequest) -> Variables? {

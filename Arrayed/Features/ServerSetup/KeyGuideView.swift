@@ -45,6 +45,7 @@ struct KeyGuideView: View {
             Section {
                 permission(ContainerView.permission, for: "Containers")
                 permission(MachineView.permission, for: "VMs")
+                permission(NotificationsView.permission, for: "Notifications")
             } header: {
                 Text("For Actions")
             } footer: {

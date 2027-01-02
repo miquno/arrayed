@@ -5,7 +5,8 @@ import UnraidAPI
 /// The app's only way to change something on a server.
 ///
 /// An action waits here until the user confirms it in the dialog of ``SwiftUICore/View/confirmsActions(_:permission:)``.
-/// Each confirmation sends one request, and nothing is repeated.
+/// Only a mutation that can be undone in the app is sent right after the user's tap. Each confirmation sends one
+/// request, and nothing is repeated.
 @MainActor
 @Observable
 final class ActionRunner {
@@ -37,8 +38,28 @@ final class ActionRunner {
         refresh: @escaping @MainActor () async -> Void
     ) {
         guard !isRunning else { return }
+        request = makeRequest(for: mutation, target: target, refresh: refresh)
+    }
+
+    /// Sends a mutation that can be undone in the app. Call it only from the action of a button that names what
+    /// happens. Any other mutation goes through the dialog instead.
+    func performReversible(
+        _ mutation: some MutationOperation,
+        refresh: @escaping @MainActor () async -> Void
+    ) async {
+        guard mutation.confirmation.impact == .reversible else {
+            return ask(for: mutation, target: nil, refresh: refresh)
+        }
+        await send(makeRequest(for: mutation, target: nil, refresh: refresh))
+    }
+
+    private func makeRequest(
+        for mutation: some MutationOperation,
+        target: ServerText?,
+        refresh: @escaping @MainActor () async -> Void
+    ) -> Request {
         let client = client
-        request = Request(
+        return Request(
             summary: mutation.confirmation,
             target: target,
             run: { () async throws(UnraidAPIError) in
@@ -51,8 +72,13 @@ final class ActionRunner {
 
     /// Sends the request that waits. Only the confirmation dialog calls this, after the user's tap.
     func userDidConfirm() async {
-        guard !isRunning, let request else { return }
+        guard let request else { return }
         self.request = nil
+        await send(request)
+    }
+
+    private func send(_ request: Request) async {
+        guard !isRunning else { return }
         isRunning = true
         defer { isRunning = false }
         do {

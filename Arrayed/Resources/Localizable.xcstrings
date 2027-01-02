@@ -83,6 +83,16 @@
         }
       }
     },
+    "%lld unread" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ungelesen"
+          }
+        }
+      }
+    },
     "Action Failed" : {
       "localizations" : {
         "de" : {
@@ -139,6 +149,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse ungültig"
+          }
+        }
+      }
+    },
+    "Alert" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm"
+          }
+        }
+      }
+    },
+    "All unread notifications move to the archive, including ones that are not shown here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle ungelesenen Benachrichtigungen wandern ins Archiv, auch solche, die hier nicht angezeigt werden."
           }
         }
       }
@@ -231,6 +261,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gilt nur für diesen Server. Ändert sich das Zertifikat später, verbindet sich Arrayed nicht mehr und warnt dich."
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archiv"
+          }
+        }
+      }
+    },
+    "Archive All" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle archivieren"
+          }
+        }
+      }
+    },
+    "Archive All Notifications?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Benachrichtigungen archivieren?"
+          }
+        }
+      }
+    },
+    "Archive Notification?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benachrichtigung archivieren?"
           }
         }
       }
@@ -935,6 +1005,16 @@
         }
       }
     },
+    "Folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        }
+      }
+    },
     "For Actions" : {
       "localizations" : {
         "de" : {
@@ -1071,6 +1151,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Belegt"
+          }
+        }
+      }
+    },
+    "Information" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
           }
         }
       }
@@ -1235,6 +1325,26 @@
         }
       }
     },
+    "Mark as Unread" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als ungelesen markieren"
+          }
+        }
+      }
+    },
+    "Mark as Unread?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als ungelesen markieren?"
+          }
+        }
+      }
+    },
     "Memory" : {
       "localizations" : {
         "de" : {
@@ -1251,6 +1361,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehlt"
+          }
+        }
+      }
+    },
+    "Move to Archive" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archivieren"
           }
         }
       }
@@ -1345,6 +1465,16 @@
         }
       }
     },
+    "No Archived Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts im Archiv"
+          }
+        }
+      }
+    },
     "No Containers" : {
       "localizations" : {
         "de" : {
@@ -1395,6 +1525,26 @@
         }
       }
     },
+    "No Text" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Text"
+          }
+        }
+      }
+    },
+    "No Unread Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts Ungelesenes"
+          }
+        }
+      }
+    },
     "No VMs" : {
       "localizations" : {
         "de" : {
@@ -1421,16 +1571,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht verfügbar"
-          }
-        }
-      }
-    },
-    "Not Available Yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nicht verfügbar"
           }
         }
       }
@@ -1521,6 +1661,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nur nötig, wenn ein Reverse-Proxy wie Cloudflare Access, Authelia oder Authentik deinen Server schützt."
+          }
+        }
+      }
+    },
+    "Only the latest %lld are shown." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur die neuesten %lld werden angezeigt."
           }
         }
       }
@@ -2241,6 +2391,16 @@
         }
       }
     },
+    "The notification moves back to the unread ones." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Benachrichtigung ist wieder unter den ungelesenen."
+          }
+        }
+      }
+    },
     "The role VIEWER is enough. Arrayed never asks for your root password." : {
       "localizations" : {
         "de" : {
@@ -2481,16 +2641,6 @@
         }
       }
     },
-    "This part of Arrayed is still in development." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Teil von Arrayed wird noch entwickelt."
-          }
-        }
-      }
-    },
     "This server does not support it." : {
       "localizations" : {
         "de" : {
@@ -2671,6 +2821,26 @@
         }
       }
     },
+    "Unread" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungelesen"
+          }
+        }
+      }
+    },
+    "Unread (%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungelesen (%lld)"
+          }
+        }
+      }
+    },
     "Update Unraid in the web interface, then test again." : {
       "localizations" : {
         "de" : {
@@ -2771,6 +2941,16 @@
         }
       }
     },
+    "Warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnung"
+          }
+        }
+      }
+    },
     "Was the key revoked on the server?" : {
       "localizations" : {
         "de" : {
@@ -2817,6 +2997,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Statt einer Rolle kannst du auch einzelne Bereiche erlauben. Arrayed zeigt dann nur diese."
+          }
+        }
+      }
+    },
+    "You can move it back from the archive." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst sie aus dem Archiv zurückholen."
           }
         }
       }

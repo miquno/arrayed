@@ -33,6 +33,9 @@ public struct NoVariables: Encodable, Sendable, Equatable {
 /// What a confirmation dialog tells the user before a mutation runs.
 public struct ConfirmationSummary: Sendable, Equatable {
     public enum Impact: Sendable, Equatable {
+        /// Interrupts nothing and can be undone in the app (for example, archiving a notification). The user's tap is
+        /// the confirmation; no dialog appears.
+        case reversible
         /// Changes state but loses nothing (for example, starting a container).
         case disruptive
         /// Can lose data or interrupt running work (for example, stopping the array).

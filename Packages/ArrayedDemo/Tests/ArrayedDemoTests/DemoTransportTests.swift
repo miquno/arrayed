@@ -66,6 +66,31 @@ struct DemoTransportTests {
         }
     }
 
+    @Test("Notifications move to the archive and back, and the counts follow")
+    func notificationActions() async throws {
+        let client = UnraidClient(transport: DemoTransport())
+        let before = try await client.send(NotificationsQuery(folder: .unread))
+        let first = try #require(before.notifications.first)
+
+        _ = try await client.perform(client.prepare(ArchiveNotificationMutation(id: first.id)).confirm())
+        let unread = try await client.send(NotificationsQuery(folder: .unread))
+        let archive = try await client.send(NotificationsQuery(folder: .archive))
+        #expect(unread.notifications == Array(before.notifications.dropFirst()))
+        #expect(unread.unread.total == before.unread.total - 1)
+        #expect(archive.notifications.first == first, "the latest comes first")
+        #expect(archive.archive.total == before.archive.total + 1)
+        #expect(archive.archive.warning == before.archive.warning + 1)
+
+        _ = try await client.perform(client.prepare(UnarchiveNotificationMutation(id: first.id)).confirm())
+        #expect(try await client.send(NotificationsQuery(folder: .unread)) == before)
+
+        _ = try await client.perform(client.prepare(ArchiveAllNotificationsMutation()).confirm())
+        let empty = try await client.send(NotificationsQuery(folder: .unread))
+        #expect(empty.notifications.isEmpty)
+        #expect(empty.unread.total == 0)
+        #expect(empty.archive.total == before.unread.total + before.archive.total)
+    }
+
     @Test("The demo server refuses actions it does not know")
     func refusesUnknownMutations() async {
         let client = UnraidClient(transport: DemoTransport())

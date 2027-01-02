@@ -29,7 +29,7 @@ struct ContainerView: View {
     }
 
     private func page(for container: ContainersQuery.Container) -> some View {
-        let isReadOnly = data.keyRights.value?.allowsChanges(to: .docker) == false
+        let isReadOnly = data.isReadOnly(for: .docker)
         return List {
             Section {
                 ActionHeader(

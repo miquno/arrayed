@@ -79,6 +79,9 @@ enum RenderCatalog {
             RenderEntry(name: "VM") { await machine(.running) },
             RenderEntry(name: "VMStopped") { await machine(.shutOff) },
             RenderEntry(name: "VMsUnusual") { await shell(.virtualMachines, .unusual) },
+            RenderEntry(name: "Notifications") { await notifications() },
+            RenderEntry(name: "NotificationsEmpty") { await notifications(.empty) },
+            RenderEntry(name: "NotificationsUnusual") { await notifications(.unusual) },
             RenderEntry(name: "Servers") { await servers() },
             RenderEntry(name: "ServersDemo") {
                 let model = AppModel()
@@ -141,6 +144,13 @@ enum RenderCatalog {
             return AnyView(EmptyView())
         }
         return AnyView(NavigationStack { MachineView(id: match.id, data: data) })
+    }
+
+    @MainActor private static func notifications(_ scenario: DemoScenario = .standard) async -> AnyView {
+        let data = ServerData(client: UnraidClient(transport: DemoTransport(scenario: scenario)))
+        await data.loadNotifications()
+        await data.keyRights.load()
+        return AnyView(NotificationsView(data: data))
     }
 
     /// A list with one server that is open, one that does not answer, and one with plain HTTP.

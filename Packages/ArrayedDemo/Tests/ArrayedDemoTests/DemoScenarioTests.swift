@@ -17,6 +17,8 @@ struct DemoScenarioTests {
         _ = try await client.send(SystemQuery())
         _ = try await client.send(SystemLoadQuery())
         _ = try await client.send(KeyRightsQuery())
+        let unread = try await client.send(NotificationsQuery(folder: .unread)).unread.total
+        #expect(try await client.send(UnreadCountQuery()).total == unread)
         _ = try await client.send(ArrayStatusQuery())
         _ = try await client.send(ContainersQuery())
         _ = try await client.send(VirtualMachinesQuery())

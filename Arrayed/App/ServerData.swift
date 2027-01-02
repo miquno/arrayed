@@ -11,11 +11,15 @@ final class ServerData {
     let array: QueryModel<ArrayStatusQuery>
     let containers: QueryModel<ContainersQuery>
     let machines: QueryModel<VirtualMachinesQuery>
+    let unreadCount: QueryModel<UnreadCountQuery>
+    let unreadNotifications: QueryModel<NotificationsQuery>
+    let archivedNotifications: QueryModel<NotificationsQuery>
     /// What the API key may change.
     let keyRights: QueryModel<KeyRightsQuery>
     // The actions live here, so that they end properly even if the user leaves the page.
     let containerActions: ActionRunner
     let machineActions: ActionRunner
+    let notificationActions: ActionRunner
 
     init(client: UnraidClient) {
         versions = QueryModel(client: client, query: ServerVersionsQuery())
@@ -24,9 +28,26 @@ final class ServerData {
         array = QueryModel(client: client, query: ArrayStatusQuery())
         containers = QueryModel(client: client, query: ContainersQuery())
         machines = QueryModel(client: client, query: VirtualMachinesQuery())
+        unreadCount = QueryModel(client: client, query: UnreadCountQuery())
+        unreadNotifications = QueryModel(client: client, query: NotificationsQuery(folder: .unread))
+        archivedNotifications = QueryModel(client: client, query: NotificationsQuery(folder: .archive))
         keyRights = QueryModel(client: client, query: KeyRightsQuery())
         containerActions = ActionRunner(client: client)
         machineActions = ActionRunner(client: client)
+        notificationActions = ActionRunner(client: client)
+    }
+
+    /// Whether the API key is known to lack the right to change `resource`.
+    func isReadOnly(for resource: KeyRightsQuery.Resource) -> Bool {
+        keyRights.value?.allowsChanges(to: resource) == false
+    }
+
+    /// Loads both folders again after a notification was moved.
+    func loadNotifications() async {
+        async let count: Void = unreadCount.load()
+        async let unread: Void = unreadNotifications.load()
+        async let archive: Void = archivedNotifications.load()
+        _ = await (count, unread, archive)
     }
 
     /// Loads everything the dashboard shows, at the same time.
