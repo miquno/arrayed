@@ -27,11 +27,7 @@ struct KeychainTests {
         #expect(try keychain.all(service: service).isEmpty)
     }
 
-    @Test("Items are readable only while unlocked, only on this device, and are not synced")
-    func protection() throws {
-        defer { try? keychain.removeAll(service: service) }
-        try keychain.set(Data("one".utf8), service: service, account: "a")
-        try keychain.set(Data("two".utf8), service: service, account: "a")
+    private func attributes() throws -> [CFString: Any] {
         let query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
@@ -40,10 +36,41 @@ struct KeychainTests {
         ]
         var result: CFTypeRef?
         #expect(SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess)
-        let attributes = try #require(result as? [CFString: Any])
+        return try #require(result as? [CFString: Any])
+    }
+
+    @Test(
+        "Items are readable only while unlocked, only on this device, and are not synced",
+        arguments: [ItemProtection.unlockedDevice, .deviceOwner]
+    )
+    func protection(_ protection: ItemProtection) throws {
+        defer { try? keychain.removeAll(service: service) }
+        try keychain.set(Data("one".utf8), service: service, account: "a", protection: protection, owner: nil)
+        try keychain.set(Data("two".utf8), service: service, account: "a", protection: protection, owner: nil)
+        let attributes = try attributes()
         let accessible = attributes[kSecAttrAccessible] as? String
         #expect(accessible == kSecAttrAccessibleWhenUnlockedThisDeviceOnly as String)
         #expect(attributes[kSecAttrSynchronizable] as? Bool != true)
+    }
+
+    /// The simulator stores the condition but does not enforce it. Only a device asks for its owner.
+    @Test("The app lock adds the device owner as a condition, and turning it off removes the condition")
+    func deviceOwner() throws {
+        defer { try? keychain.removeAll(service: service) }
+        func hasCondition() throws -> Bool {
+            let flags: SecAccessControlCreateFlags = .userPresence
+            let expected = try #require(
+                SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, flags, nil)
+            )
+            let stored = try #require(try attributes()[kSecAttrAccessControl]) as CFTypeRef
+            return CFEqual(stored, expected)
+        }
+        try keychain.set(Data("one".utf8), service: service, account: "a")
+        #expect(try !hasCondition())
+        try keychain.set(Data("one".utf8), service: service, account: "a", protection: .deviceOwner, owner: nil)
+        #expect(try hasCondition())
+        try keychain.set(Data("one".utf8), service: service, account: "a", protection: .unlockedDevice, owner: nil)
+        #expect(try !hasCondition())
     }
 
     @Test("Leftovers of an earlier installation are deleted from the Keychain")

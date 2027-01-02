@@ -15,6 +15,8 @@ public enum ServerStoreError: Error, Sendable, Equatable {
     /// The stored server or its credentials are missing, damaged, or do not belong together. The user has to
     /// enter them again.
     case unreadable
+    /// The app lock is on and was not opened.
+    case locked
     /// The device is locked, so the Keychain is not available.
     case deviceLocked
     /// The Keychain reported another failure.

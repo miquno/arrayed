@@ -45,6 +45,21 @@ struct StoredProfile: Codable {
     }
 }
 
+/// Exists while the app lock is on.
+struct StoredLock: Codable {
+    static let currentVersion = 1
+
+    let version: Int
+    /// `false` while the protection of the credentials is being changed. If that was interrupted, it is repeated at
+    /// the next unlock.
+    let isComplete: Bool
+
+    init(isComplete: Bool) {
+        version = Self.currentVersion
+        self.isComplete = isComplete
+    }
+}
+
 /// The stored form of ``ServerSecrets``.
 struct StoredSecrets: Codable {
     static let currentVersion = 1

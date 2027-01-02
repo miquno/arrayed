@@ -4,13 +4,28 @@ import UnraidAPI
 
 @main
 struct ArrayedApp: App {
-    private let servers = ServerProfileStore()
+    private let servers: ServerProfileStore
+    private let lock: AppLock
+    /// Of all windows together, so that the app stays open while one of them is in front.
+    @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        servers = ServerProfileStore()
+        lock = AppLock(store: servers)
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView(model: AppModel(store: servers))
+            RootView(model: AppModel(store: servers, lock: lock))
                 .modifier(BackgroundTracking())
                 .task { await prepareServers() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background: Task { await lock.lock() }
+            case .active: lock.updateMethod()
+            default: break
+            }
         }
     }
 

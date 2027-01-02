@@ -11,7 +11,7 @@ Arrayed is in early development and not available on the App Store yet. You can 
 ## Principles
 
 - **Talks only to your server.** Arrayed connects to the servers you configure and nothing else: no telemetry, analytics, ads, tracking, or third-party services.
-- **Keys stay on your device.** API keys are stored in the Keychain, available only on this device while it is unlocked.
+- **Keys stay on your device.** API keys are stored in the Keychain, available only on this device while it is unlocked. An optional app lock also asks for Face ID, Touch ID, or the passcode.
 - **Least privilege.** Arrayed uses only the official Unraid API and documents the minimum API key permissions per feature. A read-only key is enough for monitoring.
 - **No change without your confirmation.** Anything that changes your server (starting or stopping containers, VMs, or the array) runs only after you explicitly confirm it, and is never retried automatically.
 - **Server data is untrusted.** Names, logs, and messages from the server are size-limited and always shown as plain text.

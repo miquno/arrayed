@@ -18,7 +18,7 @@ struct ServerProfileStoreTests {
 
     /// A new store, as after an app launch.
     private func launch() -> ServerProfileStore {
-        ServerProfileStore(storage: storage, marker: marker, namespace: "test")
+        ServerProfileStore(storage: storage, marker: marker, deviceOwner: NoDeviceOwner(), namespace: "test")
     }
 
     private func profile(

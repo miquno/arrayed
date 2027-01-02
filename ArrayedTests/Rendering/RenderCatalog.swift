@@ -86,6 +86,12 @@ enum RenderCatalog {
             RenderEntry(name: "Notifications") { await notifications() },
             RenderEntry(name: "NotificationsEmpty") { await notifications(.empty) },
             RenderEntry(name: "NotificationsUnusual") { await notifications(.unusual) },
+            RenderEntry(name: "Lock") {
+                AnyView(LockView(method: .faceID, failure: nil, isChecking: false) {})
+            },
+            RenderEntry(name: "LockNoPasscode") {
+                AnyView(LockView(method: .passcode, failure: .noPasscode, isChecking: false) {})
+            },
             RenderEntry(name: "Servers") { await servers() },
             RenderEntry(name: "ServersDemo") {
                 let model = AppModel()

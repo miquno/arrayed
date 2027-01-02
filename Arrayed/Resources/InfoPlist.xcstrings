@@ -1,6 +1,24 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Shown by iOS when it asks whether Arrayed may use Face ID.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed wird mit Face ID entsperrt, wenn du die App-Sperre einschaltest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed unlocks with Face ID if you turn on the app lock."
+          }
+        }
+      }
+    },
     "NSLocalNetworkUsageDescription" : {
       "comment" : "Shown by iOS when it asks whether Arrayed may use the local network.",
       "extractionState" : "manual",
