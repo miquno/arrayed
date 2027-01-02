@@ -1,4 +1,6 @@
 import Foundation
+import LocalAuthentication
+import Testing
 
 @testable import ArrayedSecurity
 
@@ -8,15 +10,25 @@ final class TestStore {
     private let namespace = "com.miquno.arrayed.tests.\(UUID().uuidString)"
     private let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
 
-    init() {
+    init(deviceOwner: any DeviceOwner = NoDeviceOwner()) {
         let marker = InstallationMarker(url: folder.appending(path: "installed"))
-        store = ServerProfileStore(storage: Keychain(), marker: marker, namespace: namespace)
+        store = ServerProfileStore(
+            storage: Keychain(), marker: marker, deviceOwner: deviceOwner, namespace: namespace
+        )
     }
 
     deinit {
-        for kind in [".server-profile", ".server-secrets", ".last-server"] {
+        for kind in [".server-profile", ".server-secrets", ".last-server", ".app-lock"] {
             try? Keychain().removeAll(service: namespace + kind)
         }
         try? FileManager.default.removeItem(at: folder)
+    }
+}
+
+/// For tests in which nobody may be asked.
+struct NoDeviceOwner: DeviceOwner {
+    func check(reason: String) async throws(AppLockError) -> sending LAContext {
+        Issue.record("The device owner was asked")
+        throw .failed
     }
 }

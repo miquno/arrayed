@@ -1,4 +1,5 @@
 import Foundation
+import LocalAuthentication
 import os
 
 @testable import ArrayedSecurity
@@ -9,6 +10,8 @@ final class MemoryStorage: SecureStorage {
 
     private struct State {
         var items: [String: [String: Data]] = [:]
+        /// The items that only the device owner can open, as `service/account`.
+        var guarded: Set<String> = []
         var failing: (operation: Operation, service: String)?
         var reads: [String] = []
     }
@@ -16,6 +19,7 @@ final class MemoryStorage: SecureStorage {
     private let state = OSAllocatedUnfairLock(initialState: State())
 
     var items: [String: [String: Data]] { state.withLock { $0.items } }
+    var guarded: Set<String> { state.withLock { $0.guarded } }
     /// The services that were read, in order.
     var reads: [String] { state.withLock { $0.reads } }
 
@@ -30,8 +34,9 @@ final class MemoryStorage: SecureStorage {
         state.withLock { $0.items[service, default: [:]][account] = data }
     }
 
-    func data(service: String, account: String) throws(ServerStoreError) -> Data? {
+    func data(service: String, account: String, owner: LAContext?) throws(ServerStoreError) -> Data? {
         try check(.read, service)
+        guard owner != nil || !guarded.contains("\(service)/\(account)") else { throw .locked }
         return state.withLock {
             $0.reads.append(service)
             return $0.items[service]?[account]
@@ -46,9 +51,16 @@ final class MemoryStorage: SecureStorage {
         }
     }
 
-    func set(_ data: Data, service: String, account: String) throws(ServerStoreError) {
+    func set(
+        _ data: Data, service: String, account: String, protection: ItemProtection, owner: LAContext?
+    ) throws(ServerStoreError) {
         try check(.set, service)
+        let item = "\(service)/\(account)"
+        guard owner != nil || !guarded.contains(item) else { throw .locked }
         overwrite(data, service: service, account: account)
+        state.withLock {
+            if protection == .deviceOwner { $0.guarded.insert(item) } else { $0.guarded.remove(item) }
+        }
     }
 
     func remove(service: String, account: String) throws(ServerStoreError) {

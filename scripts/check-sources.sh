@@ -56,6 +56,8 @@ fail_on "credentials never go to UserDefaults" 'UserDefaults.*([Kk]ey|[Tt]oken|[
 
 fail_on "the Keychain is used only in ArrayedSecurity/Keychain.swift" '(SecItem(Add|Update|Delete|CopyMatching)|kSecAttr)' \
     ${non_keychain[@]+"${non_keychain[@]}"}
+fail_on "the device owner is checked only in ArrayedSecurity" 'import LocalAuthentication' \
+    ${app_sources[@]+"${app_sources[@]}"} ${demo_sources[@]+"${demo_sources[@]}"}
 fail_on "Keychain items are readable only while unlocked, only on this device, and never synced" \
     '(kSecAttrAccessible(Always|AfterFirstUnlock|WhenPasscode|WhenUnlocked([^T]|$))|kSecAttrSynchronizable.*(true|Any))' \
     ${sources[@]+"${sources[@]}"}

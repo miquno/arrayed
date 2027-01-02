@@ -7,11 +7,13 @@ For the app "Arrayed: Client for Unraid" on iPhone and iPad. Last changed on Jan
 ## What Arrayed stores on your device
 
 - For each server you add: its name and address, how the connection is secured, the fingerprint of a certificate you confirmed, the API key, and custom headers.
-- Which of your servers was open last.
+- Which of your servers was open last, and whether the app lock is on.
 
 All of this is in the Keychain, the protected storage of your device. It can be read only by Arrayed and only while the device is unlocked. It is not synced to your other devices, and a backup cannot restore it to another device.
 
-What your server answers, such as the state of its disks or the names of its containers, stays in memory while the app runs. Arrayed does not save it. Like for every app, iOS keeps a picture of the last screen for the app switcher.
+What your server answers, such as the state of its disks or the names of its containers, stays in memory while the app runs. Arrayed does not save it. Like for every app, iOS keeps a picture of the last screen for the app switcher. With the app lock on, that picture is empty.
+
+For the app lock, iOS checks your face, your finger, or your passcode. Arrayed only learns whether the check succeeded.
 
 ## What Arrayed sends
 

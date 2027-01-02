@@ -72,6 +72,7 @@ struct ServersView: View {
                         .accessibilityIdentifier("servers.leaveDemo")
                     }
                 }
+                AppLockSection(lock: model.lock)
             }
             .readableFormWidth()
             .navigationTitle("Servers")

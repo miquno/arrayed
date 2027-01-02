@@ -14,7 +14,7 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 | **Only the user's server.** No telemetry, analytics, crash-reporting SDKs, remote configuration, ads, tracking, fonts, CDNs, or update checks. Container icons only after an explicit opt-in. | Enforced in part: `URLSession` exists only in `URLSessionTransport`, which talks only to the configured endpoint. No dependencies. The privacy manifest declares no tracking and no collected data; `check-sources.sh` flags APIs that need a reason in it. | `URLSessionTransportTests` |
 | **No leaks.** No sensitive data in logs, errors, descriptions, crash reports, Spotlight, Handoff, App Intents donations, snapshots, or screenshots. | Enforced: redacted descriptions, data-free errors, `ArrayedLog` accepts static strings only; `check-sources.sh` rejects `print`, `NSLog`, `os_log`, and `Logger` elsewhere. | `RedactionTests` |
 | **Data at rest.** Caches use `NSFileProtectionComplete`, are excluded from backups, and are removed with the server. | Rule; arrives with caching. | — |
-| **App lock.** LocalAuthentication backed by Keychain access control, not only UI state; no bypass on failure or cancellation. | Rule; arrives with the app lock. | — |
+| **App lock.** LocalAuthentication backed by Keychain access control, not only UI state; no bypass on failure or cancellation. | Enforced: while locked, `ServerProfileStore` hands out nothing and the Keychain opens credentials only with a check of the device owner (`kSecAccessControl`); `AppLock` drops clients and data when the app goes to the background; a window above all others covers the app and its picture in the app switcher. | `AppLockTests` (package and app) |
 | **Demo mode.** Fully offline, synthetic, clearly labeled, never mixed with real servers. | Enforced: `DemoTransport` has no networking (`check-sources.sh`). Actions change only its synthetic answers, in memory. | `DemoTransportTests`, `DemoModeUITests` |
 | **Honest claims and naming.** No overstated security claims; no implied affiliation with Lime Technology; no Unraid logos. | Rule; non-affiliation notice in the README and app. | — |
 | **Dependencies.** Apple frameworks only, unless approved; pinned exactly; no binaries or build plugins. | Rule; CI tools are pinned and checksum-verified. | — |
@@ -34,6 +34,13 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 - **Removing a server** deletes all of it.
 - **Deleting the app** does not delete Keychain items; iOS keeps them. Arrayed deletes them the first time it is opened after being installed again. Until then they stay on the device, readable only by Arrayed and only while the device is unlocked. To leave nothing behind, remove the servers in the app before deleting it.
 - **Backups:** the items cannot be restored to another device, so servers have to be added again there.
+
+## App lock
+
+- **Off by default.** The switch is in the list of servers. Turning it on or off needs Face ID, Touch ID, or the device passcode.
+- **When it locks:** as soon as the app is in the background, and at every launch. On an iPad it stays open while one of its windows is in front.
+- **What it protects:** API keys and custom headers. iOS opens them only after the check, so getting around the lock screen would not reveal them. Names and addresses of servers are hidden by the app, but their Keychain items do not need the check.
+- **What it does not do:** anyone who knows the device passcode can open the app. The demo server is locked too, but has nothing to protect.
 
 ## Reporting
 

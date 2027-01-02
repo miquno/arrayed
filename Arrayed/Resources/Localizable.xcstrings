@@ -395,6 +395,26 @@
         }
       }
     },
+    "Arrayed Is Locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed ist gesperrt"
+          }
+        }
+      }
+    },
+    "Arrayed locks as soon as you leave it. Its API keys can then be read only after you unlock it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrayed sperrt sich, sobald du die App verlässt. Die API-Schlüssel sind dann erst nach dem Entsperren wieder lesbar."
+          }
+        }
+      }
+    },
     "Arrayed needs Unraid 7.2 or later with API 4.25.3 or later." : {
       "localizations" : {
         "de" : {
@@ -2001,6 +2021,36 @@
         }
       }
     },
+    "Require Face ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Face ID sperren"
+          }
+        }
+      }
+    },
+    "Require Passcode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Code sperren"
+          }
+        }
+      }
+    },
+    "Require Touch ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Touch ID sperren"
+          }
+        }
+      }
+    },
     "Required" : {
       "localizations" : {
         "de" : {
@@ -2491,6 +2541,16 @@
         }
       }
     },
+    "That did not work. Try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hat nicht geklappt. Versuch es noch einmal."
+          }
+        }
+      }
+    },
     "The API key does not allow this." : {
       "localizations" : {
         "de" : {
@@ -2781,6 +2841,16 @@
         }
       }
     },
+    "This device has no passcode. Set one in the Settings app first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät hat keinen Code. Lege zuerst einen in den Einstellungen fest."
+          }
+        }
+      }
+    },
     "This disk is no longer in the server." : {
       "localizations" : {
         "de" : {
@@ -2911,6 +2981,26 @@
         }
       }
     },
+    "Turn off the app lock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre ausschalten."
+          }
+        }
+      }
+    },
+    "Turn on the app lock." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Sperre einschalten."
+          }
+        }
+      }
+    },
     "Type" : {
       "localizations" : {
         "de" : {
@@ -2997,6 +3087,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Status unbekannt"
+          }
+        }
+      }
+    },
+    "Unlock Arrayed to see your servers." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entsperre Arrayed, um deine Server zu sehen."
+          }
+        }
+      }
+    },
+    "Unlock with Face ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Face ID entsperren"
+          }
+        }
+      }
+    },
+    "Unlock with Passcode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Code entsperren"
+          }
+        }
+      }
+    },
+    "Unlock with Touch ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Touch ID entsperren"
           }
         }
       }
@@ -3297,6 +3427,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deine gespeicherten Server konnten nicht geöffnet werden."
+          }
+        }
+      }
+    },
+    "Your servers and API keys stay hidden until you unlock the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Server und API-Schlüssel bleiben verborgen, bis du die App entsperrst."
           }
         }
       }

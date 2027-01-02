@@ -55,6 +55,7 @@ targets:
         # a per-server opt-in in the app (see docs/security-model.md).
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
+        NSFaceIDUsageDescription: Arrayed unlocks with Face ID if you turn on the app lock.
         NSLocalNetworkUsageDescription: Arrayed connects to the Unraid servers you add on your local network.
         UILaunchScreen: {}
         UIApplicationSceneManifest:

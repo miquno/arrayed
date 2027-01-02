@@ -27,6 +27,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Arrayed unlocks with Face ID if you turn on the app lock.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Arrayed connects to the Unraid servers you add on your local network.</string>
 	<key>UIApplicationSceneManifest</key>

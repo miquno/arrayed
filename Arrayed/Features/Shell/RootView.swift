@@ -13,9 +13,14 @@ struct RootView: View {
 
     var body: some View {
         content
-            .task {
-                if case .loading = model.state {
-                    await model.load()
+            .covered(by: model.lock)
+            .task(id: model.lock.state) {
+                model.lock.add(model)
+                switch model.lock.state {
+                // The answer changes the state, which starts this task again.
+                case .unknown: await model.lock.start()
+                case .open: if case .loading = model.state { await model.load() }
+                case .locked: break
                 }
             }
     }

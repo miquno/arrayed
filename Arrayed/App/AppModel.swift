@@ -35,6 +35,7 @@ final class AppModel {
     }
 
     enum State {
+        /// Nothing is loaded: the app is starting or locked.
         case loading
         case noServers
         case failed
@@ -45,15 +46,23 @@ final class AppModel {
     private(set) var profiles: [ServerProfile] = []
     /// Stored servers whose data is damaged. They can only be removed.
     private(set) var unreadable: [ServerProfile.ID] = []
+    /// Changes with every ``close()``, so that an answer that arrives later brings nothing back.
+    @ObservationIgnored private var closeCount = 0
+    /// Shared by all windows.
+    let lock: AppLock
     private let store: ServerProfileStore
     private let connect: (ServerEndpoint) -> any UnraidTransport
 
-    /// - Parameter connect: Makes the connection to a stored server. Tests use one without a network.
+    /// - Parameters:
+    ///   - lock: The lock of the same store.
+    ///   - connect: Makes the connection to a stored server. Tests use one without a network.
     init(
         store: ServerProfileStore = ServerProfileStore(),
+        lock: AppLock? = nil,
         connect: @escaping (ServerEndpoint) -> any UnraidTransport = { URLSessionTransport(endpoint: $0) }
     ) {
         self.store = store
+        self.lock = lock ?? AppLock(store: store)
         self.connect = connect
     }
 
@@ -64,13 +73,15 @@ final class AppModel {
     /// Loads the stored servers and opens the one that was open last, or else the first one.
     func load() async {
         state = .loading
+        let count = closeCount
         do {
             try await readServers()
         } catch {
-            state = .failed
+            if count == closeCount { await fail(error) }
             return
         }
         let last = try? await store.lastOpened()
+        guard count == closeCount else { return }
         if let profile = profiles.first(where: { $0.id == last }) ?? profiles.first {
             await open(profile)
         } else {
@@ -78,12 +89,22 @@ final class AppModel {
         }
     }
 
+    /// Lets go of everything that was read from the store or a server. ``load()`` starts again.
+    func close() {
+        closeCount += 1
+        state = .loading
+        profiles = []
+        unreadable = []
+    }
+
     func open(_ profile: ServerProfile) async {
+        let count = closeCount
         do {
             let client = try await client(for: profile.id)
+            guard count == closeCount else { return }
             state = .open(Session(server: .server(profile.id), name: profile.name, client: client))
         } catch {
-            state = .failed
+            if count == closeCount { await fail(error) }
             return
         }
         // If this fails, another server opens at the next launch, which is no reason to bother anyone.
@@ -153,12 +174,23 @@ final class AppModel {
         }
     }
 
+    private func fail(_ error: ServerStoreError) async {
+        if error == .locked, lock.isEnabled {
+            // The Keychain no longer accepts the last check, so the app has to ask again.
+            await lock.lock()
+        } else {
+            state = .failed
+        }
+    }
+
     private func client(for id: ServerProfile.ID) async throws(ServerStoreError) -> UnraidClient {
         UnraidClient(transport: connect(try await store.endpoint(for: id)))
     }
 
     private func readServers() async throws(ServerStoreError) {
+        let count = closeCount
         let contents = try await store.contents()
+        guard count == closeCount else { throw .locked }
         profiles = contents.profiles
         unreadable = contents.unreadable
         // The open server may have got a new name, here or in another window.
