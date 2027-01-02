@@ -31,7 +31,8 @@ struct SectionsView: View {
                 page { ArrayView(model: session.data.array) }
             }
             Tab("Docker", systemImage: "shippingbox", value: AppSection.docker) {
-                page { ContainersView(model: session.data.containers) }
+                page { ContainersView(data: session.data) }
+                    .confirmsActions(session.data.containerActions, permission: ContainerView.permission)
             }
             Tab("VMs", systemImage: "desktopcomputer", value: AppSection.virtualMachines) {
                 page { MachinesView(model: session.data.machines) }

@@ -56,6 +56,10 @@ public final class URLSessionTransport: UnraidTransport {
         urlRequest.httpBody = request.body
         urlRequest.httpShouldHandleCookies = false
         urlRequest.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
+        if request.kind == .mutation {
+            // The server answers when the action is done. Restarting a container can take more than 20 seconds.
+            urlRequest.timeoutInterval = 60
+        }
         for header in endpoint.customHeaders {
             urlRequest.setValue(header.value, forHTTPHeaderField: header.name)
         }

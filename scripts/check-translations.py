@@ -19,6 +19,8 @@ LANGUAGES = {"de": "German"}
 REPO = Path(__file__).resolve().parent.parent
 RESOURCES = REPO / "Arrayed" / "Resources"
 TEXTS = RESOURCES / "Localizable.xcstrings"
+DIALOGS = REPO / "Packages" / "UnraidAPI" / "Sources" / "UnraidAPI" / "Operations"
+DIALOG_TEXT = re.compile(r'^\s+(?:title|message|confirmButton): "(.*)",?$', re.MULTILINE)
 PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?(@|(?:ll|l|h)?[dux]|l?f)")
 
 
@@ -75,9 +77,26 @@ def extracted(build):
     sys.exit(f"error: no build of the app in {build}")
 
 
+def dialog_texts():
+    """The texts of the confirmation dialogs. They are in a package, for which the compiler lists no texts."""
+    keys = set()
+    for source in sorted(DIALOGS.glob("*.swift")):
+        text = source.read_text(encoding="utf-8")
+        found = DIALOG_TEXT.findall(text)
+        if len(found) != 3 * text.count(" ConfirmationSummary("):
+            sys.exit(f"error: {source.name}: every text of a dialog must be a literal in a line of its own")
+        keys.update(found)
+    location = {"startingColumn": 1, "startingLine": 1}
+    entries = [{"comment": "", "key": key, "location": location} for key in sorted(keys)]
+    return {"source": str(DIALOGS), "tables": {"Localizable": entries}, "version": 1}
+
+
 def synchronize(catalog, build):
-    command = ["xcrun", "xcstringstool", "sync", str(catalog), "--stringsdata", *extracted(build)]
-    subprocess.run(command, check=True)
+    with tempfile.TemporaryDirectory() as folder:
+        dialogs = Path(folder) / "Dialogs.stringsdata"
+        dialogs.write_text(json.dumps(dialog_texts()), encoding="utf-8")
+        command = ["xcrun", "xcstringstool", "sync", str(catalog), "--stringsdata", *extracted(build), str(dialogs)]
+        subprocess.run(command, check=True)
 
 
 def outdated(build):

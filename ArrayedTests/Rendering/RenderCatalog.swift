@@ -60,6 +60,9 @@ enum RenderCatalog {
                 AnyView(FailureView(error: .permissionDenied, permission: "ARRAY:READ_ANY", retry: {}))
             },
             RenderEntry(name: "Docker") { await shell(.docker) },
+            RenderEntry(name: "Container") { await container("media-server") },
+            RenderEntry(name: "ContainerStopped") { await container(nil) { $0.state == .exited } },
+            RenderEntry(name: "ContainerReadOnly") { await container(nil, .unusual) },
             RenderEntry(name: "DockerEmpty") { await shell(.docker, .empty) },
             RenderEntry(name: "DockerUnusual") { await shell(.docker, .unusual) },
             RenderEntry(name: "DockerOff") {
@@ -110,6 +113,21 @@ enum RenderCatalog {
                 await setup(testing: .failed(.tlsProblem(.serverCertificateChanged)))
             },
         ]
+    }
+
+    /// The page of the named container, or of the first one that fits.
+    @MainActor private static func container(
+        _ name: String?,
+        _ scenario: DemoScenario = .standard,
+        where fits: (ContainersQuery.Container) -> Bool = { _ in true }
+    ) async -> AnyView {
+        let data = ServerData(client: UnraidClient(transport: DemoTransport(scenario: scenario)))
+        await data.loadOverview()
+        await data.versions.load()
+        await data.keyRights.load()
+        let match = data.containers.value?.containers.first { (name == nil || $0.name?.value == name) && fits($0) }
+        guard let match else { return AnyView(EmptyView()) }
+        return AnyView(NavigationStack { ContainerView(id: match.id, data: data) })
     }
 
     /// A list with one server that is open, one that does not answer, and one with plain HTTP.

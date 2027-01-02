@@ -15,39 +15,48 @@ public enum DemoScenario: String, Sendable, CaseIterable {
 ///
 /// Answers queries from synthetic fixtures bundled with the app, through the same ``UnraidTransport``
 /// protocol as a real server, so the whole app runs in demo mode without a network. It never opens a
-/// connection and refuses every mutation.
+/// connection. Actions change only what this demo server answers from then on.
 public struct DemoTransport: UnraidTransport {
     private let scenario: DemoScenario
+    private let changes = DemoChanges()
 
     public init(scenario: DemoScenario = .standard) {
         self.scenario = scenario
     }
 
     public func send(_ request: GraphQLRequest) async throws(UnraidAPIError) -> TransportResponse {
-        guard request.kind == .query else {
-            throw .unsupportedOperation
+        switch request.kind {
+        case .query:
+            guard let fixture = DemoFixtures.response(for: DemoFixtures.name(for: request), in: scenario) else {
+                throw .unsupportedOperation
+            }
+            return TransportResponse(statusCode: 200, body: await changes.applied(to: fixture))
+        case .mutation:
+            guard await changes.record(request) else { throw .unsupportedOperation }
+            return TransportResponse(statusCode: 200, body: Data(#"{"data":{}}"#.utf8))
         }
-        guard let body = DemoFixtures.response(for: DemoFixtures.name(for: request), in: scenario) else {
-            throw .unsupportedOperation
-        }
-        return TransportResponse(statusCode: 200, body: body)
     }
 }
 
 /// Synthetic responses: one JSON file per operation name in `Fixtures/`, with variants in a folder per scenario.
 enum DemoFixtures {
-    private struct Body: Decodable {
-        struct Variables: Decodable {
-            let type: String?
-        }
+    /// The variables that the demo server looks at.
+    struct Variables: Decodable {
+        let id: String?
+        let type: String?
+    }
 
+    private struct Body: Decodable {
         let variables: Variables
+    }
+
+    static func variables(of request: GraphQLRequest) -> Variables? {
+        try? JSONDecoder().decode(Body.self, from: request.body).variables
     }
 
     /// The operation name, followed by the `type` variable for queries that have one (`ArrayedNotificationsUNREAD`).
     static func name(for request: GraphQLRequest) -> String {
-        let type = try? JSONDecoder().decode(Body.self, from: request.body).variables.type
-        return request.operationName + (type ?? "")
+        request.operationName + (variables(of: request)?.type ?? "")
     }
 
     /// Scenarios without their own file for an operation share the standard one.

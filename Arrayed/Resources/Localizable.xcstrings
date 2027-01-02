@@ -17,6 +17,16 @@
         }
       }
     },
+    "%@, not published" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, nicht veröffentlicht"
+          }
+        }
+      }
+    },
     "%lld Errors" : {
       "localizations" : {
         "de" : {
@@ -73,6 +83,16 @@
         }
       }
     },
+    "Action Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion fehlgeschlagen"
+          }
+        }
+      }
+    },
     "Add Header" : {
       "localizations" : {
         "de" : {
@@ -89,6 +109,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server hinzufügen"
+          }
+        }
+      }
+    },
+    "Add this permission only if you want to start and stop containers with Arrayed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge diese Berechtigung nur hinzu, wenn du mit Arrayed Container starten und stoppen willst."
           }
         }
       }
@@ -485,6 +515,16 @@
         }
       }
     },
+    "Container" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container"
+          }
+        }
+      }
+    },
     "Content Not Valid" : {
       "localizations" : {
         "de" : {
@@ -531,6 +571,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "API-Schlüssel erstellen"
+          }
+        }
+      }
+    },
+    "Created" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erstellt"
           }
         }
       }
@@ -591,6 +641,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demoserver, Server wechseln"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details"
           }
         }
       }
@@ -865,6 +925,16 @@
         }
       }
     },
+    "For Actions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Aktionen"
+          }
+        }
+      }
+    },
     "Full access, not needed" : {
       "localizations" : {
         "de" : {
@@ -931,6 +1001,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "So erstellst du einen Schlüssel"
+          }
+        }
+      }
+    },
+    "Image" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
           }
         }
       }
@@ -1041,6 +1121,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse und API-Schlüssel werden von diesem Gerät gelöscht. Auf dem Server ändert sich nichts."
+          }
+        }
+      }
+    },
+    "Its services are interrupted for a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seine Dienste sind kurz unterbrochen."
+          }
+        }
+      }
+    },
+    "Its services are not available until you start it again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seine Dienste sind nicht verfügbar, bis du ihn wieder startest."
           }
         }
       }
@@ -1171,6 +1271,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Neuer SHA-256-Fingerabdruck"
+          }
+        }
+      }
+    },
+    "No" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
           }
         }
       }
@@ -1325,6 +1435,16 @@
         }
       }
     },
+    "One Moment…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einen Moment …"
+          }
+        }
+      }
+    },
     "One of the custom headers cannot be used." : {
       "localizations" : {
         "de" : {
@@ -1445,6 +1565,32 @@
         }
       }
     },
+    "Port %@ on the server, %@ in the container" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port %1$@ auf dem Server, %2$@ im Container"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Port %1$@ on the server, %2$@ in the container"
+          }
+        }
+      }
+    },
+    "Ports" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ports"
+          }
+        }
+      }
+    },
     "Processor" : {
       "localizations" : {
         "de" : {
@@ -1521,6 +1667,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Benötigt Unraid 7.2 oder neuer."
+          }
+        }
+      }
+    },
+    "Restart" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu starten"
+          }
+        }
+      }
+    },
+    "Restart Container?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container neu starten?"
           }
         }
       }
@@ -1705,12 +1871,42 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        }
+      }
+    },
+    "Start Container?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container starten?"
+          }
+        }
+      }
+    },
     "Started" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestartet"
+          }
+        }
+      }
+    },
+    "Starts Automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet automatisch"
           }
         }
       }
@@ -1731,6 +1927,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht verbinden"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen"
+          }
+        }
+      }
+    },
+    "Stop Container?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container stoppen?"
           }
         }
       }
@@ -1805,12 +2021,42 @@
         }
       }
     },
+    "The API key may only read." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der API-Schlüssel darf nur lesen."
+          }
+        }
+      }
+    },
+    "The API key may only read. To allow this action, add this permission to the key on your server:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der API-Schlüssel darf nur lesen. Um diese Aktion zu erlauben, füge dem Schlüssel auf deinem Server diese Berechtigung hinzu:"
+          }
+        }
+      }
+    },
     "The change could not be saved on this device. Try again." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Änderung konnte auf diesem Gerät nicht gesichert werden. Versuche es erneut."
+          }
+        }
+      }
+    },
+    "The container starts on your server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Container startet auf deinem Server."
           }
         }
       }
@@ -1915,12 +2161,32 @@
         }
       }
     },
+    "The server did not answer in time. Check its state before you try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat nicht rechtzeitig geantwortet. Prüfe den Status, bevor du es noch einmal versuchst."
+          }
+        }
+      }
+    },
     "The server did not report its load." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Server hat seine Auslastung nicht gemeldet."
+          }
+        }
+      }
+    },
+    "The server refused the action." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat die Aktion abgelehnt."
           }
         }
       }
@@ -1985,6 +2251,16 @@
         }
       }
     },
+    "This container no longer exists." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Container gibt es nicht mehr."
+          }
+        }
+      }
+    },
     "This header cannot be sent. Check the name and the value." : {
       "localizations" : {
         "de" : {
@@ -2041,6 +2317,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Server unterstützt das nicht."
+          }
+        }
+      }
+    },
+    "To allow actions, add this permission to the key on your server:" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um Aktionen zu erlauben, füge dem Schlüssel auf deinem Server diese Berechtigung hinzu:"
           }
         }
       }
@@ -2311,6 +2597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Falsche Festplatte"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
           }
         }
       }

@@ -3,11 +3,11 @@ import UnraidAPI
 
 /// The Docker containers of the open server.
 struct ContainersView: View {
-    let model: QueryModel<ContainersQuery>
+    let data: ServerData
 
     var body: some View {
         QueryContent(
-            model,
+            data.containers,
             permission: "DOCKER:READ_ANY",
             serverErrorAdvice: "Docker may be turned off on the server."
         ) { answer in
@@ -15,18 +15,25 @@ struct ContainersView: View {
                 EmptySectionView(title: "No Containers", icon: "shippingbox")
             } else {
                 List(answer.containers) { container in
-                    StateRow(
-                        icon: "shippingbox",
-                        name: container.name,
-                        state: container.runState,
-                        port: container.mainPort
-                    )
+                    NavigationLink(value: ContainerLink(id: container.id)) {
+                        StateRow(
+                            icon: "shippingbox",
+                            name: container.name,
+                            state: container.runState,
+                            port: container.mainPort
+                        )
+                    }
                 }
             }
         }
-        .keepsUpdated(model, every: .seconds(15))
+        .keepsUpdated(data.containers, every: .seconds(15))
         .navigationTitle("Docker")
+        .navigationDestination(for: ContainerLink.self) { ContainerView(id: $0.id, data: data) }
     }
+}
+
+private struct ContainerLink: Hashable {
+    let id: ServerText
 }
 
 extension ContainersQuery.Container {

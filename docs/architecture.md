@@ -81,7 +81,7 @@ Tests: `RedactionTests`.
 
 ## Demo server
 
-`DemoTransport` implements `UnraidTransport` with JSON fixtures named after the operation (`Fixtures/<operationName>.json`, followed by the `type` variable if the query has one). `DemoScenario` selects a healthy server (`standard`, used by demo mode), a new one without content (`empty`), or one with problems, very long names, and unknown values (`unusual`). The last two are for design, previews, and tests; their fixtures live in a folder of the same name and fall back to the standard ones. The demo server refuses every mutation and unknown operation and has no networking code. The app's demo entry uses the real `UnraidClient` with `DemoTransport`, so demo mode exercises the same decoding and limits as a real server. Demo mode is clearly labeled in the UI.
+`DemoTransport` implements `UnraidTransport` with JSON fixtures named after the operation (`Fixtures/<operationName>.json`, followed by the `type` variable if the query has one). `DemoScenario` selects a healthy server (`standard`, used by demo mode), a new one without content (`empty`), or one with problems, very long names, and unknown values (`unusual`). The last two are for design, previews, and tests; their fixtures live in a folder of the same name and fall back to the standard ones. Actions change only what this demo server answers from then on, in memory, so that they can be tried without a server. Unknown operations are refused, and there is no networking code. The app's demo entry uses the real `UnraidClient` with `DemoTransport`, so demo mode exercises the same decoding and limits as a real server. Demo mode is clearly labeled in the UI.
 
 ## Server profiles and credentials
 

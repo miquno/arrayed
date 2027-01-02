@@ -15,7 +15,7 @@ Sensitive data includes credentials (API keys, custom header values, passwords, 
 | **No leaks.** No sensitive data in logs, errors, descriptions, crash reports, Spotlight, Handoff, App Intents donations, snapshots, or screenshots. | Enforced: redacted descriptions, data-free errors, `ArrayedLog` accepts static strings only; `check-sources.sh` rejects `print`, `NSLog`, `os_log`, and `Logger` elsewhere. | `RedactionTests` |
 | **Data at rest.** Caches use `NSFileProtectionComplete`, are excluded from backups, and are removed with the server. | Rule; arrives with caching. | — |
 | **App lock.** LocalAuthentication backed by Keychain access control, not only UI state; no bypass on failure or cancellation. | Rule; arrives with the app lock. | — |
-| **Demo mode.** Fully offline, synthetic, clearly labeled, never mixed with real servers. | Enforced: `DemoTransport` has no networking (`check-sources.sh`) and refuses mutations. | `DemoTransportTests`, `DemoModeUITests` |
+| **Demo mode.** Fully offline, synthetic, clearly labeled, never mixed with real servers. | Enforced: `DemoTransport` has no networking (`check-sources.sh`). Actions change only its synthetic answers, in memory. | `DemoTransportTests`, `DemoModeUITests` |
 | **Honest claims and naming.** No overstated security claims; no implied affiliation with Lime Technology; no Unraid logos. | Rule; non-affiliation notice in the README and app. | — |
 | **Dependencies.** Apple frameworks only, unless approved; pinned exactly; no binaries or build plugins. | Rule; CI tools are pinned and checksum-verified. | — |
 | **Tests never touch real servers.** Mocks and synthetic fixtures only. | Enforced: `MockURLProtocol` fails requests without a stub. | `URLSessionTransportTests.noNetworkWithoutStub` |

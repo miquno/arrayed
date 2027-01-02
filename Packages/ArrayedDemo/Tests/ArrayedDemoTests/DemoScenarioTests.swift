@@ -16,6 +16,7 @@ struct DemoScenarioTests {
         _ = try await client.send(ServerVersionsQuery())
         _ = try await client.send(SystemQuery())
         _ = try await client.send(SystemLoadQuery())
+        _ = try await client.send(KeyRightsQuery())
         _ = try await client.send(ArrayStatusQuery())
         _ = try await client.send(ContainersQuery())
         _ = try await client.send(VirtualMachinesQuery())

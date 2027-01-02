@@ -41,6 +41,8 @@ extension ServerVersion {
     static let minimumUnraid = ServerVersion(major: 7, minor: 2, patch: 0)
     /// The API version that ships with Unraid 7.2.0.
     static let minimumAPI = ServerVersion(major: 4, minor: 25, patch: 3)
+    /// The first API version with an action to restart a container.
+    static let containerRestart = ServerVersion(major: 4, minor: 36, patch: 0)
 }
 
 extension ServerVersion: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {

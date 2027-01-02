@@ -24,4 +24,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Several servers: the list shows which of them answer, and the one that was open last opens again at the next launch.
 - German translation.
 - App icon.
+- Page for each container with its ports, image, and state, and buttons to start, restart, and stop it. Every action has to be confirmed, runs once, and needs an API key with `DOCKER:UPDATE_ANY`. Restarting needs API 4.36.0 or later.
 - Privacy policy, and the texts for the App Store.

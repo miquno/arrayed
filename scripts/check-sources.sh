@@ -73,11 +73,11 @@ require_reason SystemBootTime '(systemUptime|mach_absolute_time)'
 require_reason DiskSpace '(volume(Available|Total)Capacity|systemFreeSize|systemSize|statv?fs)'
 require_reason ActiveKeyboards 'activeInputModes'
 
-# Mutations are confirmed only by the app's single confirmation flow (added with the first mutation).
+# Mutations are confirmed only by the app's single confirmation flow.
 confirmation_flow="Arrayed/DesignSystem/MutationConfirmation.swift"
-hits=$([ ${#app_sources[@]} -gt 0 ] && grep -nE '\.confirm\(\)' "${app_sources[@]}" 2>/dev/null | grep -v "^$confirmation_flow:" || true)
+hits=$([ ${#app_sources[@]} -gt 0 ] && grep -nE '(\.confirm\(\)|userDidConfirm)' "${app_sources[@]}" 2>/dev/null | grep -v "^$confirmation_flow:" || true)
 if [ -n "$hits" ]; then
-    echo "error: PendingMutation.confirm() may only be called from $confirmation_flow"
+    echo "error: a mutation may only be confirmed in $confirmation_flow"
     echo "$hits" | sed 's/^/  /'
     status=1
 fi

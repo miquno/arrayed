@@ -29,6 +29,18 @@ struct URLSessionTransportTests {
         #expect(MockURLProtocol.unexpectedRequests == 0)
     }
 
+    @Test("Actions may take longer than queries")
+    func timeouts() async throws {
+        MockURLProtocol.reset { _ in .init(body: Fixture.json(#"{"data":{}}"#)) }
+        let client = makeClient()
+        _ = try? await client.send(ServerVersionsQuery())
+        _ = try await client.perform(client.prepare(RestartTestContainer()).confirm())
+        let requests = MockURLProtocol.recordedRequests
+        #expect(requests.count == 2)
+        #expect(requests.last?.timeoutInterval == 60)
+        #expect(URLSessionTransport.makeConfiguration().timeoutIntervalForRequest == 20)
+    }
+
     @Test(
         "HTTP errors map to data-free cases",
         arguments: [

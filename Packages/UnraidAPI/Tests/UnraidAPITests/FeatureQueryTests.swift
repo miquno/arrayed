@@ -22,10 +22,76 @@ struct FeatureQueryTests {
         let documents = [
             SystemQuery.document, SystemLoadQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
             VirtualMachinesQuery.document, NotificationsQuery.document,
+            KeyRightsQuery.document,
         ]
         for document in documents {
             #expect(OperationDocument.kind(of: document) == .query)
         }
+    }
+
+    @Test("Actions are mutations that name their object, and the object stays out of descriptions")
+    func actions() async throws {
+        let transport = StubTransport(body: Fixture.json(#"{"data":{"docker":{"start":{"id":"c1"}}}}"#))
+        let client = UnraidClient(transport: transport)
+        let id = ServerText(sanitizing: "server:container-1")
+        _ = try await client.perform(client.prepare(StartContainerMutation(id: id)).confirm())
+        _ = try await client.perform(client.prepare(StopContainerMutation(id: id)).confirm())
+        _ = try await client.perform(client.prepare(RestartContainerMutation(id: id)).confirm())
+        #expect(transport.requests.map(\.kind) == [.mutation, .mutation, .mutation])
+        for request in transport.requests {
+            let body = try #require(try JSONSerialization.jsonObject(with: request.body) as? [String: Any])
+            #expect((body["variables"] as? [String: String]) == ["id": "server:container-1"])
+        }
+        #expect(!String(reflecting: StopContainerMutation(id: id)).contains("container-1"))
+    }
+
+    @Test("Containers offer only the actions that the server accepts in their state")
+    func containerActions() async throws {
+        let containers = ["RUNNING", "PAUSED", "EXITED", "REMOVING"].map {
+            #"{"id":"\#($0)","names":[],"image":"","state":"\#($0)","status":"","created":0,"autoStart":false,"ports":[]}"#
+        }
+        let body = Fixture.json(#"{"data":{"docker":{"containers":["# + containers.joined(separator: ",") + "]}}}")
+        let answer = try await UnraidClient(transport: StubTransport(body: body)).send(ContainersQuery())
+        func actions(_ state: String, supportsRestart: Bool = true) -> [ContainersQuery.Container.Action]? {
+            answer.containers.first { $0.id.value == state }?.availableActions(supportsRestart: supportsRestart)
+        }
+        #expect(actions("RUNNING") == [.restart, .stop])
+        #expect(actions("RUNNING", supportsRestart: false) == [.stop])
+        #expect(actions("PAUSED") == [.stop])
+        #expect(actions("EXITED") == [.start])
+        #expect(actions("REMOVING") == [])
+        let running = try #require(answer.containers.first { $0.state == .running })
+        #expect(running.mutation(for: .start) is StartContainerMutation)
+        #expect(running.mutation(for: .restart) is RestartContainerMutation)
+        #expect(running.mutation(for: .stop) is StopContainerMutation)
+    }
+
+    @Test(
+        "What a key may change follows from its roles and permissions",
+        arguments: [
+            (#""roles":["ADMIN"],"permissions":null"#, true),
+            (#""roles":["VIEWER"],"permissions":[]"#, false),
+            (#""roles":["VIEWER"],"permissions":[{"resource":"DOCKER","actions":["READ_ANY","UPDATE_ANY"]}]"#, true),
+            (#""roles":[],"permissions":[{"resource":"DOCKER","actions":["READ_ANY"]}]"#, false),
+            (#""roles":[],"permissions":[{"resource":"VMS","actions":["UPDATE_ANY"]}]"#, false),
+            (#""roles":["OPERATOR"],"permissions":[{"resource":"SOMETHING","actions":["FLY"]}]"#, nil),
+        ]
+    )
+    func keyRights(key: String, mayChangeDocker: Bool?) async throws {
+        let transport = StubTransport(body: Fixture.json(#"{"data":{"me":{"# + key + "}}}"))
+        let rights = try await UnraidClient(transport: transport).send(KeyRightsQuery())
+        #expect(rights.allowsChanges(to: .docker) == mayChangeDocker)
+    }
+
+    @Test(
+        "Containers can be restarted since API 4.36",
+        arguments: [("4.25.3", false), ("4.35.1", false), ("4.36.0", true), ("4.37.14+build", true), ("dev", false)]
+    )
+    func containerRestart(api: String, isSupported: Bool) async throws {
+        let body = #"{"data":{"info":{"versions":{"core":{"unraid":"7.2.0","api":"\#(api)"}}}}}"#
+        let versions = try await UnraidClient(transport: StubTransport(body: Fixture.json(body))).send(
+            ServerVersionsQuery())
+        #expect(versions.supportsContainerRestart == isSupported)
     }
 
     @Test("Sizes become bytes, whichever unit and JSON type the API uses")
