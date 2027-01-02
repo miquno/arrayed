@@ -92,7 +92,7 @@ Everything that goes into App Store Connect, so that it is reviewed like code. N
 | Age rating | No to every question | No web browsing, no content or messages from other people, no ads. |
 | Sign-in for review | Not required | Demo mode shows every feature. |
 | Content rights | No third-party content | Icon and screenshots are made for this app. |
-| Mac with Apple silicon | Off, until the iPad app was tried on a Mac | See the issue about the Mac app. |
+| Mac with Apple silicon | Off, until the iPad app was tried on a Mac | Decided: the iPad app runs on the Mac, see `docs/architecture.md`. |
 
 ## Notes for App Review
 
