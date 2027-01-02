@@ -43,11 +43,12 @@ struct KeyGuideView: View {
                 Text("You can allow single areas instead of a role. Arrayed then shows only these.")
             }
             Section {
-                Text(verbatim: ContainerView.permission).monospaced()
+                permission(ContainerView.permission, for: "Containers")
+                permission(MachineView.permission, for: "VMs")
             } header: {
                 Text("For Actions")
             } footer: {
-                Text("Add this permission only if you want to start and stop containers with Arrayed.")
+                Text("Add a permission only if you want to use these actions in Arrayed.")
             }
             Section {
                 Label("Your key stays in the Keychain on this device.", systemImage: "lock")
@@ -57,5 +58,11 @@ struct KeyGuideView: View {
         .readableFormWidth()
         .navigationTitle("Create an API Key")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func permission(_ permission: String, for area: LocalizedStringKey) -> some View {
+        LabeledContent(area) {
+            Text(verbatim: permission).font(.subheadline.monospaced())
+        }
     }
 }

@@ -76,6 +76,8 @@ enum RenderCatalog {
                 )
             },
             RenderEntry(name: "VMs") { await shell(.virtualMachines) },
+            RenderEntry(name: "VM") { await machine(.running) },
+            RenderEntry(name: "VMStopped") { await machine(.shutOff) },
             RenderEntry(name: "VMsUnusual") { await shell(.virtualMachines, .unusual) },
             RenderEntry(name: "Servers") { await servers() },
             RenderEntry(name: "ServersDemo") {
@@ -128,6 +130,17 @@ enum RenderCatalog {
         let match = data.containers.value?.containers.first { (name == nil || $0.name?.value == name) && fits($0) }
         guard let match else { return AnyView(EmptyView()) }
         return AnyView(NavigationStack { ContainerView(id: match.id, data: data) })
+    }
+
+    /// The page of the first virtual machine in the given state.
+    @MainActor private static func machine(_ state: VirtualMachinesQuery.Machine.State) async -> AnyView {
+        let data = ServerData(client: UnraidClient(transport: DemoTransport()))
+        await data.machines.load()
+        await data.keyRights.load()
+        guard let match = data.machines.value?.machines.first(where: { $0.state == state }) else {
+            return AnyView(EmptyView())
+        }
+        return AnyView(NavigationStack { MachineView(id: match.id, data: data) })
     }
 
     /// A list with one server that is open, one that does not answer, and one with plain HTTP.
