@@ -14,6 +14,15 @@ extension ArrayStatusQuery.Disk {
             case .hot: .red
             }
         }
+
+        /// Darker than the color of the symbol, so that the number is easy to read.
+        var textColor: Color {
+            switch self {
+            case .normal: .secondary
+            case .warm: .accentColor
+            case .hot: .warningText
+            }
+        }
     }
 
     /// Compared with Unraid's default limits, because the API does not report the ones set on the server.

@@ -179,7 +179,9 @@ struct ServerSetupModelTests {
     func rename() async throws {
         let app = AppModel(store: keychain.store)
         let profile = try await storedServer(app)
-        let before = try await app.secrets(for: profile.id)
+        let otherWindow = AppModel(store: keychain.store)
+        await otherWindow.load()
+        let (session, before) = (app.session?.id, try await app.secrets(for: profile.id))
         let model = setup(
             app,
             original: profile,
@@ -192,6 +194,10 @@ struct ServerSetupModelTests {
         #expect(await model.save())
         #expect(app.profiles.map(\.name) == ["Basement"])
         #expect(try await app.secrets(for: profile.id) == before)
+        #expect(app.session?.name == "Basement")
+        #expect(app.session?.id == session, "the open server was opened again")
+        await otherWindow.refreshServers()
+        #expect(otherWindow.session?.name == "Basement")
     }
 
     @Test("Stored credentials are never sent to another address")
