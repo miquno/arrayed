@@ -20,7 +20,7 @@ struct FeatureQueryTests {
     @Test("Every document is accepted as a query")
     func documents() {
         let documents = [
-            DashboardQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
+            SystemQuery.document, SystemLoadQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
             VirtualMachinesQuery.document, NotificationsQuery.document,
         ]
         for document in documents {
@@ -50,16 +50,22 @@ struct FeatureQueryTests {
     }
 
     @Test("Percentages stay between 0 and 100, and missing metrics are absent")
-    func dashboardLimits() async throws {
+    func loadLimits() async throws {
         let answer = """
-            {"data":{"info":{"os":{"uptime":"2026-01-02T03:04:05Z"},"cpu":{}},
-            "metrics":{"cpu":{"percentTotal":250.5,"cpus":[{"percentTotal":-3}]},"memory":null}}}
+            {"data":{"metrics":{"cpu":{"percentTotal":250.5,"cpus":[{"percentTotal":-3}]},"memory":null}}}
             """
-        let dashboard = try await send(DashboardQuery(), answer: answer)
-        #expect(dashboard.processorLoad?.percent == 100)
-        #expect(dashboard.processorLoad?.threadPercents == [0])
-        #expect(dashboard.memory == nil)
-        #expect(dashboard.bootDate == Date(timeIntervalSince1970: 1_767_323_045))
+        let load = try await send(SystemLoadQuery(), answer: answer)
+        #expect(load.processor?.percent == 100)
+        #expect(load.processor?.threadPercents == [0])
+        #expect(load.memory == nil)
+    }
+
+    @Test("The uptime of the API is the time the server started")
+    func bootDate() async throws {
+        let answer = #"{"data":{"info":{"os":{"uptime":"2026-01-02T03:04:05Z"},"cpu":{}}}}"#
+        let system = try await send(SystemQuery(), answer: answer)
+        #expect(system.bootDate == Date(timeIntervalSince1970: 1_767_323_045))
+        #expect(system.serverName == nil)
     }
 
     @Test("A server without virtual machines may answer null")

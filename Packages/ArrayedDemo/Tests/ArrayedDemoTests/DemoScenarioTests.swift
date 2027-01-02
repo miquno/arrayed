@@ -14,7 +14,8 @@ struct DemoScenarioTests {
     func everyQuery(scenario: DemoScenario) async throws {
         let client = client(scenario)
         _ = try await client.send(ServerVersionsQuery())
-        _ = try await client.send(DashboardQuery())
+        _ = try await client.send(SystemQuery())
+        _ = try await client.send(SystemLoadQuery())
         _ = try await client.send(ArrayStatusQuery())
         _ = try await client.send(ContainersQuery())
         _ = try await client.send(VirtualMachinesQuery())
@@ -26,10 +27,11 @@ struct DemoScenarioTests {
     @Test("The standard server is healthy, with a parity check, a warm disk, and a sleeping disk")
     func standard() async throws {
         let client = client(.standard)
-        let dashboard = try await client.send(DashboardQuery())
-        #expect(dashboard.serverName?.value == "demo-tower")
-        #expect(dashboard.bootDate != nil)
-        #expect(dashboard.processorLoad?.threadPercents.count == dashboard.processor.threads)
+        let system = try await client.send(SystemQuery())
+        let load = try await client.send(SystemLoadQuery())
+        #expect(system.serverName?.value == "demo-tower")
+        #expect(system.bootDate != nil)
+        #expect(load.processor?.threadPercents.count == system.processor.threads)
 
         let array = try await client.send(ArrayStatusQuery())
         #expect(array.state == .started)
@@ -70,9 +72,8 @@ struct DemoScenarioTests {
     @Test("The unusual server covers unknown values, missing data, and hostile names")
     func unusual() async throws {
         let client = client(.unusual)
-        let dashboard = try await client.send(DashboardQuery())
-        #expect(dashboard.bootDate == nil)
-        #expect(dashboard.memory == nil)
+        #expect(try await client.send(SystemQuery()).bootDate == nil)
+        #expect(try await client.send(SystemLoadQuery()).memory == nil)
 
         let array = try await client.send(ArrayStatusQuery())
         #expect(array.state == .unknown)
