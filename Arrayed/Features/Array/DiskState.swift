@@ -88,10 +88,10 @@ extension ArrayStatusQuery.Response {
     }
 }
 
-extension ArrayStatusQuery.ParityCheck {
-    /// How the check ended. Servers up to now do not report errors here, and then the app does not claim that there
-    /// were none.
-    var result: LocalizedStringKey {
+/// How a parity check ended.
+enum ParityResult {
+    /// Without an error count, the app does not claim that there were no errors.
+    static func title(_ status: ArrayStatusQuery.ParityCheck.Status, errorCount: Int?) -> LocalizedStringKey {
         switch status {
         case .completed:
             switch errorCount {
@@ -106,8 +106,23 @@ extension ArrayStatusQuery.ParityCheck {
         }
     }
 
-    var hasProblem: Bool {
+    static func hasProblem(_ status: ArrayStatusQuery.ParityCheck.Status, errorCount: Int?) -> Bool {
         status == .failed || status == .completed && (errorCount ?? 0) > 0
+    }
+}
+
+extension ArrayStatusQuery.ParityCheck {
+    var isActive: Bool { status == .running || status == .paused }
+
+    /// 0 through 1.
+    var progress: Double { Double(progressPercent ?? 0) / 100 }
+
+    /// The number of errors of the last check. Servers up to now report it only in the history, whose first entry is
+    /// the last check.
+    func errorCount(from history: ParityHistoryQuery.Response?) -> Int? {
+        if let errorCount { return errorCount }
+        guard let last = history?.checks.first, last.status == status else { return nil }
+        return last.errorCount
     }
 }
 

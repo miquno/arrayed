@@ -29,7 +29,7 @@ struct SectionsView: View {
                 page { DashboardView(session: session, section: $section) }
             }
             Tab("Array", systemImage: "internaldrive", value: AppSection.array) {
-                page { ArrayView(model: session.data.array) }
+                page { ArrayView(data: session.data) }
             }
             Tab("Docker", systemImage: "shippingbox", value: AppSection.docker) {
                 page { ContainersView(data: session.data) }

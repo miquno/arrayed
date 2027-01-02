@@ -20,6 +20,7 @@ struct DemoScenarioTests {
         let unread = try await client.send(NotificationsQuery(folder: .unread)).unread.total
         #expect(try await client.send(UnreadCountQuery()).total == unread)
         _ = try await client.send(ArrayStatusQuery())
+        _ = try await client.send(ParityHistoryQuery())
         _ = try await client.send(ContainersQuery())
         _ = try await client.send(VirtualMachinesQuery())
         for folder in NotificationsQuery.Folder.allCases {
@@ -44,6 +45,10 @@ struct DemoScenarioTests {
         #expect(array.disks.contains { ($0.temperatureCelsius ?? 0) >= 45 })
         #expect(array.disks.contains { $0.isSpinning == false && $0.temperatureCelsius == nil })
 
+        let checks = try await client.send(ParityHistoryQuery()).checks
+        #expect(checks.map(\.status) == [.completed, .cancelled, .completed])
+        #expect(checks.compactMap(\.endDate) == checks.compactMap(\.endDate).sorted(by: >), "the latest comes first")
+
         let containers = try await client.send(ContainersQuery()).containers
         #expect(Set(containers.map(\.state)) == [.running, .paused, .exited])
         #expect(containers.first?.name?.value == "backup", "sorted by name")
@@ -67,6 +72,7 @@ struct DemoScenarioTests {
         let array = try await client.send(ArrayStatusQuery())
         #expect(array.state == .stopped)
         #expect(array.disks.isEmpty && array.parities.isEmpty && array.caches.isEmpty)
+        #expect(try await client.send(ParityHistoryQuery()).checks.isEmpty)
         #expect(try await client.send(ContainersQuery()).containers.isEmpty)
         #expect(try await client.send(VirtualMachinesQuery()).machines.isEmpty)
         #expect(try await client.send(NotificationsQuery(folder: .unread)).notifications.isEmpty)
@@ -82,6 +88,8 @@ struct DemoScenarioTests {
         #expect(array.state == .unknown)
         #expect(array.disks.contains { $0.status == .unknown })
         #expect(array.disks.first?.errorCount == .max)
+        let checks = try await client.send(ParityHistoryQuery()).checks
+        #expect(checks.map(\.status) == [.failed, .unknown])
 
         let containers = try await client.send(ContainersQuery()).containers
         #expect(containers.contains { $0.state == .unknown })

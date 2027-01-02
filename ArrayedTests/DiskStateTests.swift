@@ -44,14 +44,33 @@ struct DiskStateTests {
         ]
         for (json, result, hasProblem) in expected {
             let check = try JSONDecoder().decode(ArrayStatusQuery.ParityCheck.self, from: Data(json.utf8))
-            #expect(check.result == result)
-            #expect(check.hasProblem == hasProblem)
+            #expect(ParityResult.title(check.status, errorCount: check.errorCount) == result)
+            #expect(ParityResult.hasProblem(check.status, errorCount: check.errorCount) == hasProblem)
         }
         // A text with a number in it cannot be compared.
         let json = Data(#"{"status":"COMPLETED","errors":3}"#.utf8)
         let check = try JSONDecoder().decode(ArrayStatusQuery.ParityCheck.self, from: json)
-        #expect(check.result != "No Errors" && check.result != "Completed")
-        #expect(check.hasProblem)
+        let result = ParityResult.title(check.status, errorCount: check.errorCount)
+        #expect(result != "No Errors" && result != "Completed")
+        #expect(ParityResult.hasProblem(check.status, errorCount: check.errorCount))
+    }
+
+    @Test("The errors of the last parity check come from the history, if it is about the same check")
+    func errorsFromHistory() throws {
+        func check(_ status: String) throws -> ArrayStatusQuery.ParityCheck {
+            try JSONDecoder().decode(ArrayStatusQuery.ParityCheck.self, from: Data(#"{"status":"\#(status)"}"#.utf8))
+        }
+        let history = try JSONDecoder().decode(
+            ParityHistoryQuery.Response.self,
+            from: Data(
+                """
+                {"parityHistory":[{"status":"COMPLETED","date":"2026-11-25T03:25:00Z","errors":7},
+                {"status":"CANCELLED","date":"2026-10-25T03:25:00Z","errors":0}]}
+                """.utf8)
+        )
+        #expect(try check("COMPLETED").errorCount(from: history) == 7)
+        #expect(try check("CANCELLED").errorCount(from: history) == nil)
+        #expect(try check("COMPLETED").errorCount(from: nil) == nil)
     }
 
     @Test("Problems and unknown states are never shown as healthy")

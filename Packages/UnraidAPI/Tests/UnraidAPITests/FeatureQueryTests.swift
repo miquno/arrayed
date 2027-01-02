@@ -23,6 +23,7 @@ struct FeatureQueryTests {
             SystemQuery.document, SystemLoadQuery.document, ArrayStatusQuery.document, ContainersQuery.document,
             VirtualMachinesQuery.document, NotificationsQuery.document,
             KeyRightsQuery.document, UnreadCountQuery.document,
+            ParityHistoryQuery.document,
         ]
         for document in documents {
             #expect(OperationDocument.kind(of: document) == .query)
@@ -64,6 +65,30 @@ struct FeatureQueryTests {
         #expect(running.mutation(for: .start) is StartContainerMutation)
         #expect(running.mutation(for: .restart) is RestartContainerMutation)
         #expect(running.mutation(for: .stop) is StopContainerMutation)
+    }
+
+    @Test(
+        "The history reads both notations of the speed and ignores the rest",
+        arguments: [
+            ("174863388", 174_863_388), ("183.5 MB/s", 183_500_000), ("1.5 GB/s", 1_500_000_000), ("0", nil),
+            ("-5", nil), ("nan", nil), ("inf MB/s", nil), ("1e300", nil), ("Unavailable", nil), ("", nil),
+        ] as [(String, Int64?)]
+    )
+    func historySpeed(text: String, expected: Int64?) async throws {
+        let check =
+            #"{"status":"COMPLETED","speed":"\#(text)","date":"2026-11-25T03:25:00.000Z","duration":60,"errors":0}"#
+        let body = Fixture.json(#"{"data":{"parityHistory":["# + check + "]}}")
+        let answer = try await UnraidClient(transport: StubTransport(body: body)).send(ParityHistoryQuery())
+        #expect(answer.checks.count == 1)
+        #expect(answer.checks.first?.bytesPerSecond == expected)
+    }
+
+    @Test("An empty history file does not show up as a failed check")
+    func emptyHistory() async throws {
+        let check = #"{"status":"FAILED","speed":"Unavailable","date":null,"duration":0,"errors":0}"#
+        let body = Fixture.json(#"{"data":{"parityHistory":["# + check + "]}}")
+        let answer = try await UnraidClient(transport: StubTransport(body: body)).send(ParityHistoryQuery())
+        #expect(answer.checks.isEmpty)
     }
 
     @Test("One notification moves without a dialog, all of them only with one")

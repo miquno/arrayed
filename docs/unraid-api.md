@@ -35,7 +35,7 @@ Planned values; each feature issue confirms them against the schema and a test s
 | --- | --- | --- |
 | Connection test, version and capability detection | `INFO:READ_ANY` | No |
 | Dashboard (system metrics) | `INFO:READ_ANY` | No |
-| Array, disks, parity status | `ARRAY:READ_ANY` | No |
+| Array, disks, parity status and history | `ARRAY:READ_ANY` | No |
 | Docker containers (list, detail) | `DOCKER:READ_ANY` | No |
 | Docker start, stop, restart | `DOCKER:UPDATE_ANY` | Yes, with confirmation |
 | Notifications (list) | `NOTIFICATIONS:READ_ANY` | No |
@@ -59,6 +59,7 @@ Checked against the published schemas at `v4.25.3` and `v4.37.14`.
 | `SystemQuery` | `info { os cpu }` | Asked every five minutes, because the server starts several programs for each answer. `info.os.uptime` is the boot time, not a duration. |
 | `SystemLoadQuery` | `metrics { cpu memory }` | Asked every five seconds while the dashboard is on screen, because it costs the server little. |
 | `ArrayStatusQuery` | `array` | Disk sizes arrive in KiB and file system sizes in KB; both are converted to bytes. A disk's `id` contains its serial number. `warning` and `critical` are limits for the used space in percent, not for the temperature; the API does not report the temperature limits. `parityCheckStatus` has an `errors` field, but the server never fills it. The separate `disks` query is not used, because it inspects the disk hardware. |
+| `ParityHistoryQuery` | `parityHistory` | The date is the end of a check. The speed is a number of bytes per second, or text such as `183.6 MB/s` from older Unraid versions. Rebuilds are listed too. Without a history file the server answers with an error, and an empty file gives one failed check without a date, which the app leaves out. |
 | `ContainersQuery` | `docker { containers }` | `isUpdateAvailable` is behind a server feature flag and therefore not requested. API 4.25.3 reports paused containers as `EXITED`. A failing health check is only part of the `status` text. The server answers with an error while Docker is off. |
 | `VirtualMachinesQuery` | `vms { domains }` | The server answers with an error while its VM service is off. |
 | `UnreadCountQuery` | `notifications { overview }` | Asked every minute for the dot on the bell. The server has the number ready, while it reads a file for each notification of `NotificationsQuery`. |

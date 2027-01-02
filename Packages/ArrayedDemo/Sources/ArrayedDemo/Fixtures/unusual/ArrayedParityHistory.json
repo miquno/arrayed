@@ -1,0 +1,27 @@
+{
+  "data": {
+    "parityHistory": [
+      {
+        "status": "FAILED",
+        "speed": "Unavailable",
+        "date": "2026-11-25T03:25:00.000Z",
+        "duration": null,
+        "errors": 2147483647
+      },
+      {
+        "status": "SOMETHING_NEW",
+        "speed": "183.6 MB/s",
+        "date": "2019-03-01T05:06:13.000Z",
+        "duration": 43573,
+        "errors": null
+      },
+      {
+        "status": "FAILED",
+        "speed": "Unavailable",
+        "date": null,
+        "duration": 0,
+        "errors": 0
+      }
+    ]
+  }
+}

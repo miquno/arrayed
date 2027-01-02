@@ -51,11 +51,15 @@ enum RenderCatalog {
             RenderEntry(name: "ArrayUnusual") { await shell(.array, .unusual) },
             RenderEntry(name: "ArrayOutdated") {
                 let client = UnraidClient(transport: InterruptedTransport())
-                let model = QueryModel(client: client, query: ArrayStatusQuery())
-                await model.load()
-                await model.load()
-                return AnyView(NavigationStack { ArrayView(model: model) })
+                let data = ServerData(client: client)
+                await data.array.load()
+                await data.array.load()
+                return AnyView(NavigationStack { ArrayView(data: data) })
             },
+            RenderEntry(name: "Disk") { await disk("disk2") },
+            RenderEntry(name: "DiskUnusual") { await disk("disk1", .unusual) },
+            RenderEntry(name: "ParityChecks") { await parityChecks() },
+            RenderEntry(name: "ParityChecksEmpty") { await parityChecks(.empty) },
             RenderEntry(name: "NoPermission") {
                 AnyView(FailureView(error: .permissionDenied, permission: "ARRAY:READ_ANY", retry: {}))
             },
@@ -118,6 +122,22 @@ enum RenderCatalog {
                 await setup(testing: .failed(.tlsProblem(.serverCertificateChanged)))
             },
         ]
+    }
+
+    @MainActor private static func disk(_ name: String, _ scenario: DemoScenario = .standard) async -> AnyView {
+        let data = ServerData(client: UnraidClient(transport: DemoTransport(scenario: scenario)))
+        await data.array.load()
+        guard let disk = data.array.value?.disks.first(where: { $0.name?.value == name }) else {
+            return AnyView(EmptyView())
+        }
+        return AnyView(NavigationStack { DiskView(id: disk.id, model: data.array) })
+    }
+
+    @MainActor private static func parityChecks(_ scenario: DemoScenario = .standard) async -> AnyView {
+        let data = ServerData(client: UnraidClient(transport: DemoTransport(scenario: scenario)))
+        await data.array.load()
+        await data.parityHistory.load()
+        return AnyView(NavigationStack { ParityChecksView(data: data) })
     }
 
     /// The page of the named container, or of the first one that fits.

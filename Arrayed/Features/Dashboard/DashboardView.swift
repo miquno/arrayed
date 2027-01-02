@@ -129,8 +129,8 @@ private struct ArrayTile: View {
             if let share = array.usedShare {
                 UsageRow(title: "Used Space", value: share, color: .usage(share))
             }
-            if [.running, .paused].contains(array.parityCheck.status) {
-                ParityCheckRow(check: array.parityCheck)
+            if array.parityCheck.isActive {
+                ParityCheckRow(check: array.parityCheck, errorCount: nil)
             }
             ProblemList((array.parities + array.disks + array.caches).filter(\.needsAttention)) { disk in
                 ProblemRow(name: disk.name, isSevere: disk.isInTrouble) {

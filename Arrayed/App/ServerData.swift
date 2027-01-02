@@ -9,6 +9,7 @@ final class ServerData {
     let system: QueryModel<SystemQuery>
     let load: QueryModel<SystemLoadQuery>
     let array: QueryModel<ArrayStatusQuery>
+    let parityHistory: QueryModel<ParityHistoryQuery>
     let containers: QueryModel<ContainersQuery>
     let machines: QueryModel<VirtualMachinesQuery>
     let unreadCount: QueryModel<UnreadCountQuery>
@@ -26,6 +27,7 @@ final class ServerData {
         system = QueryModel(client: client, query: SystemQuery())
         load = QueryModel(client: client, query: SystemLoadQuery())
         array = QueryModel(client: client, query: ArrayStatusQuery())
+        parityHistory = QueryModel(client: client, query: ParityHistoryQuery())
         containers = QueryModel(client: client, query: ContainersQuery())
         machines = QueryModel(client: client, query: VirtualMachinesQuery())
         unreadCount = QueryModel(client: client, query: UnreadCountQuery())
