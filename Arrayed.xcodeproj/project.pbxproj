@@ -43,6 +43,7 @@
 		7CC9E33AEC0F180DBEBA73A0 /* FormLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C757380D3EDA0A96BB075F8 /* FormLayout.swift */; };
 		87943633A97E1B4CAB233419 /* DashboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435D5D60270C5F261050B040 /* DashboardTests.swift */; };
 		8BD26E061466443677CAFBA1 /* StateRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CDB0D35499107FFA7B3542B /* StateRow.swift */; };
+		9113C680A01046D2669A3BD7 /* MachinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18BC8EB2BB2DA0A4677B1459 /* MachinesView.swift */; };
 		9FBBCEA17030C25DCFD5EA05 /* FingerprintText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A19EADBA476151A4EB9022F /* FingerprintText.swift */; };
 		A50EBBAF4CBEF34648448E58 /* AppModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C710E32EE98C8532CE0256 /* AppModelTests.swift */; };
 		A7C7EB6E7111E9F0234153FC /* StatusDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4DD378782A247268FF2031 /* StatusDot.swift */; };
@@ -87,6 +88,7 @@
 		0C757380D3EDA0A96BB075F8 /* FormLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormLayout.swift; sourceTree = "<group>"; };
 		12A45F526BBACF14740937EC /* RenderCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderCatalog.swift; sourceTree = "<group>"; };
 		17BD1DEAA22E697045542137 /* QueryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryModelTests.swift; sourceTree = "<group>"; };
+		18BC8EB2BB2DA0A4677B1459 /* MachinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachinesView.swift; sourceTree = "<group>"; };
 		1B5056C914BD7E554C15BBAD /* TestStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestStore.swift; sourceTree = "<group>"; };
 		1B5A6552FB4AF41F111F4A77 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		1DD5A9A9B1F91690B1F10422 /* ScriptedTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptedTransport.swift; sourceTree = "<group>"; };
@@ -227,6 +229,14 @@
 			path = DesignSystem;
 			sourceTree = "<group>";
 		};
+		2FB208FDA304F9C9D01D04DC /* VirtualMachines */ = {
+			isa = PBXGroup;
+			children = (
+				18BC8EB2BB2DA0A4677B1459 /* MachinesView.swift */,
+			);
+			path = VirtualMachines;
+			sourceTree = "<group>";
+		};
 		3A4AC19F4E50D35349EA3D9A /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -336,6 +346,7 @@
 				534115A0A3271584E8B65873 /* Servers */,
 				B91C827CF5E2897FB30520D3 /* ServerSetup */,
 				B19E06CC4DA13013FD860B9C /* Shell */,
+				2FB208FDA304F9C9D01D04DC /* VirtualMachines */,
 				2BDB07AED3D77954AF0ADBC4 /* Welcome */,
 			);
 			path = Features;
@@ -550,6 +561,7 @@
 				9FBBCEA17030C25DCFD5EA05 /* FingerprintText.swift in Sources */,
 				7CC9E33AEC0F180DBEBA73A0 /* FormLayout.swift in Sources */,
 				2B33F4638F42E6C580810620 /* KeyGuideView.swift in Sources */,
+				9113C680A01046D2669A3BD7 /* MachinesView.swift in Sources */,
 				67C196C09E738130781A2F1E /* MainButtonStyle.swift in Sources */,
 				FE3C5FB9500CC930BD208C59 /* QueryContent.swift in Sources */,
 				6B04F136813D3407C2B93EC9 /* QueryModel.swift in Sources */,

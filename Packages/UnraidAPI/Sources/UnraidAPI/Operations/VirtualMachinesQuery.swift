@@ -10,6 +10,7 @@ public struct VirtualMachinesQuery: QueryOperation {
     public init() {}
 
     public struct Response: Decodable, Sendable, Equatable, RedactedModel {
+        /// Sorted by name.
         public let machines: [Machine]
 
         private enum Keys: String, CodingKey {
@@ -19,7 +20,8 @@ public struct VirtualMachinesQuery: QueryOperation {
         public init(from decoder: any Decoder) throws {
             let root = try decoder.container(keyedBy: Keys.self)
             let vms = try root.nestedContainer(keyedBy: Keys.self, forKey: .vms)
-            machines = try vms.decodeIfPresent(BoundedList<Machine>.self, forKey: .domains)?.elements ?? []
+            let domains = try vms.decodeIfPresent(BoundedList<Machine>.self, forKey: .domains)?.elements ?? []
+            machines = domains.sorted(byName: \.name)
         }
     }
 

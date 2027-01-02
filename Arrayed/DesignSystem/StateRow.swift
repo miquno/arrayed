@@ -6,7 +6,10 @@ enum RunState {
     case started
     case unhealthy
     case paused
+    case suspended
+    case shuttingDown
     case stopped
+    case crashed
     case unknown
 
     var title: LocalizedStringKey {
@@ -14,7 +17,10 @@ enum RunState {
         case .started: "Started"
         case .unhealthy: "Unhealthy"
         case .paused: "Paused"
+        case .suspended: "Suspended"
+        case .shuttingDown: "Shutting Down"
         case .stopped: "Stopped"
+        case .crashed: "Crashed"
         case .unknown: "Unknown Status"
         }
     }
@@ -22,9 +28,9 @@ enum RunState {
     var symbol: String {
         switch self {
         case .started: "play.fill"
-        case .unhealthy: "exclamationmark.triangle.fill"
-        case .paused: "pause.fill"
-        case .stopped: "stop.fill"
+        case .unhealthy, .crashed: "exclamationmark.triangle.fill"
+        case .paused, .suspended: "pause.fill"
+        case .shuttingDown, .stopped: "stop.fill"
         case .unknown: "questionmark"
         }
     }
@@ -32,8 +38,8 @@ enum RunState {
     var color: Color {
         switch self {
         case .started: .green
-        case .unhealthy, .paused: .orange
-        case .stopped: .red
+        case .unhealthy, .paused, .suspended, .shuttingDown: .orange
+        case .stopped, .crashed: .red
         case .unknown: .gray
         }
     }

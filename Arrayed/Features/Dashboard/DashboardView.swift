@@ -206,8 +206,11 @@ private struct MachinesTile: View {
     var body: some View {
         SectionTile("VMs", icon: "desktopcomputer", model: model, opens: .virtualMachines, section: $section) {
             answer in
-            StartedCount.text(answer.machines.count { $0.state == .running }, of: answer.machines.count)
-        } content: { _ in
+            StartedCount.text(answer.machines.count { $0.state.runState == .started }, of: answer.machines.count)
+        } content: { answer in
+            ProblemList(answer.machines.filter { $0.state == .crashed }) { machine in
+                ProblemRow(name: machine.name, isSevere: true) { Text(machine.state.runState.title) }
+            }
         }
     }
 }

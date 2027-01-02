@@ -20,3 +20,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Dashboard: load of the processor and its threads, memory, state of the array with disks that need attention, started containers and VMs, uptime, and versions. It updates every few seconds while it is on screen.
 - Array section: state of the array, progress or result of the parity check, and all disks with temperature, used space, and problems. Sleeping disks are not woken up.
 - Docker section: all containers by name, with their state and port. Containers whose health check fails are also named on the dashboard.
+- VMs section: all virtual machines by name, with their state. Crashed ones are also named on the dashboard.

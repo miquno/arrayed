@@ -34,7 +34,7 @@ struct SectionsView: View {
                 page { ContainersView(model: session.data.containers) }
             }
             Tab("VMs", systemImage: "desktopcomputer", value: AppSection.virtualMachines) {
-                page { UnfinishedView(icon: "desktopcomputer").navigationTitle("VMs") }
+                page { MachinesView(model: session.data.machines) }
             }
         }
         .tabViewStyle(.sidebarAdaptable)
