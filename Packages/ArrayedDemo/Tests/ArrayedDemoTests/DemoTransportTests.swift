@@ -46,6 +46,26 @@ struct DemoTransportTests {
         #expect(try await state("notes", on: UnraidClient(transport: DemoTransport())) == .running)
     }
 
+    @Test("The demo server knows every action that the app offers, and each one changes the state")
+    func machineActions() async throws {
+        let client = UnraidClient(transport: DemoTransport())
+        for machine in try await client.send(VirtualMachinesQuery()).machines {
+            for action in machine.availableActions {
+                let client = UnraidClient(transport: DemoTransport())
+                func perform(_ mutation: some MutationOperation) async throws {
+                    _ = try await client.perform(client.prepare(mutation).confirm())
+                }
+                try await perform(machine.mutation(for: action))
+                let after = try await client.send(VirtualMachinesQuery()).machines.first { $0.id == machine.id }
+                if action == .restart {
+                    #expect(after?.state == .running)
+                } else {
+                    #expect(after?.state != machine.state)
+                }
+            }
+        }
+    }
+
     @Test("The demo server refuses actions it does not know")
     func refusesUnknownMutations() async {
         let client = UnraidClient(transport: DemoTransport())

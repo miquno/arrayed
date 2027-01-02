@@ -93,6 +93,16 @@
         }
       }
     },
+    "Add a permission only if you want to use these actions in Arrayed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Füge eine Berechtigung nur hinzu, wenn du diese Aktionen in Arrayed nutzen willst."
+          }
+        }
+      }
+    },
     "Add Header" : {
       "localizations" : {
         "de" : {
@@ -109,16 +119,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server hinzufügen"
-          }
-        }
-      }
-    },
-    "Add this permission only if you want to start and stop containers with Arrayed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Füge diese Berechtigung nur hinzu, wenn du mit Arrayed Container starten und stoppen willst."
           }
         }
       }
@@ -516,6 +516,16 @@
       }
     },
     "Container" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Container"
+          }
+        }
+      }
+    },
+    "Containers" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -935,6 +945,26 @@
         }
       }
     },
+    "Force Stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sofort ausschalten"
+          }
+        }
+      }
+    },
+    "Force Stop VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM sofort ausschalten?"
+          }
+        }
+      }
+    },
     "Full access, not needed" : {
       "localizations" : {
         "de" : {
@@ -1001,6 +1031,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "So erstellst du einen Schlüssel"
+          }
+        }
+      }
+    },
+    "If the VM needs longer than about 10 seconds to shut down, you have to start it again yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braucht die VM länger als etwa 10 Sekunden zum Herunterfahren, musst du sie selbst wieder starten."
+          }
+        }
+      }
+    },
+    "If the VM needs longer than about 10 seconds, the server turns it off, and unsaved work is lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Braucht die VM länger als etwa 10 Sekunden, schaltet der Server sie aus, und nicht gesicherte Arbeit geht verloren."
           }
         }
       }
@@ -1455,6 +1505,16 @@
         }
       }
     },
+    "Only if the VM no longer responds." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur, wenn die VM nicht mehr reagiert."
+          }
+        }
+      }
+    },
     "Only needed if a reverse proxy such as Cloudflare Access, Authelia, or Authentik protects your server." : {
       "localizations" : {
         "de" : {
@@ -1521,6 +1581,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Paritätsplatte zu klein"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausieren"
+          }
+        }
+      }
+    },
+    "Pause VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM pausieren?"
           }
         }
       }
@@ -1691,6 +1771,36 @@
         }
       }
     },
+    "Restart VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM neu starten?"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
+          }
+        }
+      }
+    },
+    "Resume VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM fortsetzen?"
+          }
+        }
+      }
+    },
     "Roles" : {
       "localizations" : {
         "de" : {
@@ -1851,6 +1961,26 @@
         }
       }
     },
+    "Shut Down" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Herunterfahren"
+          }
+        }
+      }
+    },
+    "Shut Down VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM herunterfahren?"
+          }
+        }
+      }
+    },
     "Shutting Down" : {
       "localizations" : {
         "de" : {
@@ -1887,6 +2017,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Container starten?"
+          }
+        }
+      }
+    },
+    "Start VM?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM starten?"
           }
         }
       }
@@ -2211,12 +2351,42 @@
         }
       }
     },
+    "The VM continues where it was paused." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die VM läuft dort weiter, wo sie pausiert wurde."
+          }
+        }
+      }
+    },
+    "The VM does not respond until you resume it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die VM reagiert nicht, bis du sie fortsetzt."
+          }
+        }
+      }
+    },
     "The VM service may be turned off on the server." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der VM-Dienst ist auf dem Server möglicherweise ausgeschaltet."
+          }
+        }
+      }
+    },
+    "The VM starts on your server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die VM startet auf deinem Server."
           }
         }
       }
@@ -2271,6 +2441,16 @@
         }
       }
     },
+    "This is like pulling the plug. Unsaved work is lost, and data in the VM can be damaged." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist, als würdest du den Stecker ziehen. Nicht gesicherte Arbeit geht verloren, und Daten in der VM können beschädigt werden."
+          }
+        }
+      }
+    },
     "This is not the certificate you trusted. Someone may be intercepting the connection. Arrayed has sent nothing." : {
       "localizations" : {
         "de" : {
@@ -2317,6 +2497,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Server unterstützt das nicht."
+          }
+        }
+      }
+    },
+    "This VM no longer exists." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese VM gibt es nicht mehr."
           }
         }
       }
@@ -2547,6 +2737,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Werte werden im Schlüsselbund gespeichert und nur an diesen Server gesendet."
+          }
+        }
+      }
+    },
+    "VM" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VM"
           }
         }
       }

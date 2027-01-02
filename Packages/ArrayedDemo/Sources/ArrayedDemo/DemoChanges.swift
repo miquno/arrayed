@@ -8,6 +8,12 @@ actor DemoChanges {
         "ArrayedStartContainer": ["state": "RUNNING", "status": "Up 1 second"],
         "ArrayedStopContainer": ["state": "EXITED", "status": "Exited (0) 1 second ago"],
         "ArrayedRestartContainer": ["state": "RUNNING", "status": "Up 1 second"],
+        "ArrayedStartMachine": ["state": "RUNNING"],
+        "ArrayedShutDownMachine": ["state": "SHUTOFF"],
+        "ArrayedRestartMachine": ["state": "RUNNING"],
+        "ArrayedPauseMachine": ["state": "PAUSED"],
+        "ArrayedResumeMachine": ["state": "RUNNING"],
+        "ArrayedForceStopMachine": ["state": "SHUTOFF"],
     ]
 
     /// The changed fields by the identifier of their object.

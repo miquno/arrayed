@@ -13,8 +13,9 @@ final class ServerData {
     let machines: QueryModel<VirtualMachinesQuery>
     /// What the API key may change.
     let keyRights: QueryModel<KeyRightsQuery>
-    /// Lives here, so that an action ends properly even if the user leaves the page.
+    // The actions live here, so that they end properly even if the user leaves the page.
     let containerActions: ActionRunner
+    let machineActions: ActionRunner
 
     init(client: UnraidClient) {
         versions = QueryModel(client: client, query: ServerVersionsQuery())
@@ -25,6 +26,7 @@ final class ServerData {
         machines = QueryModel(client: client, query: VirtualMachinesQuery())
         keyRights = QueryModel(client: client, query: KeyRightsQuery())
         containerActions = ActionRunner(client: client)
+        machineActions = ActionRunner(client: client)
     }
 
     /// Loads everything the dashboard shows, at the same time.

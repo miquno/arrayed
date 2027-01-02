@@ -35,7 +35,8 @@ struct SectionsView: View {
                     .confirmsActions(session.data.containerActions, permission: ContainerView.permission)
             }
             Tab("VMs", systemImage: "desktopcomputer", value: AppSection.virtualMachines) {
-                page { MachinesView(model: session.data.machines) }
+                page { MachinesView(data: session.data) }
+                    .confirmsActions(session.data.machineActions, permission: MachineView.permission)
             }
         }
         .tabViewStyle(.sidebarAdaptable)

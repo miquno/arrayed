@@ -67,6 +67,28 @@ struct FeatureQueryTests {
     }
 
     @Test(
+        "VMs offer only the actions that have an effect in their state",
+        arguments: [
+            ("RUNNING", [.restart, .pause, .shutDown, .forceStop]), ("IDLE", [.restart, .forceStop]),
+            ("PAUSED", [.resume, .forceStop]), ("SHUTOFF", [.start]), ("SHUTDOWN", [.forceStop]),
+            ("CRASHED", [.forceStop]), ("PMSUSPENDED", [.forceStop]), ("NOSTATE", []), ("SOMETHING", []),
+        ] as [(String, [VirtualMachinesQuery.Machine.Action])]
+    )
+    func machineActions(state: String, expected: [VirtualMachinesQuery.Machine.Action]) async throws {
+        let body = #"{"data":{"vms":{"domains":[{"id":"vm-1","name":null,"state":"\#(state)"}]}}}"#
+        let answer = try await UnraidClient(transport: StubTransport(body: Fixture.json(body))).send(
+            VirtualMachinesQuery())
+        let machine = try #require(answer.machines.first)
+        #expect(machine.availableActions == expected)
+        for action in VirtualMachinesQuery.Machine.Action.allCases {
+            let mutation = machine.mutation(for: action)
+            #expect(OperationDocument.kind(of: type(of: mutation).document) == .mutation)
+            let isHarmless = [.start, .resume, .pause].contains(action)
+            #expect(mutation.confirmation.impact == (isHarmless ? .disruptive : .destructive))
+        }
+    }
+
+    @Test(
         "What a key may change follows from its roles and permissions",
         arguments: [
             (#""roles":["ADMIN"],"permissions":null"#, true),

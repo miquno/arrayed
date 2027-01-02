@@ -3,11 +3,11 @@ import UnraidAPI
 
 /// The virtual machines of the open server.
 struct MachinesView: View {
-    let model: QueryModel<VirtualMachinesQuery>
+    let data: ServerData
 
     var body: some View {
         QueryContent(
-            model,
+            data.machines,
             permission: "VMS:READ_ANY",
             serverErrorAdvice: "The VM service may be turned off on the server."
         ) { answer in
@@ -15,13 +15,20 @@ struct MachinesView: View {
                 EmptySectionView(title: "No VMs", icon: "desktopcomputer")
             } else {
                 List(answer.machines) { machine in
-                    StateRow(icon: "desktopcomputer", name: machine.name, state: machine.state.runState)
+                    NavigationLink(value: MachineLink(id: machine.id)) {
+                        StateRow(icon: "desktopcomputer", name: machine.name, state: machine.state.runState)
+                    }
                 }
             }
         }
-        .keepsUpdated(model, every: .seconds(15))
+        .keepsUpdated(data.machines, every: .seconds(15))
         .navigationTitle("VMs")
+        .navigationDestination(for: MachineLink.self) { MachineView(id: $0.id, data: data) }
     }
+}
+
+private struct MachineLink: Hashable {
+    let id: ServerText
 }
 
 extension VirtualMachinesQuery.Machine.State {
