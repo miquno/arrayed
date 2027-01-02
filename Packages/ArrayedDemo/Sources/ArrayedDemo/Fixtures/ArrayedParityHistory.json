@@ -1,0 +1,27 @@
+{
+  "data": {
+    "parityHistory": [
+      {
+        "status": "COMPLETED",
+        "speed": "174863388",
+        "date": "2026-11-25T03:25:00.000Z",
+        "duration": 91500,
+        "errors": 0
+      },
+      {
+        "status": "CANCELLED",
+        "speed": "0",
+        "date": "2026-10-24T02:30:00.000Z",
+        "duration": 5400,
+        "errors": 0
+      },
+      {
+        "status": "COMPLETED",
+        "speed": "171821305",
+        "date": "2026-09-25T02:52:00.000Z",
+        "duration": 93120,
+        "errors": 2
+      }
+    ]
+  }
+}

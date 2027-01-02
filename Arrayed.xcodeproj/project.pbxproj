@@ -58,7 +58,9 @@
 		B54629F828B227A7F8F06089 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5A9EA3C10C917C0172B31E /* NotificationsView.swift */; };
 		B6EC9D6D4FEF4E702A37A101 /* ViewRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B96F0945CC3FE42E67647DEC /* ViewRenderTests.swift */; };
 		B8BB0A02AA710C816468A79B /* QueryModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17BD1DEAA22E697045542137 /* QueryModelTests.swift */; };
+		C20FEC429BA6CE1AFBEB46B7 /* ParityChecksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF3F60E3F683B8E5C0378D8 /* ParityChecksView.swift */; };
 		C25EB8B81B0EBADAC1A62991 /* CustomHeadersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4A81DDFBBB401B5DF0C0AC /* CustomHeadersView.swift */; };
+		C58E5D8FB8B50D73704605D4 /* DiskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FC4BF608F0A74F094A085F /* DiskView.swift */; };
 		CA84D94EA98D89AE4E8F8C19 /* ActionRunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6058CC53ECECBC4507D42225 /* ActionRunnerTests.swift */; };
 		CF76B1B58255104153604A40 /* ArrayedSecurity in Frameworks */ = {isa = PBXBuildFile; productRef = 1A8B120B89A572F30C76A254 /* ArrayedSecurity */; };
 		CFC9BEB27124BE55F27E6977 /* ConnectionTestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA65B6CFC603D78C52E0CA00 /* ConnectionTestView.swift */; };
@@ -99,6 +101,7 @@
 		0C757380D3EDA0A96BB075F8 /* FormLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormLayout.swift; sourceTree = "<group>"; };
 		0ED4BE245C664ED6606C4456 /* ActionHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionHeader.swift; sourceTree = "<group>"; };
 		12A45F526BBACF14740937EC /* RenderCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderCatalog.swift; sourceTree = "<group>"; };
+		15FC4BF608F0A74F094A085F /* DiskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskView.swift; sourceTree = "<group>"; };
 		17BD1DEAA22E697045542137 /* QueryModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueryModelTests.swift; sourceTree = "<group>"; };
 		18BC8EB2BB2DA0A4677B1459 /* MachinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachinesView.swift; sourceTree = "<group>"; };
 		1B5056C914BD7E554C15BBAD /* TestStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestStore.swift; sourceTree = "<group>"; };
@@ -141,6 +144,7 @@
 		A75B63E03AE940B27B9F0FBD /* ErrorText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorText.swift; sourceTree = "<group>"; };
 		B96F0945CC3FE42E67647DEC /* ViewRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewRenderTests.swift; sourceTree = "<group>"; };
 		BABED60CF8F38137CBAE3ABF /* MachineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MachineView.swift; sourceTree = "<group>"; };
+		BAF3F60E3F683B8E5C0378D8 /* ParityChecksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityChecksView.swift; sourceTree = "<group>"; };
 		BB359C545D3498138690BD77 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		BEC0937EE1513F7E222BB89F /* ArrayedApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArrayedApp.swift; sourceTree = "<group>"; };
 		CD4A81DDFBBB401B5DF0C0AC /* CustomHeadersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomHeadersView.swift; sourceTree = "<group>"; };
@@ -210,6 +214,8 @@
 			children = (
 				233F738B4221B84D4EC1914F /* ArrayView.swift */,
 				513990C59466C64714E1C88D /* DiskState.swift */,
+				15FC4BF608F0A74F094A085F /* DiskView.swift */,
+				BAF3F60E3F683B8E5C0378D8 /* ParityChecksView.swift */,
 			);
 			path = Array;
 			sourceTree = "<group>";
@@ -601,6 +607,7 @@
 				C25EB8B81B0EBADAC1A62991 /* CustomHeadersView.swift in Sources */,
 				5E922B19729B230E127FEB7C /* DashboardView.swift in Sources */,
 				6BCB09EECE1C2382084E8406 /* DiskState.swift in Sources */,
+				C58E5D8FB8B50D73704605D4 /* DiskView.swift in Sources */,
 				378C621C1B388D08914B021A /* ErrorText.swift in Sources */,
 				9FBBCEA17030C25DCFD5EA05 /* FingerprintText.swift in Sources */,
 				7CC9E33AEC0F180DBEBA73A0 /* FormLayout.swift in Sources */,
@@ -610,6 +617,7 @@
 				67C196C09E738130781A2F1E /* MainButtonStyle.swift in Sources */,
 				8178F16FCE47BDAF1FA61FF9 /* MutationConfirmation.swift in Sources */,
 				B54629F828B227A7F8F06089 /* NotificationsView.swift in Sources */,
+				C20FEC429BA6CE1AFBEB46B7 /* ParityChecksView.swift in Sources */,
 				FE3C5FB9500CC930BD208C59 /* QueryContent.swift in Sources */,
 				6B04F136813D3407C2B93EC9 /* QueryModel.swift in Sources */,
 				E4FB30F93DF783350AC4334F /* RootView.swift in Sources */,

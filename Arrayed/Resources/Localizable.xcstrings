@@ -27,6 +27,16 @@
         }
       }
     },
+    "%@/s" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/s"
+          }
+        }
+      }
+    },
     "%lld Errors" : {
       "localizations" : {
         "de" : {
@@ -735,6 +745,16 @@
         }
       }
     },
+    "Device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerät"
+          }
+        }
+      }
+    },
     "Did you copy the whole key?" : {
       "localizations" : {
         "de" : {
@@ -771,6 +791,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deaktivierte Festplatte ersetzt"
+          }
+        }
+      }
+    },
+    "Disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplatte"
           }
         }
       }
@@ -895,6 +925,16 @@
         }
       }
     },
+    "Earlier Checks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Prüfungen"
+          }
+        }
+      }
+    },
     "Edit" : {
       "localizations" : {
         "de" : {
@@ -985,12 +1025,32 @@
         }
       }
     },
+    "Errors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehler"
+          }
+        }
+      }
+    },
     "Failed" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "File System" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateisystem"
           }
         }
       }
@@ -1045,6 +1105,16 @@
         }
       }
     },
+    "Free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frei"
+          }
+        }
+      }
+    },
     "Full access, not needed" : {
       "localizations" : {
         "de" : {
@@ -1075,12 +1145,32 @@
         }
       }
     },
+    "Hard Disk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Festplatte"
+          }
+        }
+      }
+    },
     "Has the certificate expired?" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ist das Zertifikat abgelaufen?"
+          }
+        }
+      }
+    },
+    "Healthy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Ordnung"
           }
         }
       }
@@ -1565,6 +1655,16 @@
         }
       }
     },
+    "None Yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine"
+          }
+        }
+      }
+    },
     "Not Available" : {
       "localizations" : {
         "de" : {
@@ -1725,6 +1825,16 @@
         }
       }
     },
+    "Parity Checks" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paritätsprüfungen"
+          }
+        }
+      }
+    },
     "Parity Disk Too Small" : {
       "localizations" : {
         "de" : {
@@ -1827,6 +1937,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prozessor"
+          }
+        }
+      }
+    },
+    "Progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt"
           }
         }
       }
@@ -1957,6 +2077,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rollen"
+          }
+        }
+      }
+    },
+    "Running" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft gerade"
           }
         }
       }
@@ -2141,12 +2271,52 @@
         }
       }
     },
+    "Size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größe"
+          }
+        }
+      }
+    },
     "Something answered, but not like the Unraid API." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es kam eine Antwort, aber nicht von der Unraid-API."
+          }
+        }
+      }
+    },
+    "Space" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherplatz"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschwindigkeit"
+          }
+        }
+      }
+    },
+    "SSD" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SSD"
           }
         }
       }
@@ -2187,6 +2357,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestartet"
+          }
+        }
+      }
+    },
+    "Started on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestartet am"
           }
         }
       }
@@ -2277,6 +2457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Erfundene Daten. Kein echter Server."
+          }
+        }
+      }
+    },
+    "Temperature" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatur"
           }
         }
       }
@@ -2591,6 +2781,16 @@
         }
       }
     },
+    "This disk is no longer in the server." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Festplatte ist nicht mehr im Server."
+          }
+        }
+      }
+    },
     "This header cannot be sent. Check the name and the value." : {
       "localizations" : {
         "de" : {
@@ -2707,6 +2907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Demo ausprobieren"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ"
           }
         }
       }
@@ -2867,6 +3077,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwende die IP-Adresse deines Servers, einen Namen, der auf .local endet, oder HTTPS."
+          }
+        }
+      }
+    },
+    "Used" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegt"
           }
         }
       }
