@@ -140,4 +140,4 @@ These arrive through their own issues; none exists yet.
 
 - **App lock:** in `ArrayedSecurity`, the only module that may import `LocalAuthentication`.
 - **Widgets:** read-only, through a shared container that holds only what the widget displays, never credentials.
-- **Mac app:** decided in its own issue.
+- **Mac app:** Arrayed comes to Macs with Apple silicon as the iPad app. That needs no second target, no extra code, and no separate review. Mac Catalyst also compiles without changes, but it would be one more version to test. All packages already run on macOS, so a native app stays possible; only a few iOS-only modifiers in the views are in its way. Before the iPad app is offered on the Mac, somebody has to try it there, above all the Keychain and the permission for the local network.
