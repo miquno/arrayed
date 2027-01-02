@@ -1,4 +1,5 @@
 import ArrayedDemo
+import Foundation
 import SwiftUI
 import Testing
 import UnraidAPI
@@ -29,6 +30,28 @@ struct DiskStateTests {
         #expect(disks["parity"]?.usedShare == nil)
         #expect(disks.filter(\.value.needsAttention).map(\.key) == ["disk2"])
         #expect(disks["disk2"]?.isInTrouble == false, "a warm disk is only a warning")
+    }
+
+    @Test("The app never claims that a parity check found no errors unless the server says so")
+    func parityResult() throws {
+        let expected: [(json: String, result: LocalizedStringKey, hasProblem: Bool)] = [
+            (#"{"status":"COMPLETED","errors":null}"#, "Completed", false),
+            (#"{"status":"COMPLETED","errors":0}"#, "No Errors", false),
+            (#"{"status":"FAILED","errors":null}"#, "Failed", true),
+            (#"{"status":"CANCELLED","errors":null}"#, "Canceled", false),
+            (#"{"status":"NEVER_RUN","errors":null}"#, "Never", false),
+            (#"{"status":"SOMETHING_NEW","errors":null}"#, "Unknown", false),
+        ]
+        for (json, result, hasProblem) in expected {
+            let check = try JSONDecoder().decode(ArrayStatusQuery.ParityCheck.self, from: Data(json.utf8))
+            #expect(check.result == result)
+            #expect(check.hasProblem == hasProblem)
+        }
+        // A text with a number in it cannot be compared.
+        let json = Data(#"{"status":"COMPLETED","errors":3}"#.utf8)
+        let check = try JSONDecoder().decode(ArrayStatusQuery.ParityCheck.self, from: json)
+        #expect(check.result != "No Errors" && check.result != "Completed")
+        #expect(check.hasProblem)
     }
 
     @Test("Problems and unknown states are never shown as healthy")
