@@ -14,7 +14,7 @@
         "speed": "168",
         "date": "2026-12-24T02:00:00.000Z",
         "duration": 33360,
-        "errors": 0
+        "errors": null
       },
       "boot": {
         "id": "demo:EXAMPLE_FLASH_SERIAL-0001",

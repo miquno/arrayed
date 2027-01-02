@@ -88,6 +88,29 @@ extension ArrayStatusQuery.Response {
     }
 }
 
+extension ArrayStatusQuery.ParityCheck {
+    /// How the check ended. Servers up to now do not report errors here, and then the app does not claim that there
+    /// were none.
+    var result: LocalizedStringKey {
+        switch status {
+        case .completed:
+            switch errorCount {
+            case nil: "Completed"
+            case 0: "No Errors"
+            case .some(let count): "\(count) Errors"
+            }
+        case .cancelled: "Canceled"
+        case .failed: "Failed"
+        case .neverRun: "Never"
+        case .running, .paused, .unknown: "Unknown"
+        }
+    }
+
+    var hasProblem: Bool {
+        status == .failed || status == .completed && (errorCount ?? 0) > 0
+    }
+}
+
 extension ArrayStatusQuery.ArrayState {
     var title: LocalizedStringKey {
         switch self {

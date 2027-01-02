@@ -53,7 +53,8 @@ struct ParityCheckRow: View {
             LabeledContent("Last Parity Check") {
                 // Large text moves the value below its title, where it starts on the left.
                 VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
-                    result
+                    Text(check.result)
+                        .foregroundStyle(check.hasProblem ? Color.warningText : Color.secondary)
                     if check.status != .neverRun, let date = check.startDate {
                         Text(date, format: .dateTime.day().month().year()).font(.caption)
                     }
@@ -63,20 +64,6 @@ struct ParityCheckRow: View {
     }
 
     private var progress: Double { Double(check.progressPercent ?? 0) / 100 }
-
-    private var result: Text {
-        switch check.status {
-        case .cancelled: Text("Canceled")
-        case .failed: Text("Failed").foregroundStyle(Color.warningText)
-        case .neverRun: Text("Never")
-        case .completed, .running, .paused, .unknown:
-            switch check.errorCount {
-            case nil: Text("Unknown")
-            case 0: Text("No Errors")
-            case .some(let count): Text("\(count) Errors").foregroundStyle(Color.warningText)
-            }
-        }
-    }
 }
 
 /// Name, temperature, used space, and problems of one disk.
