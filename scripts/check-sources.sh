@@ -60,6 +60,19 @@ fail_on "Keychain items are readable only while unlocked, only on this device, a
     '(kSecAttrAccessible(Always|AfterFirstUnlock|WhenPasscode|WhenUnlocked([^T]|$))|kSecAttrSynchronizable.*(true|Any))' \
     ${sources[@]+"${sources[@]}"}
 
+# Apple wants a reason in the privacy manifest for these APIs. The app uses none of them.
+manifest="Arrayed/PrivacyInfo.xcprivacy"
+require_reason() {
+    local category="NSPrivacyAccessedAPICategory$1"
+    grep -q "$category" "$manifest" && return
+    fail_on "add $category with a reason to $manifest" "$2" ${sources[@]+"${sources[@]}"}
+}
+require_reason UserDefaults '(UserDefaults|@AppStorage)'
+require_reason FileTimestamp '(creationDateKey|contentModificationDateKey|attributesOfItem|getattrlist|(^|[^A-Za-z_.])[fl]?stat\()'
+require_reason SystemBootTime '(systemUptime|mach_absolute_time)'
+require_reason DiskSpace '(volume(Available|Total)Capacity|systemFreeSize|systemSize|statv?fs)'
+require_reason ActiveKeyboards 'activeInputModes'
+
 # Mutations are confirmed only by the app's single confirmation flow (added with the first mutation).
 confirmation_flow="Arrayed/DesignSystem/MutationConfirmation.swift"
 hits=$([ ${#app_sources[@]} -gt 0 ] && grep -nE '\.confirm\(\)' "${app_sources[@]}" 2>/dev/null | grep -v "^$confirmation_flow:" || true)

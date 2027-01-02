@@ -23,3 +23,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - VMs section: all virtual machines by name, with their state. Crashed ones are also named on the dashboard.
 - Several servers: the list shows which of them answer, and the one that was open last opens again at the next launch.
 - German translation.
+- App icon.
+- Privacy policy, and the texts for the App Store.

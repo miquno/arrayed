@@ -11,7 +11,7 @@ Arrayed is a SwiftUI app for iPhone and iPad with three local Swift packages. Th
 | `ArrayedDemo` (package) | `DemoTransport` and synthetic JSON fixtures | Any networking API |
 | `ArrayedSecurity` (package) | `ServerProfileStore`, server profiles and credentials, Keychain access | UI, networking code |
 
-`scripts/check-sources.sh` enforces the boundaries that access control cannot: `URLSession` only in `URLSessionTransport`, no networking in `ArrayedDemo`, Keychain access only in `ArrayedSecurity`, `Logger` only in `ArrayedLog`, no `print`, and `confirm()` only in the confirmation flow.
+`scripts/check-sources.sh` enforces the boundaries that access control cannot: `URLSession` only in `URLSessionTransport`, no networking in `ArrayedDemo`, Keychain access only in `ArrayedSecurity`, `Logger` only in `ArrayedLog`, no `print`, no API that needs a reason in the privacy manifest, and `confirm()` only in the confirmation flow.
 
 ## Transport
 
