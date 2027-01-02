@@ -1,51 +1,281 @@
 import SwiftUI
 import UnraidAPI
 
-/// The overview of the open server. It shows only the versions so far.
+/// The overview of the open server.
+///
+/// Each tile reads only its own data, so a new processor load does not redraw the others.
 struct DashboardView: View {
-    private let session: AppModel.Session
-    @State private var model: DashboardModel
+    let session: AppModel.Session
+    @Binding var section: AppSection
 
-    init(session: AppModel.Session) {
-        self.session = session
-        _model = State(initialValue: DashboardModel(client: session.client))
+    private var data: ServerData { session.data }
+
+    var body: some View {
+        QueryContent(data.system, permission: "INFO:READ_ANY") { system in
+            ScrollView {
+                ColumnsLayout {
+                    ProcessorTile(processor: system.processor, load: system.processorLoad)
+                    MemoryTile(memory: system.memory)
+                    ArrayTile(model: data.array, section: $section)
+                    ContainersTile(model: data.containers, section: $section)
+                    MachinesTile(model: data.machines, section: $section)
+                    ServerTile(bootDate: system.bootDate, versions: data.versions)
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 16)
+            }
+            .background(Color(.systemGroupedBackground))
+            .refreshable { await data.loadOverview() }
+        }
+        .keepsUpdated(data.system, every: .seconds(5))
+        .keepsUpdated(data.array, every: .seconds(30))
+        .keepsUpdated(data.containers, every: .seconds(30))
+        .keepsUpdated(data.machines, every: .seconds(30))
+        .keepsUpdated(data.versions, every: .seconds(3600))
+        .navigationTitle(title)
+    }
+
+    private var title: Text {
+        if let name = session.name ?? data.system.value?.serverName?.value {
+            Text(verbatim: name)
+        } else {
+            Text("Demo Server")
+        }
+    }
+}
+
+private struct ProcessorTile: View {
+    let processor: DashboardQuery.Processor
+    let load: DashboardQuery.ProcessorLoad?
+
+    var body: some View {
+        Tile("Processor", icon: "cpu", detail: processor.brand.map { Text(verbatim: $0.value) }) {
+            if let load {
+                let share = load.percent / 100
+                UsageRow(title: "Overall Load", value: share, color: .usage(share))
+                ThreadBars(percents: load.threadPercents)
+            } else {
+                Text("The server did not report its load.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+/// One small bar per thread. VoiceOver skips them, because the overall load says enough.
+private struct ThreadBars: View {
+    let percents: [Double]
+    @State private var showsAll = false
+
+    private static let shortCount = 16
+    private static let columns = [GridItem(.flexible(), spacing: 16), GridItem(.flexible())]
+
+    var body: some View {
+        let count = showsAll ? percents.count : min(percents.count, Self.shortCount)
+        VStack(alignment: .leading, spacing: 12) {
+            LazyVGrid(columns: Self.columns, spacing: 7) {
+                // The number of a thread is its identity.
+                ForEach(0..<count, id: \.self) { thread in
+                    let share = percents[thread] / 100
+                    HStack(spacing: 8) {
+                        Text(verbatim: "\(thread)")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                            .frame(minWidth: 16, alignment: .trailing)
+                        UsageBar(value: share, color: .usage(share))
+                    }
+                }
+            }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            if percents.count > Self.shortCount {
+                Button(showsAll ? "Show Fewer Threads" : "Show All \(percents.count) Threads") {
+                    showsAll.toggle()
+                }
+                .font(.subheadline)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+private struct MemoryTile: View {
+    let memory: DashboardQuery.Memory?
+
+    var body: some View {
+        if let memory {
+            let share = memory.usedPercent / 100
+            Tile("Memory", icon: "memorychip", detail: Text(memory.totalBytes, format: .byteCount(style: .memory))) {
+                UsageRow(title: "In Use", value: share, color: .usage(share))
+            }
+        }
+    }
+}
+
+private struct ArrayTile: View {
+    let model: QueryModel<ArrayStatusQuery>
+    @Binding var section: AppSection
+
+    private static let maxProblems = 3
+
+    var body: some View {
+        SectionTile("Array", icon: "internaldrive", model: model, opens: .array, section: $section) { array in
+            Text(array.state.title)
+        } content: { array in
+            if let share = array.usedShare {
+                UsageRow(title: "Used Space", value: share, color: .usage(share))
+            }
+            if [.running, .paused].contains(array.parityCheck.status) {
+                ParityCheckRow(check: array.parityCheck)
+            }
+            let problems = (array.parities + array.disks + array.caches).filter(\.needsAttention)
+            ForEach(problems.prefix(Self.maxProblems)) { disk in
+                DiskProblem(disk: disk)
+            }
+            if problems.count > Self.maxProblems {
+                Text("And \(problems.count - Self.maxProblems) more")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+/// One line about a disk that is too hot, has errors, or does not work.
+private struct DiskProblem: View {
+    let disk: ArrayStatusQuery.Disk
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(disk.isInTrouble ? .red : .orange)
+                .accessibilityHidden(true)
+            ServerTextLabel(disk.name)
+                .lineLimit(1)
+            Spacer()
+            if let problem = disk.problem {
+                Text(problem)
+            } else if let count = disk.errorCount, count > 0 {
+                Text("\(count) Errors")
+            } else {
+                TemperatureText(celsius: disk.temperatureCelsius)
+            }
+        }
+        .font(.subheadline)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct ContainersTile: View {
+    let model: QueryModel<ContainersQuery>
+    @Binding var section: AppSection
+
+    var body: some View {
+        SectionTile("Docker", icon: "shippingbox", model: model, opens: .docker, section: $section) { answer in
+            StartedCount.text(answer.containers.count { $0.state == .running }, of: answer.containers.count)
+        } content: { _ in
+        }
+    }
+}
+
+private struct MachinesTile: View {
+    let model: QueryModel<VirtualMachinesQuery>
+    @Binding var section: AppSection
+
+    var body: some View {
+        SectionTile("VMs", icon: "desktopcomputer", model: model, opens: .virtualMachines, section: $section) {
+            answer in
+            StartedCount.text(answer.machines.count { $0.state == .running }, of: answer.machines.count)
+        } content: { _ in
+        }
+    }
+}
+
+private enum StartedCount {
+    static func text(_ started: Int, of total: Int) -> Text {
+        total == 0 ? Text("None") : Text("\(started) of \(total) started")
+    }
+}
+
+/// A tile that summarizes a section and opens it. It disappears if the API key may not read the section.
+private struct SectionTile<Query: QueryOperation, Content: View>: View where Query.Response: Equatable {
+    private let title: LocalizedStringKey
+    private let icon: String
+    private let model: QueryModel<Query>
+    private let destination: AppSection
+    @Binding private var section: AppSection
+    private let detail: (Query.Response) -> Text
+    private let content: (Query.Response) -> Content
+
+    init(
+        _ title: LocalizedStringKey,
+        icon: String,
+        model: QueryModel<Query>,
+        opens destination: AppSection,
+        section: Binding<AppSection>,
+        detail: @escaping (Query.Response) -> Text,
+        @ViewBuilder content: @escaping (Query.Response) -> Content
+    ) {
+        self.title = title
+        self.icon = icon
+        self.model = model
+        self.destination = destination
+        _section = section
+        self.detail = detail
+        self.content = content
     }
 
     var body: some View {
-        List {
-            Section {
-                switch model.state {
-                case .idle, .loading:
-                    HStack {
-                        Text("Loading…")
-                        Spacer()
-                        ProgressView()
-                    }
-                case .loaded(let versions):
-                    LabeledContent("Unraid Version") {
-                        ServerTextLabel(versions.unraid)
-                    }
-                    .accessibilityIdentifier("dashboard.unraidVersion")
-                    LabeledContent("API Version") {
-                        ServerTextLabel(versions.api)
-                    }
-                case .failed:
-                    Text("The server could not be read.")
-                    Button("Try Again") {
-                        Task { await model.load() }
-                    }
-                }
-            } footer: {
-                if session.isDemo {
-                    Text("Synthetic data. Not a real server.")
+        if model.blockingError != .permissionDenied {
+            Button {
+                section = destination
+            } label: {
+                if model.blockingError == nil, let value = model.value {
+                    Tile(title, icon: icon, detail: detail(value)) { content(value) }
+                } else {
+                    Tile(title, icon: icon, detail: model.blockingError.map { _ in Text("Not Available") })
                 }
             }
+            .buttonStyle(.plain)
         }
-        .navigationTitle(session.name.map { Text(verbatim: $0) } ?? Text("Demo Server"))
-        .task {
-            if model.state == .idle {
-                await model.load()
+    }
+}
+
+private struct ServerTile: View {
+    let bootDate: Date?
+    let versions: QueryModel<ServerVersionsQuery>
+
+    var body: some View {
+        Tile("Server", icon: "server.rack") {
+            VStack(spacing: 8) {
+                if let bootDate {
+                    TimelineView(.everyMinute) { context in
+                        if let uptime = Uptime.text(from: bootDate, to: context.date) {
+                            LabeledContent("Uptime", value: uptime)
+                                .accessibilityElement(children: .combine)
+                        }
+                    }
+                }
+                if let versions = versions.value {
+                    LabeledContent("Unraid") { ServerTextLabel(versions.unraid) }
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("dashboard.unraidVersion")
+                    LabeledContent("API") { ServerTextLabel(versions.api) }
+                        .accessibilityElement(children: .combine)
+                }
             }
+            .font(.subheadline)
         }
+    }
+}
+
+enum Uptime {
+    /// Days and hours since the server started, or hours and minutes on the first day.
+    /// `nil` if the clock of the server is ahead of this device.
+    static func text(from bootDate: Date, to now: Date) -> String? {
+        guard bootDate < now else { return nil }
+        let fields: Set<Date.ComponentsFormatStyle.Field> =
+            now.timeIntervalSince(bootDate) < 86_400 ? [.hour, .minute] : [.day, .hour]
+        return (bootDate..<now).formatted(.components(style: .wide, fields: fields))
     }
 }

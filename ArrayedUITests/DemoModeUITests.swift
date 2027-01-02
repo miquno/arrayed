@@ -15,7 +15,7 @@ final class DemoModeUITests: XCTestCase {
         XCTAssertTrue(demoEntry.waitForExistence(timeout: 10))
         demoEntry.tap()
 
-        let version = app.staticTexts["dashboard.unraidVersion"]
+        let version = app.descendants(matching: .any)["dashboard.unraidVersion"].firstMatch
         XCTAssertTrue(version.waitForExistence(timeout: 10))
         XCTAssertTrue(version.label.contains("7.2.0"), "expected the synthetic demo version")
 

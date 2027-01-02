@@ -39,7 +39,7 @@ struct ArrayView: View {
 }
 
 /// The progress of the running parity check, or how the last one ended.
-private struct ParityCheckRow: View {
+struct ParityCheckRow: View {
     let check: ArrayStatusQuery.ParityCheck
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -114,16 +114,8 @@ private struct DiskRow: View {
                         .foregroundStyle(color)
                         .accessibilityLabel("Hot")
                 }
-                Text(
-                    Measurement(value: Double(celsius), unit: UnitTemperature.celsius),
-                    format: .measurement(
-                        width: .abbreviated,
-                        usage: .general,
-                        numberFormatStyle: .number.precision(.fractionLength(0))
-                    )
-                )
-                .monospacedDigit()
-                .foregroundStyle(disk.temperatureLevel.color ?? .secondary)
+                TemperatureText(celsius: celsius)
+                    .foregroundStyle(disk.temperatureLevel.color ?? .secondary)
             }
         } else if disk.isSpinning == false {
             // Unraid shows the same sign for a sleeping disk.
@@ -147,6 +139,25 @@ private struct DiskRow: View {
         }
         if let count = disk.errorCount, count > 0 {
             WarningLabel("\(count) Errors")
+        }
+    }
+}
+
+/// A temperature in the unit the user prefers.
+struct TemperatureText: View {
+    let celsius: Int?
+
+    var body: some View {
+        if let celsius {
+            Text(
+                Measurement(value: Double(celsius), unit: UnitTemperature.celsius),
+                format: .measurement(
+                    width: .abbreviated,
+                    usage: .general,
+                    numberFormatStyle: .number.precision(.fractionLength(0))
+                )
+            )
+            .monospacedDigit()
         }
     }
 }

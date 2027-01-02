@@ -86,17 +86,15 @@ struct AppModelTests {
         #expect(model.session == nil)
     }
 
-    @Test("The dashboard reads the demo server's versions")
-    func dashboardVersions() async throws {
-        let app = AppModel(store: keychain.store)
-        app.openDemo()
-        let model = DashboardModel(client: try #require(app.session).client)
-        #expect(model.state == .idle)
-        await model.load()
-        guard case .loaded(let versions) = model.state else {
-            Issue.record("expected loaded state")
-            return
-        }
-        #expect(versions.unraid?.value == "7.2.0")
+    @Test("The dashboard's data comes from the open server")
+    func overview() async throws {
+        let model = AppModel(store: keychain.store)
+        model.openDemo()
+        let data = try #require(model.session).data
+        await data.loadOverview()
+        #expect(data.system.value?.serverName?.value == "demo-tower")
+        #expect(data.array.value?.state == .started)
+        #expect(data.containers.value?.containers.isEmpty == false)
+        #expect(data.machines.value?.machines.isEmpty == false)
     }
 }

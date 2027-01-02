@@ -27,6 +27,8 @@ struct DiskStateTests {
         #expect(disks["disk4"]?.statusColor == .gray, "a sleeping disk is not a problem")
         #expect(disks["cache2"]?.temperatureLevel == .normal, "flash memory may be warmer")
         #expect(disks["parity"]?.usedShare == nil)
+        #expect(disks.filter(\.value.needsAttention).map(\.key) == ["disk2"])
+        #expect(disks["disk2"]?.isInTrouble == false, "a warm disk is only a warning")
     }
 
     @Test("Problems and unknown states are never shown as healthy")
@@ -37,6 +39,7 @@ struct DiskStateTests {
             let disk = try #require(disks[name])
             #expect(disk.problem != nil)
             #expect(disk.statusColor != .green)
+            #expect(disk.needsAttention && disk.isInTrouble)
         }
     }
 }
