@@ -16,7 +16,7 @@ Arrayed is in early development and not available on the App Store yet. You can 
 - **No change without your confirmation.** Anything that changes your server (starting or stopping containers, VMs, or the array) runs only after you explicitly confirm it, and is never retried automatically.
 - **Server data is untrusted.** Names, logs, and messages from the server are size-limited and always shown as plain text.
 
-Details: [docs/security-model.md](docs/security-model.md).
+Details: [docs/security-model.md](docs/security-model.md) and the [privacy policy](docs/privacy-policy.md).
 
 ## Requirements
 

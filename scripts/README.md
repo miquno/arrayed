@@ -3,9 +3,10 @@
 | Script | Purpose |
 | --- | --- |
 | `render-views.sh` | Renders the app's views and design mocks to PNG. |
+| `app-store-screenshots.sh` | Takes the screenshots for the App Store in demo mode, in English and German. |
 | `lint.sh` | Runs `swift-format lint --strict`, `check-sources.sh`, and `check-translations.py`. |
 | `format.sh` | Formats all Swift sources in place. |
-| `check-sources.sh` | Enforces project rules: no `print`, logging only via `ArrayedLog`, `URLSession` only in the transport, no networking in the demo server, no web views, no global ATS exceptions, `confirm()` only in the confirmation flow. |
+| `check-sources.sh` | Enforces project rules: no `print`, logging only via `ArrayedLog`, `URLSession` only in the transport, no networking in the demo server, no web views, no global ATS exceptions, no required-reason APIs without an entry in the privacy manifest, `confirm()` only in the confirmation flow. |
 | `check-translations.py` | Checks that every text has a translation. With the DerivedData folder of a build, also that the String Catalog has exactly the texts of the app; `--update` corrects it. |
 | `find-simulator.sh` | Prints the UDID of the first available iPhone or iPad simulator. |
 | `ci/select-xcode.sh` | CI only: selects an exact Xcode version. |
