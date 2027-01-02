@@ -41,6 +41,8 @@ struct Tile<Content: View>: View {
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
             }
+            // The detail takes what the title leaves, instead of half of the line.
+            .layoutPriority(1)
             detail
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

@@ -93,6 +93,7 @@ private struct ThreadBars: View {
                     showsAll.toggle()
                 }
                 .font(.subheadline)
+                .multilineTextAlignment(.leading)
             }
         }
         .accessibilityHidden(true)
@@ -178,6 +179,7 @@ private struct ProblemRow<Detail: View>: View {
                 .lineLimit(1)
             Spacer()
             detail
+                .multilineTextAlignment(.trailing)
         }
         .font(.subheadline)
         .accessibilityElement(children: .combine)

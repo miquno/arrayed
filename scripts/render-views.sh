@@ -2,8 +2,8 @@
 # Renders the app's views and any design mocks in scratch/mocks/ to PNG files.
 #
 # Usage: scripts/render-views.sh [--device iphone|ipad|both] [--only Name,Name] [--sizes large,accessibility3]
-#                                [--mocks-only]
-# Output: scratch/renders/<timestamp>/<iphone|ipad>/<View>-<light|dark>-<size>.png
+#                                [--language en|de] [--mocks-only]
+# Output: scratch/renders/<timestamp>-<language>/<iphone|ipad>/<View>-<light|dark>-<size>.png
 # See scripts/README.md and docs/design-process.md.
 set -euo pipefail
 
@@ -14,6 +14,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 device="both"
 only=""
 sizes="large"
+language="en"
 mocks_only="0"
 
 while [ $# -gt 0 ]; do
@@ -21,6 +22,7 @@ while [ $# -gt 0 ]; do
         --device) device="$2"; shift 2 ;;
         --only) only="$2"; shift 2 ;;
         --sizes) sizes="$2"; shift 2 ;;
+        --language) language="$2"; shift 2 ;;
         --mocks-only) mocks_only="1"; shift ;;
         -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
@@ -59,7 +61,7 @@ if [ -d "$mocks_dir" ]; then
     fi
 fi
 
-out="$repo/scratch/renders/$(date +%Y%m%d-%H%M%S)"
+out="$repo/scratch/renders/$(date +%Y%m%d-%H%M%S)-$language"
 derived="$repo/scratch/DerivedData-render"
 mkdir -p "$out"
 
@@ -86,7 +88,7 @@ for target in "${targets[@]}"; do
     TEST_RUNNER_ARRAYED_RENDER_ONLY="$only" \
     TEST_RUNNER_ARRAYED_RENDER_MOCKS_ONLY="$mocks_only" \
     xcodebuild test-without-building -project "$repo/Arrayed.xcodeproj" -scheme Arrayed \
-        -destination "id=$udid" -derivedDataPath "$derived" \
+        -destination "id=$udid" -derivedDataPath "$derived" -testLanguage "$language" \
         -only-testing:ArrayedTests/ViewRenderTests > "$out/test-$target.log" 2>&1 \
         || { echo "rendering failed on $target, see $out/test-$target.log" >&2; status=1; }
 done
