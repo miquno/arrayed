@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The start screen while no server is stored.
 struct WelcomeView: View {
-    let openDemo: () -> Void
+    let model: AppModel
     @State private var isAddingServer = false
 
     var body: some View {
@@ -34,7 +34,8 @@ struct WelcomeView: View {
                 VStack(spacing: 14) {
                     Button("Add Server") { isAddingServer = true }
                         .buttonStyle(MainButtonStyle())
-                    Button(action: openDemo) {
+                        .accessibilityIdentifier("welcome.addServer")
+                    Button(action: model.openDemo) {
                         Text("Try the Demo")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
@@ -54,7 +55,7 @@ struct WelcomeView: View {
         }
         .background(Color(.systemGroupedBackground))
         .sheet(isPresented: $isAddingServer) {
-            UnfinishedSheet(title: "Add Server", icon: "server.rack")
+            ServerSetupView(model: ServerSetupModel(app: model))
         }
     }
 
@@ -70,5 +71,5 @@ struct WelcomeView: View {
 }
 
 #Preview {
-    WelcomeView(openDemo: {})
+    WelcomeView(model: AppModel())
 }

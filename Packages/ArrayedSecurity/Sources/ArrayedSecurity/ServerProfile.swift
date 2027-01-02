@@ -69,6 +69,43 @@ public struct ServerSecrets: Sendable, Equatable {
         self.credential = credential
         self.customHeaders = customHeaders
     }
+
+    /// The names of the custom headers. Their values stay hidden.
+    public var headerNames: [String] { headers.map(\.name) }
+
+    /// These credentials with the changes the user made. The app never gets to see the stored values.
+    ///
+    /// - Parameters:
+    ///   - apiKey: The new API key, or `nil` to keep the current one.
+    ///   - headers: All headers the server should have. A `nil` value keeps the current value of that header.
+    public func updated(
+        apiKey: String?,
+        headers: [(name: String, value: String?)]
+    ) throws(ServerStoreError) -> ServerSecrets {
+        var complete: [(name: String, value: String)] = []
+        for header in headers {
+            guard let value = header.value ?? self.headers.first(where: { $0.name == header.name })?.value else {
+                throw .invalidHeaders
+            }
+            complete.append((header.name, value))
+        }
+        return try ServerSecrets(apiKey: apiKey ?? self.apiKey, headers: complete)
+    }
+
+    /// Everything needed to connect to the server of `profile`. Use it only with the address the user entered
+    /// these credentials for.
+    public func endpoint(for profile: ServerProfile) throws(ServerStoreError) -> ServerEndpoint {
+        do {
+            return try ServerEndpoint(
+                baseURL: profile.address,
+                credential: credential,
+                security: profile.security,
+                customHeaders: customHeaders
+            )
+        } catch {
+            throw .invalidAddress(error)
+        }
+    }
 }
 
 extension ServerSecrets: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {

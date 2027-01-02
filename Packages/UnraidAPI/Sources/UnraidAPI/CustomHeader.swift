@@ -15,6 +15,11 @@ public struct CustomHeader: Sendable, Equatable {
         self.value = value
     }
 
+    /// Whether Arrayed or the system sets this header itself, so it cannot be a custom one.
+    public static func isReserved(_ name: String) -> Bool {
+        reservedNames.contains(name.lowercased())
+    }
+
     /// Headers that identify the request, carry the API key, or control the connection.
     private static let reservedNames: Set<String> = [
         "accept", "accept-encoding", "connection", "content-encoding", "content-length", "content-type", "cookie",
@@ -31,7 +36,7 @@ public struct CustomHeader: Sendable, Equatable {
                 default: symbols.contains(scalar)
                 }
             }
-            && !reservedNames.contains(name.lowercased())
+            && !isReserved(name)
     }
 
     private static func isValidValue(_ value: String) -> Bool {

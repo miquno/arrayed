@@ -19,6 +19,7 @@ struct CustomHeaderTests {
     @Test("Reserved headers are rejected", arguments: ["Host", "x-api-key", "X-API-KEY", "Cookie", "Content-Length"])
     func reserved(name: String) {
         #expect(CustomHeader(name: name, value: "value") == nil)
+        #expect(CustomHeader.isReserved(name))
     }
 
     @Test("Duplicates and too many headers are rejected")

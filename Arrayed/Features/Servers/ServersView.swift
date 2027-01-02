@@ -1,10 +1,25 @@
 import ArrayedSecurity
 import SwiftUI
 
-/// Lists the stored servers and the demo server, and opens the one the user picks.
+/// Lists the stored servers and the demo server, and opens, adds, changes, or removes them.
 struct ServersView: View {
+    private enum Editor: Identifiable {
+        case add
+        case change(ServerProfile)
+
+        var id: ServerProfile.ID? {
+            if case .change(let profile) = self { profile.id } else { nil }
+        }
+
+        var original: ServerProfile? {
+            if case .change(let profile) = self { profile } else { nil }
+        }
+    }
+
     let model: AppModel
-    @State private var isAddingServer = false
+    @State private var isEditing = false
+    @State private var editor: Editor?
+    @State private var hasRemovalFailed = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -12,26 +27,39 @@ struct ServersView: View {
             List {
                 Section {
                     ForEach(model.profiles) { profile in
-                        row(isOpen: model.session?.id == .server(profile.id)) {
-                            await model.open(profile)
+                        row(isOpen: model.session?.server == .server(profile.id), isEditing: isEditing) {
+                            if isEditing {
+                                editor = .change(profile)
+                            } else {
+                                open(profile)
+                            }
                         } label: {
                             Text(verbatim: profile.name)
-                            Text(verbatim: profile.address.host() ?? "")
+                            Text(verbatim: profile.address.host(percentEncoded: false) ?? "")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
+                        .swipeActions {
+                            Button("Edit", systemImage: "pencil") { editor = .change(profile) }
+                        }
                     }
-                    row(isOpen: model.session?.isDemo == true) {
-                        model.openDemo()
+                    row(isOpen: model.session?.isDemo == true, isEditing: false) {
+                        dismiss()
+                        if model.session?.isDemo != true { model.openDemo() }
                     } label: {
                         Text("Demo Server")
                         Text("Synthetic data. Not a real server.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
+                    .disabled(isEditing)
+                }
+                if !model.unreadable.isEmpty {
+                    damagedServers
                 }
                 Section {
-                    Button("Add Server", systemImage: "plus") { isAddingServer = true }
+                    Button("Add Server", systemImage: "plus") { editor = .add }
+                        .accessibilityIdentifier("servers.add")
                     if model.session?.isDemo == true {
                         Button("Leave Demo", systemImage: "rectangle.portrait.and.arrow.right") {
                             dismiss()
@@ -41,37 +69,81 @@ struct ServersView: View {
                     }
                 }
             }
+            .readableFormWidth()
             .navigationTitle("Servers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    if !model.profiles.isEmpty {
+                        Button(isEditing ? "Cancel" : "Edit") {
+                            withAnimation { isEditing.toggle() }
+                        }
+                    }
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }
             }
-            .sheet(isPresented: $isAddingServer) {
-                UnfinishedSheet(title: "Add Server", icon: "server.rack")
+            .task { await model.refreshServers() }
+            .sheet(item: $editor, onDismiss: { isEditing = false }) { editor in
+                ServerSetupView(model: ServerSetupModel(app: model, original: editor.original))
+            }
+            .alert("The server could not be removed. Try again.", isPresented: $hasRemovalFailed) {
+                Button("OK", role: .cancel) {}
+            }
+        }
+    }
+
+    private var damagedServers: some View {
+        Section {
+            ForEach(model.unreadable, id: \.self) { id in
+                LabeledContent {
+                    Button("Remove", role: .destructive) { remove(id) }
+                        .buttonStyle(.borderless)
+                } label: {
+                    Label("Damaged Server", systemImage: "exclamationmark.triangle")
+                }
+            }
+        } footer: {
+            Text("The stored data of this server cannot be read. Remove it and add the server again.")
+        }
+    }
+
+    private func open(_ profile: ServerProfile) {
+        dismiss()
+        if model.session?.server != .server(profile.id) {
+            Task { await model.open(profile) }
+        }
+    }
+
+    private func remove(_ id: ServerProfile.ID) {
+        Task {
+            do {
+                try await model.remove(id)
+            } catch {
+                hasRemovalFailed = true
             }
         }
     }
 
     private func row(
         isOpen: Bool,
-        open: @escaping () async -> Void,
+        isEditing: Bool,
+        select: @escaping () -> Void,
         @ViewBuilder label: () -> some View
     ) -> some View {
-        Button {
-            dismiss()
-            if !isOpen {
-                Task { await open() }
-            }
-        } label: {
+        Button(action: select) {
             HStack(spacing: 12) {
                 Image(systemName: "server.rack")
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2, content: label)
                 Spacer()
-                if isOpen {
+                if isEditing {
+                    Image(systemName: "pencil")
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                } else if isOpen {
                     Image(systemName: "checkmark")
                         .fontWeight(.semibold)
                         .foregroundStyle(.tint)
@@ -82,5 +154,6 @@ struct ServersView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
+        .accessibilityHint(isEditing ? Text("Edits this server.") : Text(verbatim: ""))
     }
 }
